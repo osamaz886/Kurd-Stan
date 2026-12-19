@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kurd Stan 📰</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1a73e8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kurd Stan">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  * { box-sizing:border-box; }
+  :root { --fs:15px; }
+  body { font-family:Tahoma,sans-serif; margin:0; direction:rtl;
+         background:#0e1117; color:#e6e6e6; transition:.3s; }
+  body.light { background:#f1f3f6; color:#222; }
+  #top { position:sticky; top:0; z-index:10; background:#0e1117; }
+  body.light #top { background:#f1f3f6; }
+  header { background:linear-gradient(135deg,#1a73e8,#0d47a1); padding:14px 12px;
+           text-align:center; position:relative; box-shadow:0 3px 10px rgba(0,0,0,.4); }
+  header h1 { margin:0; font-size:22px; color:#fff; }
+  .hbtns { position:absolute; top:12px; }
+  .hbtns.r { right:12px; } .hbtns.l { left:12px; }
+  .hbtns button { background:rgba(255,255,255,.2); border:none; color:#fff;
+                  font-size:18px; border-radius:8px; padding:5px 10px; cursor:pointer; }
+  .bar { padding:8px 12px; text-align:center; }
+  .bar.row2 { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+  select, input[type=text], input:not([type]), input[type=url] {
+           padding:9px; border-radius:10px; border:none;
+           background:#1e2430; color:#fff; font-size:14px; font-family:inherit; }
+  body.light select, body.light input:not([type=checkbox]) { background:#fff; color:#222; border:1px solid #ddd; }
+  .search { display:flex; gap:6px; margin-top:6px; justify-content:center; }
+  .search input { width:58%; max-width:320px; }
+  .search button, .pbtn { padding:9px 14px; border:none; border-radius:10px;
+                   background:#1a73e8; color:#fff; cursor:pointer; font-family:inherit; }
+  .tabs { display:flex; gap:6px; overflow-x:auto; padding:8px 12px; }
+  .tabs::-webkit-scrollbar { display:none; }
+  .tabs button { flex-shrink:0; padding:7px 14px; border:none; border-radius:20px;
+                 background:#1e2430; color:#bbb; font-size:13px; cursor:pointer;
+                 font-family:inherit; transition:.2s; }
+  body.light .tabs button { background:#e2e6ec; color:#444; }
+  .tabs button.active { background:#1a73e8; color:#fff; font-weight:bold; }
+  #euBar { display:none; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; }
+  #euBar label { font-size:13px; color:#8a93a5; }
+  .grid { padding:12px; display:grid; grid-template-columns:1fr; gap:14px;
+          max-width:680px; margin:auto; }
+  @media(min-width:700px){ .grid { grid-template-columns:1fr 1fr; } }
+  .card { background:#171c26; border-radius:14px; overflow:hidden;
+          box-shadow:0 4px 12px rgba(0,0,0,.35); transition:.2s; }
+  body.light .card { background:#fff; box-shadow:0 4px 12px rgba(0,0,0,.12); }
+  .card.read { opacity:.45; }
+  .card img { width:100%; height:175px; object-fit:cover; background:#222; display:block; }
+  .card .body { padding:12px 14px; }
+  .card a.t { color:inherit; text-decoration:none; font-size:var(--fs); font-weight:bold;
+            line-height:1.6; display:block; }
+  .meta { margin-top:8px; font-size:12px; color:#8a93a5;
+          display:flex; justify-content:space-between; gap:8px; }
+  .meta .src { color:#4da3ff; font-weight:bold; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .acts { display:flex; gap:6px; margin-top:8px; }
+  .acts button { flex:1; padding:7px; border:none; border-radius:8px; cursor:pointer;
+                 background:#232a38; color:#cdd5e0; font-size:13px; font-family:inherit; }
+  body.light .acts button { background:#eef1f5; color:#333; }
+  .acts .saved { background:#1a73e8; color:#fff; }
+  .acts .liked { background:#e91e63; color:#fff; }
+  .acts button { padding:7px 3px; font-size:12px; }
+  .acts .on { background:#2e7d32; color:#fff; }
+  #trBar { align-items:center; }
+  .trall { padding:9px 14px; border:none; border-radius:10px; background:#232a38; color:#cdd5e0; cursor:pointer; font-family:inherit; font-size:14px; }
+  body.light .trall { background:#e2e6ec; color:#333; }
+  .trall.on { background:#2e7d32; color:#fff; }
+  .thumb { width:100%; height:110px; display:flex; align-items:center; justify-content:center; font-size:46px; color:#fff; }
+  .card .thumb img { width:40px; height:40px; object-fit:contain; background:none; border-radius:8px; }
+  .loader { grid-column:1/-1; text-align:center; padding:40px; color:#8a93a5; line-height:1.9; }
+  .spin { display:inline-block; width:28px; height:28px; border:3px solid #1a73e8;
+          border-top-color:transparent; border-radius:50%; animation:sp 1s linear infinite; }
+  @keyframes sp { to{ transform:rotate(360deg);} }
+  #refresh { position:fixed; bottom:20px; left:20px; width:52px; height:52px;
+             border:none; border-radius:50%; background:#1a73e8; color:#fff;
+             font-size:22px; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,.5); z-index:20; }
+  .toast { position:fixed; bottom:90px; left:50%; transform:translateX(-50%);
+           background:#1a73e8; color:#fff; padding:10px 18px; border-radius:20px;
+           font-size:14px; opacity:0; transition:.3s; z-index:60; pointer-events:none; text-align:center; max-width:90%; }
+  .toast.show { opacity:1; }
+  /* ===== مینیو ===== */
+  #overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:29; }
+  #menu { position:fixed; top:0; right:-290px; width:280px; height:100%;
+          background:#171c26; z-index:30; transition:.3s; padding:20px 14px;
+          box-shadow:-4px 0 20px rgba(0,0,0,.5); overflow-y:auto; }
+  body.light #menu { background:#fff; }
+  #menu.open { right:0; }
+  #menu h2 { text-align:center; color:#4da3ff; font-size:20px; margin:4px 0 16px; }
+  .mitem { display:flex; align-items:center; gap:12px; padding:12px 10px;
+           border-radius:10px; cursor:pointer; font-size:15px; }
+  .mitem:hover { background:#1e2430; }
+  body.light .mitem:hover { background:#eef1f5; }
+  .mitem .ic { font-size:19px; width:26px; text-align:center; }
+  .sep { border-top:1px solid #2a3040; margin:10px 0; }
+  body.light .sep { border-color:#ddd; }
+  .tg { color:#2fa8dc !important; font-weight:bold; }
+  /* ===== دەقخوێن ===== */
+  #reader { display:none; position:fixed; inset:0; background:#0e1117; z-index:55; overflow-y:auto; padding:20px 18px 60px; }
+  body.light #reader { background:#f1f3f6; }
+  #reader .inner { max-width:680px; margin:auto; }
+  .rhead { display:flex; justify-content:space-between; gap:8px; margin-bottom:14px; }
+  .rhead button { background:#1e2430; border:none; color:inherit; font-size:15px; border-radius:10px; padding:8px 14px; cursor:pointer; font-family:inherit; }
+  body.light .rhead button { background:#e2e6ec; }
+  #reader h2 { color:#4da3ff; line-height:1.7; font-size:20px; margin:8px 0; }
+  .rmeta { color:#8a93a5; font-size:13px; margin-bottom:14px; }
+  .rtext { line-height:2; font-size:16px; word-break:break-word; }
+  .rtext p { margin:0 0 14px; }
+  .rimg { max-width:100%; border-radius:12px; margin:8px 0 14px; display:block; }
+  /* ===== ویدجێت و کورتەی ڕۆژ ===== */
+  .widgets { display:flex; gap:10px; padding:10px 12px; overflow-x:auto; max-width:680px; margin:auto; }
+  .widgets::-webkit-scrollbar { display:none; }
+  .wcard { flex-shrink:0; min-width:112px; background:#171c26; border-radius:12px; padding:10px 14px; text-align:center; box-shadow:0 3px 8px rgba(0,0,0,.3); }
+  body.light .wcard { background:#fff; }
+  .wcard[data-q] { cursor:pointer; }
+  .wi { font-size:24px; } .wv { font-size:14px; font-weight:bold; margin-top:2px; } .wl { font-size:11px; color:#8a93a5; }
+  #digest { display:none; max-width:656px; margin:6px auto 0; background:linear-gradient(135deg,#1a73e8,#0d47a1); border-radius:14px; padding:12px 16px; color:#fff; }
+  #digest summary { cursor:pointer; font-weight:bold; font-size:15px; }
+  #digest ol { margin:10px 0 0; padding-inline-start:22px; }
+  #digest li { font-size:13.5px; line-height:1.9; }
+  #digest a { color:#ffe082; text-decoration:none; }
+  /* ===== پانێڵی سەرچاوەکان ===== */
+  #panel { display:none; position:fixed; inset:0; background:rgba(0,0,0,.65); z-index:50; overflow-y:auto; }
+  .pbox { max-width:560px; margin:16px auto; background:#171c26; border-radius:14px; padding:16px; }
+  body.light .pbox { background:#fff; }
+  .phead { display:flex; justify-content:space-between; align-items:center; font-size:17px; }
+  .phead button { background:none; border:none; color:inherit; font-size:20px; cursor:pointer; }
+  .pbox h3 { font-size:15px; color:#4da3ff; margin:18px 0 8px; }
+  .pbox input { width:100%; margin-bottom:6px; }
+  .hint { font-size:12px; color:#8a93a5; line-height:1.9; margin:6px 0; }
+  .prow { display:flex; align-items:center; justify-content:space-between; gap:8px;
+          padding:8px 10px; margin:4px 0; border-radius:10px; background:#1e2430; }
+  body.light .prow { background:#eef1f5; }
+  .prow .rn { flex:1; cursor:pointer; font-size:14px; }
+  .prow button { border:none; border-radius:8px; padding:6px 10px; cursor:pointer;
+                 background:#2a3040; color:#fff; font-family:inherit; }
+  body.light .prow button { background:#dde2ea; color:#222; }
+  .prow button:disabled { opacity:.35; cursor:default; }
+</style>
+</head>
+<body>
+
+<div id="top">
+  <header>
+    <div class="hbtns r"><button onclick="toggleTheme()">🌓</button></div>
+    <h1>🦁 Kurd Stan 📰</h1>
+    <div class="hbtns l"><button onclick="openMenu()">☰</button></div>
+  </header>
+  <div class="tabs" id="tabs"></div>
+</div>
+
+<!-- ===== مینیو ===== -->
+<div id="overlay" onclick="closeMenu()"></div>
+<div id="menu">
+  <h2>🦁 Kurd Stan</h2>
+
+  <div class="mitem" onclick="closeMenu();openPanel()"><span class="ic">📌</span> سەرچاوەکانم و شوێنکەوتن</div>
+  <div class="mitem" onclick="closeMenu();setMode('TOP_STORIES');window.scrollTo(0,0)"><span class="ic">🌙</span> کورتەی ڕۆژ</div>
+  <div class="sep"></div>
+  <div class="mitem" onclick="closeMenu();showView('saved')"><span class="ic">🔖</span> پاشەکەوتکراوەکان <span id="savedCount" style="margin-right:auto;color:#4da3ff"></span></div>
+  <div class="mitem" onclick="closeMenu();showView('history')"><span class="ic">📜</span> مێژووی خوێندنەوە</div>
+  <div class="mitem" onclick="closeMenu();showView('liked')"><span class="ic">❤️</span> لایککراوەکان <span id="likedCount" style="margin-right:auto;color:#e91e63"></span></div>
+  <div class="mitem" onclick="closeMenu();$('q').focus()"><span class="ic">🔍</span> گەڕان</div>
+
+  <div class="sep"></div>
+  <div class="mitem" onclick="toggleTheme();closeMenu()"><span class="ic">🌓</span> ڕووناک / تاریک</div>
+  <div class="mitem" onclick="closeMenu();changeFont(1)"><span class="ic">🔠</span> گەورەکردنی فۆنت (A+)</div>
+  <div class="mitem" onclick="closeMenu();changeFont(-1)"><span class="ic">🔡</span> بچووککردنی فۆنت (A−)</div>
+
+  <div class="sep"></div>
+  <a class="mitem tg" href="https://t.me/osamanzeermustafa" target="_blank" style="text-decoration:none;color:inherit">
+    <span class="ic">📡</span> کەناڵی تێلێگرامی ئێمە</a>
+  <div class="mitem" onclick="shareApp()"><span class="ic">📤</span> شەیرکردنی ئەپەکە</div>
+  <div class="mitem" onclick="closeMenu();load()"><span class="ic">🔄</span> نوێکردنەوە</div>
+  <div class="mitem" id="installItem" style="display:none" onclick="installApp()"><span class="ic">📲</span> دابەزاندن وەک ئەپ</div>
+  <div class="mitem" onclick="setGemKey()"><span class="ic">🔑</span> کلیلی Gemini (وەرگێڕانی باشتر) <span id="gemState" style="margin-right:auto"></span></div>
+  <div class="mitem" onclick="clearAll()"><span class="ic">🗑️</span> سڕینەوەی پاشەکەوت/لایک/مێژوو</div>
+
+  <div class="sep"></div>
+  <div style="text-align:center;color:#8a93a5;font-size:12px">Kurd Stan News v4.1 🇮🇶</div>
+</div>
+
+<!-- ===== پانێڵی سەرچاوەکان ===== -->
+<div id="panel"><div class="pbox">
+  <div class="phead"><b>📌 سەرچاوەکانم و شوێنکەوتن</b><button onclick="closePanel()">✖</button></div>
+
+  <h3>➕ زیادکردنی سەرچاوە (RSS)</h3>
+  <input id="srcName" type="text" placeholder="ناو (وەک: Bellingcat)">
+  <input id="srcUrl" type="url" dir="ltr" placeholder="https://example.com/feed">
+  <button class="pbtn" onclick="addSource()">زیادکردن</button>
+  <div class="hint" dir="rtl">
+    ئەپەکە پێش زیادکردن دەیپشکنێت. شێوازی لینکی RSS:<br>
+    • WordPress: <span dir="ltr">site.com/feed</span><br>
+    • Substack (ڕۆژنامەنووسی تاکەکەس): <span dir="ltr">name.substack.com</span> — خۆی /feed زیاد دەکات<br>
+    • Medium: <span dir="ltr">medium.com/@name</span> — خۆی دەگۆڕدرێت<br>
+    • YouTube: <span dir="ltr">youtube.com/feeds/videos.xml?channel_id=ID</span><br>
+    • تێلێگرام RSSی نییە و ڕاستەوخۆ ناخوێنرێتەوە.
+  </div>
+  <div id="srcList"></div>
+
+  <h3>👤 شوێنکەوتنی کەس / بابەت</h3>
+  <input id="folName" type="text" placeholder="ناوی کەس، ڕێکخراو یان بابەت">
+  <button class="pbtn" onclick="addFollow()">شوێنکەوتن</button>
+  <div class="hint">هەواڵی ٧ ڕۆژی ڕابردووی ئەو ناوە لە Google News دەهێنێت (بەپێی زمان و وڵاتی هەڵبژێردراو). لە تابی «👤 Follow» دەیبینیت.</div>
+  <div id="folList"></div>
+
+  <h3>💡 سەرچاوەی پێشنیارکراو (ئەورووپا و سەربەخۆ)</h3>
+  <div class="hint">هەندێکیان لەوانەیە گۆڕابێتن یان کار نەکەن؛ ئەپەکە پێش زیادکردن پشکنینیان دەکات.</div>
+  <div id="sugList"></div>
+</div></div>
+
+<div class="bar row2">
+  <select id="lang" onchange="setLang(this.value)"></select>
+  <select id="country" onchange="setCountry(this.value)"></select>
+</div>
+<div class="bar row2" id="trBar" style="padding-top:0">
+  <select id="trDialect" onchange="setDialect(this.value)">
+    <option value="ckb">کوردی (سۆرانی)</option><option value="kmr">بادینی (پیتی عەرەبی)</option><option value="kmrl">Kurmancî (Latin)</option>
+  </select>
+  <button class="trall" id="trAllBtn" onclick="toggleAuto()">🌐 هەمووی بۆ کوردی</button>
+</div>
+<div class="bar search" style="margin-top:0">
+  <input id="q" type="text" placeholder="🔍 گەڕان..." onkeydown="if(event.key==='Enter')doSearch()">
+  <button onclick="doSearch()">گەڕان</button>
+</div>
+<div class="bar" id="euBar">
+  <select id="euSel" onchange="localStorage.setItem('euC',this.value);load()"></select>
+  <label><input type="checkbox" id="euEn" onchange="localStorage.setItem('euEn',this.checked?'1':'');load()"> بە ئینگلیزی</label>
+</div>
+
+<div class="widgets" id="widgets">
+  <div class="wcard" id="wWeather"><div class="wi">⏳</div><div class="wv">...</div><div class="wl">کەشوهەوا</div></div>
+  <div class="wcard" id="wUsd"><div class="wi">💵</div><div class="wv">...</div><div class="wl">دۆلار/دینار</div></div>
+  <div class="wcard" id="wEur"><div class="wi">💶</div><div class="wv">...</div><div class="wl">یۆرۆ/دینار</div></div>
+  <div class="wcard" id="wGold" data-q="gold price"><div class="wi">🥇</div><div class="wv">...</div><div class="wl">زێر (ons)</div></div>
+  <div class="wcard" id="wOil" data-q="Brent oil price"><div class="wi">🛢️</div><div class="wv">هەواڵ ←</div><div class="wl">نەوت</div></div>
+</div>
+<details id="digest" open></details>
+<div class="grid" id="news"><div class="loader"><div class="spin"></div></div></div>
+
+<div id="reader"><div class="inner">
+  <div class="rhead"><button onclick="closeReader()">✕ داخستن</button><button id="rTrBtn" onclick="readerTranslate()">🌐 کوردی</button><button onclick="openOriginal()">🔗 ڕەسەن</button></div>
+  <h2 id="rTitle" dir="auto"></h2><div class="rmeta" id="rMeta"></div><div id="rBody" class="rtext" dir="auto"></div>
+</div></div>
+<button id="refresh" onclick="load()">🔄</button>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {
+  get:(k,d)=>{ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },
+  set:(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+};
+
+/* ===== زمان و وڵات ===== */
+const LANG_LIST = [
+  ["ckb","ckb","rtl","🌐 زمان: کوردی"],["en","en-US","ltr","🌐 Language: English"],
+  ["ar","ar","rtl","🌐 اللغة: العربية"],["tr","tr","ltr","🌐 Dil: Türkçe"],
+  ["fa","fa","rtl","🌐 زبان: فارسی"],["de","de","ltr","🌐 Sprache: Deutsch"],
+  ["fr","fr","ltr","🌐 Langue: Français"],["ru","ru","ltr","🌐 Язык: Русский"],
+  ["zh-CN","zh-CN","ltr","🌐 中文"],["ja","ja","ltr","🌐 日本語"],["hi","hi","ltr","🌐 हिन्दी"],
+  ["es","es","ltr","🌐 Español"],["pt","pt-PT","ltr","🌐 Português"],["it","it","ltr","🌐 Italiano"],
+  ["nl","nl","ltr","🌐 Nederlands"],["sv","sv","ltr","🌐 Svenska"],["no","no","ltr","🌐 Norsk"],
+  ["da","da","ltr","🌐 Dansk"],["fi","fi","ltr","🌐 Suomi"],["pl","pl","ltr","🌐 Polski"],
+  ["cs","cs","ltr","🌐 Čeština"],["el","el","ltr","🌐 Ελληνικά"],["he","he","rtl","🌐 עברית"],
+  ["uk","uk","ltr","🌐 Українська"]
+];
+const LANGS = {}; LANG_LIST.forEach(([k,hl,dir])=>LANGS[k]={hl,dir});
+const COUNTRY_LIST = [
+  ["IQ","🌍 وڵات: عێراق 🇮🇶"],["US","🌍 Country: USA 🇺🇸"],["GB","🌍 UK 🇬🇧"],["TR","🌍 Türkiye 🇹🇷"],
+  ["IR","🌍 Iran 🇮🇷"],["SA","🌍 السعودية 🇸🇦"],["DE","🌍 Deutschland 🇩🇪"],["FR","🌍 France 🇫🇷"],
+  ["RU","🌍 Россия 🇷🇺"],["IN","🌍 India 🇮🇳"],["CN","🌍 中国 🇨🇳"],["JP","🌍 日本 🇯🇵"],
+  ["UA","🌍 Україна 🇺🇦"],["IL","🌍 ישראל 🇮🇱"],["EG","🌍 مصر 🇪🇬"]
+];
+// وڵاتانی ئەورووپا: [gl, زمانی ناوخۆیی, ناو]
+const EU = [
+  ["DE","de","🇩🇪 Deutschland"],["FR","fr","🇫🇷 France"],["GB","en","🇬🇧 United Kingdom"],
+  ["IT","it","🇮🇹 Italia"],["ES","es","🇪🇸 España"],["NL","nl","🇳🇱 Nederland"],
+  ["SE","sv","🇸🇪 Sverige"],["NO","no","🇳🇴 Norge"],["DK","da","🇩🇰 Danmark"],
+  ["FI","fi","🇫🇮 Suomi"],["PL","pl","🇵🇱 Polska"],["CZ","cs","🇨🇿 Česko"],
+  ["AT","de","🇦🇹 Österreich"],["CH","de","🇨🇭 Schweiz"],["BE","fr","🇧🇪 Belgique"],
+  ["PT","pt-PT","🇵🇹 Portugal"],["IE","en","🇮🇪 Ireland"],["GR","el","🇬🇷 Ελλάδα"],
+  ["HU","hu","🇭🇺 Magyarország"],["RO","ro","🇷🇴 România"],["UA","uk","🇺🇦 Україна"]
+];
+const TABS = [
+  ["🔥 Top","TOP_STORIES"],["🦁 کوردی","KURDISH"],["🌍 World","WORLD"],["⚔️ War","WAR"],["💰 Business","BUSINESS"],
+  ["💻 Tech","TECHNOLOGY"],["⚽ Sports","SPORTS"],["🔬 Science","SCIENCE"],
+  ["🎬 Entertainment","ENTERTAINMENT"],["🇪🇺 Europe","EU"],["📌 My Sources","MINE"],["👤 Follow","FOLLOW"]
+];
+const KURDISH_SITES = ["rudaw.net","kurdistan24.net","basnews.com","xendan.org","awene.com","speda.net","esta.krd"];
+const PALETTE = ["#1a73e8","#e91e63","#4caf50","#ff9800","#9c27b0","#00bcd4","#f44336"];
+const colorOf = l => { let h=0; for(const c of l) h=(h*31+c.charCodeAt(0))>>>0; return PALETTE[h%PALETTE.length]; };
+const SUGG = [
+  ["Bellingcat (لێکۆڵینەوەی کراوە)","https://www.bellingcat.com/feed/"],
+  ["netzpolitik.org (ئەڵمانیا)","https://netzpolitik.org/feed/"],
+  ["CORRECTIV (ئەڵمانیا)","https://correctiv.org/feed/"],
+  ["Balkan Insight (بەلقان)","https://balkaninsight.com/feed/"],
+  ["Meduza English (ڕووسیا/ئەورووپا)","https://meduza.io/rss/en/all"],
+  ["The Intercept","https://theintercept.com/feed/?rss"],
+  ["openDemocracy","https://www.opendemocracy.net/en/rss.xml"],
+  ["Euronews","https://www.euronews.com/rss"],
+  ["BBC Kurdish","https://feeds.bbci.co.uk/kurdish/rss.xml"]
+];
+
+/* ===== دۆخ ===== */
+let curLang = localStorage.getItem("newsLang") || "ckb";
+let curCountry = localStorage.getItem("newsCountry") || "IQ";
+let fontSize = +(localStorage.getItem("fontSize") || 15);
+let mode = "TOP_STORIES", view = "feed", searchQ = "", oneJobs = null, reqId = 0;
+
+let saved = store.get("saved", []);
+let liked = store.get("liked", []);
+let read = store.get("read", []).map(x => typeof x === "string" ? {link:x, title:safeDecode(x).slice(0,100), date:0} : x);
+let sources = store.get("mySources", []);
+let follows = store.get("follows", []);
+let readSet = new Set(read.map(r => r.link));
+let cur = [];
+
+function safeDecode(s){ try{ return decodeURIComponent(s); }catch(e){ return s; } }
+const saveLS = () => { store.set("saved",saved); store.set("liked",liked); store.set("read",read.slice(0,300)); };
+const saveSources = () => { store.set("mySources",sources); store.set("follows",follows); };
+
+function toast(m){ const t=$("toast"); t.innerText=m; t.classList.add("show");
+  clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("show"),2200); }
+
+/* ===== مینیو و پانێڵ ===== */
+function openMenu(){ $("menu").classList.add("open"); $("overlay").style.display="block"; }
+function closeMenu(){ $("menu").classList.remove("open"); $("overlay").style.display="none"; }
+function openPanel(){ renderPanel(); $("panel").style.display="block"; }
+function closePanel(){ $("panel").style.display="none"; }
+function shareApp(){
+  const txt = "Kurd Stan 🦁📰 — ئەپی هەواڵی ڕۆژانە بە ٢٤ زمان!\nhttps://t.me/osamanzeermustafa";
+  if(navigator.share) navigator.share({title:"Kurd Stan",text:txt}).catch(()=>{});
+  else { try{ navigator.clipboard.writeText(txt); toast("📋 کۆپی کرا"); }catch(e){} }
+}
+function clearAll(){
+  if(confirm("دڵنیایی لە سڕینەوەی پاشەکەوتکراو، لایک و مێژوو؟ (سەرچاوەکانت نامێننەوە)")){
+    saved=[]; liked=[]; read=[]; readSet=new Set(); saveLS(); updateCounts(); toast("🗑️ سڕدرانەوە"); load();
+  }
+}
+
+/* ===== تیم و فۆنت ===== */
+function toggleTheme(){
+  document.body.classList.toggle("light");
+  localStorage.setItem("theme", document.body.classList.contains("light")?"light":"dark");
+}
+if(localStorage.getItem("theme")==="light") document.body.classList.add("light");
+function applyFont(){ document.documentElement.style.setProperty("--fs", fontSize+"px"); }
+function changeFont(d){
+  fontSize=Math.min(22,Math.max(12,fontSize+d));
+  localStorage.setItem("fontSize",fontSize); applyFont();
+  toast("🔠 قەبارەی فۆنت: "+fontSize);
+}
+
+/* ===== لایک و سەیڤ ===== */
+const isSaved = l => saved.some(s=>s.link===l), isLiked = l => liked.some(s=>s.link===l);
+const slim = it => ({link:it.link,title:it.title,src:it.src||"",img:it.img||"",date:it.date||Date.now()});
+function updateCounts(){
+  $("savedCount").innerText = saved.length ? "("+saved.length+")" : "";
+  $("likedCount").innerText = liked.length ? "("+liked.length+")" : "";
+}
+function markRead(it, card){
+  if(!readSet.has(it.link)){
+    readSet.add(it.link); read.unshift(slim(it)); saveLS();
+  }
+  if(card) card.classList.add("read");
+}
+function shareItem(it){
+  if(navigator.share) navigator.share({title:it.title,url:it.link}).catch(()=>{});
+  else { try{ navigator.clipboard.writeText(it.link); toast("📋 لینک کۆپی کرا"); }catch(e){} }
+}
+
+/* ===== کارتی هەواڵ ===== */
+function cardHTML(it,i){
+  let img = "";
+  if(it.img) img = `<img src="${esc(it.img)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">`;
+  else {
+    let host=""; try{ host=new URL(it.link).hostname; }catch(e){}
+    const inner = host && !/google\./.test(host)
+      ? `<img src="https://www.google.com/s2/favicons?sz=64&domain=${esc(host)}" onerror="this.replaceWith(document.createTextNode('📰'))">` : "📰";
+    img = `<div class="thumb" style="background:linear-gradient(135deg,${colorOf(it.link)},#0d47a1)">${inner}</div>`;
+  }
+  const d = it.date ? new Date(it.date).toLocaleDateString() : "";
+  return `<div class="card ${readSet.has(it.link)?"read":""}">${img}<div class="body">
+    <a class="t" dir="auto" href="${esc(it.link)}" target="_blank" rel="noopener noreferrer" data-act="open" data-i="${i}">${esc(trTitle(it))}</a>
+    <div class="meta"><span class="src">${esc(it.src)}</span><span>${esc(d)}</span></div>
+    <div class="acts">
+      <button class="${isSaved(it.link)?"saved":""}" data-act="save" data-i="${i}">${isSaved(it.link)?"✅ سەیڤ":"🔖 سەیڤ"}</button>
+      <button class="${isLiked(it.link)?"liked":""}" data-act="like" data-i="${i}">${isLiked(it.link)?"❤️":"🤍"}</button>
+      <button class="${it._show?"on":""}" data-act="tr" data-i="${i}">${it._show?"🔤 ڕەسەن":TR_BTN[trDialect]}</button>
+      <button data-act="read" data-i="${i}">📖 دەق</button>
+      <button data-act="share" data-i="${i}">📤 شەیر</button>
+    </div></div></div>`;
+}
+function render(items, emptyMsg){
+  cur = items;
+  $("news").innerHTML = items.length ? items.map(cardHTML).join("") : `<div class="loader">${emptyMsg}</div>`;
+  trGen++; if(trAuto && items.length) autoTranslate();
+}
+$("news").addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if(!b) return;
+  const it = cur[+b.dataset.i]; if(!it) return;
+  const a = b.dataset.act;
+  if(a==="open"){ markRead(it, b.closest(".card")); return; }
+  if(a==="save"){
+    if(isSaved(it.link)){ saved=saved.filter(s=>s.link!==it.link); toast("🗑️ لابرا"); }
+    else { saved.unshift(slim(it)); toast("🔖 پاشەکەوت کرا"); }
+    saveLS(); updateCounts();
+    b.classList.toggle("saved",isSaved(it.link)); b.innerText = isSaved(it.link)?"✅ سەیڤ":"🔖 سەیڤ";
+  } else if(a==="like"){
+    if(isLiked(it.link)) liked=liked.filter(s=>s.link!==it.link);
+    else { liked.unshift(slim(it)); toast("❤️ لایک کرا"); }
+    saveLS(); updateCounts();
+    b.classList.toggle("liked",isLiked(it.link)); b.innerText = isLiked(it.link)?"❤️":"🤍";
+  } else if(a==="tr"){ toggleCardTr(+b.dataset.i);
+  } else if(a==="read"){ openReader(it);
+  } else if(a==="share"){ shareItem(it); }
+});
+
+function showView(v){
+  hideDigest(); view=v; searchQ=""; $("q").value=""; oneJobs=null; syncUI(); renderView();
+}
+function renderView(){
+  if(view==="saved")   return render(saved,"🔖 هیچ پاشەکەوتکراوێک نییە");
+  if(view==="liked")   return render(liked,"❤️ هیچ لایککراوێک نییە");
+  if(view==="history") return render(read.slice(0,50),"📜 مێژوو بەتاڵە");
+}
+
+/* ===== URL ی Google News ===== */
+function gParams(gl,hl){
+  const cl = hl==="zh-CN" ? "zh-Hans" : hl.split("-")[0];
+  return `hl=${hl}&gl=${gl}&ceid=${gl}:${cl}`;
+}
+const gTop    = (gl,hl) => `https://news.google.com/rss?${gParams(gl,hl)}`;
+const gTopic  = (t,gl,hl) => `https://news.google.com/rss/headlines/section/topic/${t}?${gParams(gl,hl)}`;
+const gSearch = (q,gl,hl) => `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&${gParams(gl,hl)}`;
+
+/* ===== هێنانی فید ===== */
+function norm(it,o){
+  let title=(it.title||"").trim(), src=o.src||"";
+  if(o.google){ const i=title.lastIndexOf(" - "); if(i>10){ src=title.slice(i+3); title=title.slice(0,i); } }
+  const html=(it.content||"")+(it.description||"");
+  let img=it.thumbnail||"";
+  if(!img && it.enclosure && it.enclosure.link &&
+     (/^image/.test(it.enclosure.type||"") || /\.(jpe?g|png|webp|gif)(\?|$)/i.test(it.enclosure.link))) img=it.enclosure.link;
+  if(!img){ const m=html.match(/<img[^>]+src=["']([^"']+)/i); if(m) img=m[1]; }
+  const pd = String(it.pubDate||"");
+  const t = !pd ? 0 : (/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(pd) ? Date.parse(pd.replace(" ","T")+"Z") : Date.parse(pd));
+  return {link:it.link, title, src, img:/^https?:/i.test(img)?img:"", date:isNaN(t)?0:t};
+}
+function parseRSS(xmlText){
+  const doc = new DOMParser().parseFromString(xmlText,"text/xml");
+  const tx = (el,sel) => { const n=el.querySelector(sel); return n ? n.textContent : ""; };
+  return [...doc.querySelectorAll("item, entry")].map(it => {
+    const l = it.querySelector("link");
+    const th = it.getElementsByTagName("media:thumbnail")[0] || it.getElementsByTagName("media:content")[0];
+    const en = it.querySelector("enclosure");
+    return {
+      link: l ? (l.getAttribute("href") || l.textContent).trim() : "",
+      title: tx(it,"title"),
+      pubDate: tx(it,"pubDate, published, updated"),
+      description: tx(it,"description, summary"),
+      content: tx(it,"content"),
+      thumbnail: th ? (th.getAttribute("url")||"") : "",
+      enclosure: en ? {link:en.getAttribute("url")||"", type:en.getAttribute("type")||""} : null
+    };
+  });
+}
+async function fetchFeed(url,o={}){
+  let raw = null;
+  // ١: rss2json
+  try{
+    const r = await fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(url));
+    const d = await r.json();
+    if(d.items && d.items.length) raw = d.items;
+  }catch(e){}
+  // ٢: پرۆکسی allorigins + خوێندنەوەی XML
+  if(!raw){
+    try{
+      const r = await fetch("https://api.allorigins.win/raw?url="+encodeURIComponent(url));
+      const items = parseRSS(await r.text());
+      if(items.length) raw = items;
+    }catch(e){}
+  }
+  if(!raw) throw new Error("no-feed");
+  return raw.slice(0,o.limit||40).map(it=>norm(it,o)).filter(i=>/^https?:/i.test(i.link||""));
+}
+async function fetchMany(jobs){
+  const rs = await Promise.allSettled(jobs.map(j=>fetchFeed(j.url,j)));
+  let all=[], fail=0;
+  rs.forEach(r => r.status==="fulfilled" ? all.push(...r.value) : fail++);
+  const seen=new Set();
+  all = all.filter(i => !seen.has(i.link) && seen.add(i.link));
+  if(jobs.length>1) all.sort((a,b)=>b.date-a.date);
+  return {items:all.slice(0,60), fail};
+}
+
+function euCtx(){
+  const e = EU[+$("euSel").value] || EU[0];
+  return {gl:e[0], hl:$("euEn").checked ? "en" : e[1]};
+}
+function buildJobs(hlOv){
+  if(oneJobs) return oneJobs;
+  const main = {gl:curCountry, hl:hlOv || LANGS[curLang].hl};
+  if(mode==="MINE")   return sources.map(s=>({url:s.url, src:s.name, limit:15}));
+  if(mode==="FOLLOW") return follows.map(f=>({url:gSearch(`"${f}" when:7d`,main.gl,main.hl), google:true, limit:12}));
+  if(mode==="KURDISH"){
+    const q = KURDISH_SITES.map(x=>"site:"+x).join(" OR ");
+    return [{url:gSearch(searchQ ? searchQ+" ("+q+")" : q+" when:3d","IQ","ckb"), google:true}];
+  }
+  const c = mode==="EU" ? euCtx() : main;
+  if(searchQ) return [{url:gSearch(searchQ,c.gl,c.hl), google:true}];
+  if(mode==="WAR") return [{url:gSearch("war OR conflict OR جەنگ OR حرب when:2d",c.gl,c.hl), google:true}];
+  if(mode==="EU" || mode==="TOP_STORIES") return [{url:gTop(c.gl,c.hl), google:true}];
+  return [{url:gTopic(mode,c.gl,c.hl), google:true}];
+}
+function loader(){ $("news").innerHTML='<div class="loader"><div class="spin"></div></div>'; }
+
+async function load(silent){
+  if(view!=="feed"){ renderView(); return; }
+  const jobs = buildJobs();
+  if(!jobs.length){
+    render([], mode==="MINE" ? "📌 هیچ سەرچاوەیەکت نییە<br>لە مینیو ← «سەرچاوەکانم» زیادی بکە"
+                              : "👤 کەس یان بابەتێکت دیاری نەکردووە<br>لە مینیو ← «سەرچاوەکانم» زیادی بکە");
+    return;
+  }
+  const id = ++reqId;
+  if(!silent){ hideDigest(); loader(); }
+  try{
+    let res = await fetchMany(jobs);
+    // Google News کوردی (ckb) پشتگیری نەکردووە؛ ئەگەر بەتاڵ بوو بە عەرەبی تاقی دەکەینەوە
+    if(!res.items.length && curLang==="ckb" && !oneJobs && mode!=="MINE" && mode!=="FOLLOW" && mode!=="KURDISH")
+      res = await fetchMany(buildJobs("ar"));
+    if(id!==reqId || view!=="feed") return;
+    if(!res.items.length){
+      if(silent) return;
+      render([], "هیچ هەواڵێک نەدۆزرا ❌" + (res.fail ? "<br>سەرچاوەکە وەڵامی نەدایەوە" : ""));
+    } else {
+      render(res.items); updateDigest(res.items);
+      if(res.fail) toast(`⚠️ ${res.fail} سەرچاوە کاری نەکرد`);
+    }
+  }catch(e){
+    if(id===reqId && !silent) $("news").innerHTML='<div class="loader">نەتوانرا باربکرێت — ئینتەرنێت بپشکنە 📡</div>';
+  }
+}
+
+/* ===== تاب و گەڕان ===== */
+function buildTabs(){
+  $("tabs").innerHTML = TABS.map(([l,m])=>`<button data-m="${m}">${l}</button>`).join("");
+  $("tabs").onclick = e => { const b=e.target.closest("button"); if(b) setMode(b.dataset.m); };
+}
+function syncUI(){
+  document.querySelectorAll("#tabs button").forEach(b =>
+    b.classList.toggle("active", view==="feed" && !oneJobs && b.dataset.m===mode));
+  $("euBar").style.display = (mode==="EU" && view==="feed" && !oneJobs) ? "flex" : "none";
+}
+function setMode(m){
+  mode=m; view="feed"; searchQ=""; $("q").value=""; oneJobs=null;
+  syncUI(); load();
+}
+function setLang(v){
+  curLang=v; localStorage.setItem("newsLang",v);
+  document.body.dir=LANGS[v].dir; view="feed"; oneJobs=null; syncUI(); load();
+}
+function setCountry(v){
+  curCountry=v; localStorage.setItem("newsCountry",v);
+  view="feed"; oneJobs=null; syncUI(); load(); loadWidgets();
+}
+function doSearch(){
+  searchQ = $("q").value.trim();
+  view="feed"; oneJobs=null;
+  if(mode==="MINE"||mode==="FOLLOW") mode="TOP_STORIES";
+  syncUI(); load();
+}
+
+/* ===== پانێڵ: سەرچاوە و شوێنکەوتن ===== */
+function renderPanel(){
+  $("srcList").innerHTML = sources.length
+    ? sources.map((s,i)=>`<div class="prow"><span class="rn" data-a="viewSrc" data-i="${i}">📰 ${esc(s.name)}</span><button data-a="delSrc" data-i="${i}">🗑️</button></div>`).join("")
+    : '<div class="hint">هیچ سەرچاوەیەک نییە.</div>';
+  $("folList").innerHTML = follows.length
+    ? follows.map((f,i)=>`<div class="prow"><span class="rn" data-a="viewFol" data-i="${i}">👤 ${esc(f)}</span><button data-a="delFol" data-i="${i}">🗑️</button></div>`).join("")
+    : '<div class="hint">هیچ شوێنکەوتنێک نییە.</div>';
+  $("sugList").innerHTML = SUGG.map((s,i)=>{
+    const has = sources.some(x=>x.url===s[1]);
+    return `<div class="prow"><span class="rn">${esc(s[0])}</span><button data-a="addSug" data-i="${i}" ${has?"disabled":""}>＋</button></div>`;
+  }).join("");
+}
+function fixUrl(u){
+  u=u.trim(); if(!u) return "";
+  if(!/^https?:\/\//i.test(u)) u="https://"+u;
+  try{
+    const x=new URL(u);
+    if(/\.substack\.com$/i.test(x.hostname) && !/\/feed\/?$/i.test(x.pathname)) return x.origin+"/feed";
+    if(x.hostname==="medium.com" && /^\/@[^/]+\/?$/.test(x.pathname)) return "https://medium.com/feed"+x.pathname.replace(/\/$/,"");
+  }catch(e){ return ""; }
+  return u;
+}
+async function addSource(name,url){
+  name = (name ?? $("srcName").value).trim();
+  url = fixUrl(url ?? $("srcUrl").value);
+  if(!url){ toast("لینکی RSS بنووسە"); return; }
+  if(sources.some(s=>s.url===url)){ toast("ئەم سەرچاوەیە پێشتر زیادکراوە"); return; }
+  if(!name){ try{ name=new URL(url).hostname.replace(/^www\./,""); }catch(e){ name=url; } }
+  toast("⏳ دەپشکنرێت...");
+  try{
+    const items = await fetchFeed(url,{limit:1});
+    if(!items.length) throw new Error("empty");
+  }catch(e){ toast("❌ RSS کارناکات یان هیچ هەواڵێکی تێدا نییە"); return; }
+  sources.push({name,url}); saveSources(); renderPanel();
+  $("srcName").value=""; $("srcUrl").value="";
+  toast("✅ زیادکرا");
+}
+function addFollow(){
+  const f=$("folName").value.trim(); if(!f) return;
+  if(follows.includes(f)){ toast("پێشتر زیادکراوە"); return; }
+  follows.push(f); saveSources(); renderPanel(); $("folName").value=""; toast("✅ شوێنی دەکەویت");
+}
+$("panel").addEventListener("click", e => {
+  if(e.target===$("panel")){ closePanel(); return; }
+  const b=e.target.closest("[data-a]"); if(!b) return;
+  const i=+b.dataset.i, a=b.dataset.a;
+  if(a==="delSrc"){ sources.splice(i,1); saveSources(); renderPanel(); }
+  else if(a==="delFol"){ follows.splice(i,1); saveSources(); renderPanel(); }
+  else if(a==="addSug"){ addSource(SUGG[i][0].replace(/\s*\(.*\)$/,""), SUGG[i][1]); }
+  else if(a==="viewSrc"){ const s=sources[i]; closePanel();
+    oneJobs=[{url:s.url,src:s.name,limit:40}]; view="feed"; searchQ=""; syncUI(); load(); }
+  else if(a==="viewFol"){ const f=follows[i]; closePanel();
+    oneJobs=[{url:gSearch(`"${f}"`,curCountry,LANGS[curLang].hl),google:true}]; view="feed"; searchQ=""; syncUI(); load(); }
+});
+
+/* ===== کورتەی ڕۆژ ===== */
+function hideDigest(){ $("digest").style.display="none"; }
+function updateDigest(items){
+  if(view!=="feed" || mode!=="TOP_STORIES" || searchQ || oneJobs || !items.length){ hideDigest(); return; }
+  $("digest").innerHTML = "<summary>🌙 کورتەی گرنگترین هەواڵەکانی ڕۆژ</summary><ol>" +
+    items.slice(0,10).map(i=>`<li><a dir="auto" href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">${esc(trTitle(i))}</a></li>`).join("") + "</ol>";
+  $("digest").style.display="block";
+}
+
+/* ===== دەقخوێن ===== */
+let readerLink="", readerId=0;
+function openReader(it){
+  readerLink = it.link; const rid = ++readerId;
+  readerItem = it; readerTr = false; $("rTrBtn").textContent = TR_BTN[trDialect];
+  $("rTitle").textContent = it.title || "";
+  $("rMeta").textContent = (it.src||"") + (it.date ? " — "+new Date(it.date).toLocaleString() : "");
+  const b = $("rBody"); b.innerHTML = "";
+  if(it.img){ const im=document.createElement("img"); im.className="rimg"; im.referrerPolicy="no-referrer"; im.src=it.img; im.onerror=()=>im.remove(); b.appendChild(im); }
+  const ld = document.createElement("div"); ld.className="loader"; ld.innerHTML='<div class="spin"></div>'; b.appendChild(ld);
+  $("reader").style.display="block"; $("reader").scrollTop=0;
+  markRead(it);
+  fetch("https://api.allorigins.win/raw?url="+encodeURIComponent(it.link))
+    .then(r=>r.text()).then(html=>{
+      if(rid!==readerId) return;
+      const doc = new DOMParser().parseFromString(html,"text/html");
+      doc.querySelectorAll("script,style,nav,header,footer,aside,form,iframe").forEach(e=>e.remove());
+      const root = doc.querySelector("article") || doc.querySelector("main") || doc.body;
+      const ps = [...root.querySelectorAll("p")].map(p=>p.textContent.trim()).filter(t=>t.length>40).slice(0,60);
+      if(ps.join("").length < 200) throw new Error("short");
+      ld.remove();
+      ps.forEach(t=>{ const p=document.createElement("p"); p.textContent=t; p.dataset.o=t; b.appendChild(p); });
+    }).catch(()=>{
+      if(rid!==readerId) return;
+      ld.innerHTML = "📖 دەقەکە نەهێنرا (زۆربەی لینکەکانی Google News ڕاستەوخۆ ناخوێنرێنەوە) — لە ماڵپەڕی ڕەسەن بیخوێنەوە";
+    });
+}
+function closeReader(){ readerId++; $("reader").style.display="none"; }
+function openOriginal(){ if(/^https?:/i.test(readerLink)) window.open(readerLink,"_blank","noopener"); }
+
+/* ===== ویدجێت: کەشوهەوا + نرخ ===== */
+const CITY = {IQ:"Erbil",US:"New York",GB:"London",TR:"Ankara",IR:"Tehran",SA:"Riyadh",DE:"Berlin",FR:"Paris",
+  RU:"Moscow",IN:"Delhi",CN:"Beijing",JP:"Tokyo",UA:"Kyiv",IL:"Tel Aviv",EG:"Cairo"};
+function setW(id,icon,val,label){
+  const el=$(id); el.innerHTML=`<div class="wi">${esc(icon)}</div><div class="wv">${esc(val)}</div><div class="wl">${esc(label)}</div>`;
+}
+async function loadWidgets(){
+  fetch(`https://wttr.in/${encodeURIComponent(CITY[curCountry]||"Erbil")}?format=3`)
+    .then(r=>r.text()).then(t=>{
+      const rest = t.includes(":") ? t.slice(t.indexOf(":")+1).trim() : t.trim();
+      const sp = rest.indexOf(" ");
+      setW("wWeather", sp>0?rest.slice(0,sp):"🌤️", sp>0?rest.slice(sp+1):rest, CITY[curCountry]||"");
+    }).catch(()=>setW("wWeather","🌤️","—","کەشوهەوا"));
+  try{
+    const d = await (await fetch("https://open.er-api.com/v6/latest/USD")).json();
+    const iq = d.rates && d.rates.IQD, eur = d.rates && d.rates.EUR, xau = d.rates && d.rates.XAU;
+    if(iq) setW("wUsd","💵",Math.round(iq).toLocaleString()+" د.ع","دۆلار (نرخی جیهانی)");
+    if(iq && eur) setW("wEur","💶",Math.round(iq/eur).toLocaleString()+" د.ع","یۆرۆ (نرخی جیهانی)");
+    if(xau) setW("wGold","🥇","$"+Math.round(1/xau).toLocaleString(),"زێر (ons)");
+    else setW("wGold","🥇","هەواڵ ←","زێر");
+  }catch(e){ setW("wUsd","💵","—","دۆلار"); setW("wEur","💶","—","یۆرۆ"); setW("wGold","🥇","هەواڵ ←","زێر"); }
+}
+$("widgets").addEventListener("click",e=>{
+  const c=e.target.closest("[data-q]"); if(!c) return;
+  $("q").value=c.dataset.q; doSearch(); window.scrollTo(0,0);
+});
+
+/* ===== وەرگێڕان بۆ کوردی (بنەمای Wargeran: Gemini + چاککردنەوە + کاش) ===== */
+const TR_P = {"short": "Output ONLY the translated text: no labels, no notes, no quotes. Keep every negation and command exactly; never add or invent words. ", "quality": "OUTPUT RULE: output ONLY the translated text itself. No labels, no 'Language detected', no notes, no explanations, no quotes, no prefixes or suffixes. QUALITY RULES: translate faithfully and completely. NUMBERS ARE SACRED: copy every number, quantity, time and unit exactly (120 stays 120, 7:30 stays 7:30); never change, round or re-spell a number, and re-check each number against the source before answering. NEVER invent words: for technical terms (filter, motor, pump, pressure, station) use the standard word of the target language, and write place names in the target language's own script and spelling (e.g. Arabic: سرجنار, Turkish: Serçinar, Persian: سرچنار). 'Early morning' = 'صبح زود' / 'sabah erkenden' / 'في الصباح الباكر', not 'tomorrow morning'. Use only letters of the target language's alphabet (no stray letters such as ū or ı in Kurmanji). Singular things stay singular (one filter = 'it', not 'they'). Prefer natural, native phrasing over word-for-word structure. Translate 'after Asr' / 'دوای عەسر' / 'after the afternoon prayer' as late afternoon or evening, never as 'after noon' (which is the hottest time). Keep every negation and command exactly (for example 'Do not X' must stay a prohibition, never become a plain statement). Never add words, ideas or details that are not in the source (do not invent adjectives such as 'civil'). Never invent or garble words: use only real, correct words of the target language. Translate 'incident' as an event/occurrence (not a disaster), 'factual' as based on facts, and keep the same register (formal stays formal). Use natural, fluent target-language phrasing. If the target is Kurdish, write only in the requested script, never mix in Latin letters or other dialect words. ", "names": {"ckb": "Kurdish Sorani (کوردی سۆرانی), written in the Arabic-based Kurdish script", "kmr": "Kurdish Badini / Kurmanji as spoken in Duhok, Zakho and Amedi (کوردی بادینی), written in the Arabic-based Kurdish script (NOT Latin letters). Use real Badini words and forms (e.g. گەلەک not زۆر, دبیت not ڕەنگە/بەلکی, گرتی/ڤەگرتی not داخراو, ئەز/تە/ئەم/دێ), and avoid Sorani-only words. The text must be Badini in EVERY sentence, never Sorani. Badini grammar and words: past tense 'گۆت' (NOT گوتی), 'کر' (NOT کردی), 'گەهشتن' (NOT گەیشتن), 'زانین'; present with د- prefix 'دکەت/دچیت/دبیت' (NOT دەکات/دەچێت/دەبێت); 'دڤێت/دڤێم' (NOT دەمەوێت/دەیەوێت); 'ڤە' for 'ەوە' ('ڤەگەڕاندن', 'دەرکەفتن', 'دمینن ڤە' NOT 'دەمێننەوە'); no -ەکە definite suffix: use -ا/-ێ ('فلتەرا مەزن', 'مۆتۆرێ', 'گوندێ'), plural ezafe -ێن ('ئەندازیارێن'); 'ژ' = from/because, 'ژ بەر هندێ' or 'ژ ڤێ چەندێ' for 'بۆیە'; 'کو' for 'کە'; 'دەمێ' for 'کاتێک'; 'پشتی' for 'دوای'; 'بەری' for 'پێش'; 'نیڤرۆ', 'ئێڤار', 'ئەڤڕۆ', 'هەمی' for 'هەموو', 'ئاڤ' for 'ئاو', 'گەلەک جاران' for 'زۆرجار', 'ب لەز' for 'بە پەلە', 'ل' for 'لە', 'د ... دا' for 'لە ... دا', 'هەتا', 'ئەگەر'. Verbs like 'پشکنین' become 'پشکنین/ڤەکۆلان', 'پاک کرن'; use infinitive -ن/-ن forms with 'کرن' (پاقژکرن, گەڕاندن). More Badini: 'ئەگەر هوین نەبان' (NOT ئێوە نەبوونایە); 'دەستپێکر' (NOT دەست بە کار کر); 'ڤەگەڕاندن' (NOT ڤەگەڕێننەوە); 'بەری نیڤرۆ' (NOT بەر لە); 'دبیت' (NOT بەلکی); 'پاقژ' for clean; 'د دەمەکێ دا' for 'لە کاتێکدا'; 'کێم' / 'ل کێماسیێ' for 'کەم'; write 'بوار' with no extra letters. Never use Sorani forms such as گوتی, دەست پێ کرد, گەڕێنانەوە, پێش, هەموو, ئاو, زۆر", "kmrl": "Kurdish Kurmanji (Kurmancî) written ONLY in the Latin Hawar alphabet. Use real Kurmanji words and grammar (e.g. 'lê' for 'but', 'heke/eger' for 'if', 'ji ber ku', 'hê/hîn' for 'still', 'di van çend salên dawî de', 'rê/rêyan' for roads, 'sibeh', 'êvar'). Common traps: 'want' = 'bixwaze' (NOT 'bixwîne', which means 'read'); 'often' = 'pir caran'; 'hill/mound' = 'girek' or 'tepe'; 'car' = 'otomobîl' or 'erebe'; 'closed' = 'girtî'; 'afternoon (late, around Asr prayer)' = 'êvar' or 'piştî îkindî', never 'piştî nîvro' (that means after noon); 'exceeds 45' = 'ji 45 derbas dibe'. Kurmanji extras: 'before noon' = 'beriya nîvro'; 'dropped' = 'daketibû'; 'check/inspect' = 'kontrol kirin' or 'lê nihêrîn'; 'would not' = 'nebûya'; 'if you were not' = 'eger hûn nebûna'; numbers: 100='sed', 120='sed û bîst', 130='sed û sî' (never confuse them); 'starts working' = 'dest bi kar dike'. Plain Latin letters only: use û/î/ê/ç/ş, never ū. More traps: 'machine/device' = 'makîne' or 'alav' (write ONLY Latin letters, never Cyrillic or Arabic); 'pressure' = 'zext' (NOT 'pekef'); 'station' = 'stasyon'; 'electricity' = 'elektrîk' or 'kehreb' (NOT 'ceyran'); 'mud and sand' = 'heriyê û qûm'; 'therefore' = 'Ji ber vê yekê'; 'filter' = 'fîltere'; 'water' = 'av'; 'pump' = 'pompe'. Never invent words: if unsure, use the common Kurmanji word or a short descriptive phrase. NEVER output any Arabic-script letter or any English word; use Latin digits and punctuation only"}};
+const TR_BTN = {ckb:"🌐 کوردی", kmr:"🌐 بادینی", kmrl:"🌐 Kurmancî"};
+const GEM_MODELS = ["gemini-3.1-flash-lite","gemini-3.5-flash-lite","gemini-3.8-flash","gemini-2.5-flash"];
+let trDialect = ["ckb","kmr","kmrl"].includes(localStorage.getItem("trDialect")) ? localStorage.getItem("trDialect") : "ckb";
+let trAuto = localStorage.getItem("trAuto")==="1";
+let trCache = store.get("trCache", {});
+let trGood = 0, trGen = 0;
+const gemKey = () => { try{ return (localStorage.getItem("gemKey")||"").trim(); }catch(e){ return ""; } };
+function saveTrCache(){
+  const k = Object.keys(trCache);
+  if(k.length>500) k.slice(0,k.length-400).forEach(x=>delete trCache[x]);
+  store.set("trCache", trCache);
+}
+const trTitle = it => (it._show && it._tr) ? it._tr : it.title;
+
+/* ئایا دەقەکە پێشتر بە کوردی (پیتی عەرەبی) نووسراوە؟ */
+function isKurdishAr(t){
+  const ar = (t.match(/[\u0600-\u06FF]/g)||[]).length, ku = (t.match(/[ێۆڕڵەڤ]/g)||[]).length;
+  return ar > t.replace(/\s/g,"").length*0.6 && ku >= 2;
+}
+/* پیتی لاتینی کرمانجی (Hawar) ← پیتی عەرەبی: ڕێسای ساکار، ڕەنگە هەندێک وشە ناتەواو بن */
+function latToAr(s){
+  const C={b:"ب",c:"ج",ç:"چ",d:"د",f:"ف",g:"گ",h:"ه",j:"ژ",k:"ک",l:"ل",m:"م",n:"ن",p:"پ",q:"ق",r:"ر",s:"س",ş:"ش",t:"ت",v:"ڤ",w:"و",x:"خ",y:"ی",z:"ز"};
+  const V={a:["ئا","ا"],e:["ئە","ە"],ê:["ئێ","ێ"],i:["ئ",""],î:["ئی","ی"],o:["ئۆ","ۆ"],u:["ئو","و"],û:["ئوو","وو"]};
+  return s.replace(/[A-Za-zÇçŞşÊêÎîÛû'’]+/g, w=>{
+    w=w.toLowerCase(); let o="";
+    for(let i=0;i<w.length;i++){
+      const c=w[i];
+      if(C[c]) o+=C[c]; else if(V[c]) o+=V[c][i===0?0:1]; else if(c==="'"||c==="’") o+="ع";
+    }
+    return o;
+  }).replace(/\?/g,"؟").replace(/,/g,"،").replace(/;/g,"؛");
+}
+
+/* ---- ڕێگای ١: Gemini (کلیلی بەکارهێنەر) ---- */
+async function gem(prompt, strong, json){
+  const key = gemKey(); if(!key) throw Object.assign(new Error("nokey"),{bad:true});
+  const n = GEM_MODELS.length; let last = null;
+  for(let pass=0; pass<2; pass++){
+    let overloaded = false;
+    for(let a=0;a<n;a++){
+      const mi = ((strong ? n-2 : trGood)+a)%n;
+      for(const think of [true,false]){
+        const gc = {temperature:0.1};
+        if(json) gc.responseMimeType = "application/json";
+        if(think) gc.thinkingConfig = {thinkingLevel:"minimal"};
+        const ac = new AbortController(), to = setTimeout(()=>ac.abort(), 45000);
+        try{
+          const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEM_MODELS[mi]}:generateContent`,{
+            method:"POST", signal:ac.signal,
+            headers:{"Content-Type":"application/json","x-goog-api-key":key},
+            body:JSON.stringify({contents:[{parts:[{text:prompt}]}], generationConfig:gc})
+          });
+          if(r.ok){
+            const d = await r.json();
+            const parts = (((d.candidates||[])[0]||{}).content||{}).parts||[];
+            const txt = parts.filter(p=>!p.thought).map(p=>p.text||"").join("").trim();
+            if(!txt){ last=new Error("empty"); break; }
+            if(!strong) trGood = mi;
+            return txt;
+          }
+          let body=""; try{ body=(await r.text()).slice(0,200); }catch(e){}
+          if(r.status===401 || r.status===403 || (r.status===400 && /API key|API_KEY/i.test(body))) throw Object.assign(new Error("badkey"),{bad:true});
+          last = new Error("HTTP "+r.status);
+          if(r.status===429 || r.status>=500){ overloaded=true; break; }
+          if(r.status===404) break;
+          // 400: لەوانەیە thinkingConfig پشتگیری نەکرابێت — بە بێ ئەوە تاقی دەکەینەوە
+        }catch(e){ if(e.bad) throw e; last = e; break; }
+        finally{ clearTimeout(to); }
+      }
+    }
+    if(overloaded) await new Promise(r=>setTimeout(r,1200)); else break;
+  }
+  throw last || new Error("gemini");
+}
+function parseArr(txt, n){
+  try{
+    const i=txt.indexOf("["), j=txt.lastIndexOf("]");
+    const a = JSON.parse(txt.slice(i,j+1));
+    if(Array.isArray(a) && a.length===n && a.every(x=>typeof x==="string")) return a.map(x=>x.trim());
+  }catch(e){}
+  return null;
+}
+const saneLen = (o,t) => o && o.length > t.length*0.4 && o.length < t.length*2.5+20;
+function needsPurify(t,d){
+  const ar=(t.match(/[\u0600-\u06FF]/g)||[]).length, la=(t.match(/[A-Za-z]/g)||[]).length;
+  if(d==="kmrl") return ar>0;
+  return la*100/Math.max(1,ar+la) > 20;
+}
+async function gemTranslate(chunk, d, quality){
+  const N = chunk.length, nm = TR_P.names[d];
+  const head = `Silently detect the language of each text (it may be any language); NEVER mention it. Translate each text into ${nm}. `;
+  const fmt = `The input is a JSON array of ${N} strings (news headlines or article paragraphs). Return ONLY a JSON array of exactly ${N} strings in the same order, where item k is the translation of input item k. Keep proper names, numbers and line breaks. `;
+  let draft = null;
+  for(let t=0;t<2 && !draft;t++)
+    draft = parseArr(await gem(head+fmt+TR_P.short+"\n---\n"+JSON.stringify(chunk), t>0, true), N);
+  if(!draft) throw new Error("parse");
+  let res = draft;
+  if(quality){
+    try{
+      const review = `You are a meticulous native-level editor and translator. Below are a SOURCE array and a DRAFT array (translation into ${nm}), both JSON arrays of ${N} strings.\nCheck the draft word by word and return the best final translations. Fix: mistranslations; lost or inverted negations and commands; added or missing information; garbled, misspelled or non-existent words; wrong grammar; wrong dialect or script; unnatural phrasing. ${TR_P.quality}Return ONLY a JSON array of exactly ${N} strings in ${nm}.\n=== SOURCE ===\n${JSON.stringify(chunk)}\n=== DRAFT ===\n${JSON.stringify(draft)}`;
+      const fin = parseArr(await gem(review, true, true), N);
+      if(fin) res = fin.map((f,i)=>saneLen(f,chunk[i]) ? f : draft[i]);
+    }catch(e){ if(e.bad) throw e; }
+  }
+  // پاککردنەوەی تێکەڵبوونی پیت (وەک Wargeran)
+  const bad = res.map((t,i)=>needsPurify(t,d)?i:-1).filter(i=>i>=0);
+  if(bad.length){
+    try{
+      const sub = bad.map(i=>res[i]);
+      const p = `Each string in the JSON array below is a Kurdish translation that mixes scripts or contains English or wrong-script words. Rewrite each one completely in ${nm}. Replace every foreign or wrong-script word with the correct real word of that dialect, fix typos and verb forms, keep meaning. Return ONLY a JSON array of exactly ${sub.length} strings.\n`+JSON.stringify(sub);
+      const fx = parseArr(await gem(p, true, true), sub.length);
+      if(fx) bad.forEach((i,k)=>{ if(saneLen(fx[k],res[i])) res[i]=fx[k]; });
+    }catch(e){ if(e.bad) throw e; }
+  }
+  return res;
+}
+
+/* ---- ڕێگای ٢: Google Translate (بێ کلیل) ---- */
+async function gtx(text, tl){
+  const parts = text.length>1400 ? (text.match(/[^.!؟?۔\n]+[.!؟?۔\n]*/g)||[text]) : [text];
+  const chunks=[]; let cur="";
+  for(const p of parts){ if((cur+p).length>1400 && cur){ chunks.push(cur); cur=""; } cur+=p; }
+  if(cur) chunks.push(cur);
+  let out="";
+  for(const c of chunks){
+    const r = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${tl}&dt=t&q=${encodeURIComponent(c)}`);
+    if(!r.ok) throw new Error("gtx "+r.status);
+    const d = await r.json();
+    out += (d[0]||[]).map(x=>x[0]||"").join("");
+  }
+  return out.trim();
+}
+async function freeTranslate(texts, d){
+  const tl = d==="ckb" ? "ckb" : "ku";
+  const out = new Array(texts.length).fill("");
+  let next=0;
+  const worker = async()=>{ while(next<texts.length){ const i=next++;
+    try{ let t = await gtx(texts[i], tl); if(d==="kmr") t = latToAr(t); out[i]=t; }catch(e){} } };
+  await Promise.all([worker(),worker(),worker(),worker()]);
+  if(!out.some(Boolean)) throw new Error("free-fail");
+  return out;
+}
+
+/* ---- هەماهەنگکەر ---- */
+let trWarned = false;
+async function translateBatch(texts, quality){
+  const d = trDialect, out = new Array(texts.length).fill(""), todo=[];
+  texts.forEach((t,i)=>{
+    if(!t || !t.trim()) return;
+    if(d!=="kmrl" && isKurdishAr(t)){ out[i]=t; return; }
+    const c = trCache[d+"|"+t]; if(c) out[i]=c; else todo.push(i);
+  });
+  // دابەشکردن بۆ گرووپ: ≤١٥ دەق و ≤٦٠٠٠ پیت
+  const groups=[]; let g=[], len=0;
+  for(const i of todo){
+    if(g.length>=15 || (len+texts[i].length>6000 && g.length)){ groups.push(g); g=[]; len=0; }
+    g.push(i); len+=texts[i].length;
+  }
+  if(g.length) groups.push(g);
+  let useGem = !!gemKey();
+  for(const grp of groups){
+    const src = grp.map(i=>texts[i]); let res=null;
+    if(useGem){
+      try{ res = await gemTranslate(src, d, quality); }
+      catch(e){ if(e.bad){ useGem=false; toast("⚠️ کلیلی Gemini هەڵەیە — Google Translate بەکاردێت"); } }
+    }
+    if(!res){
+      if(d==="kmr" && !trWarned){ trWarned=true; toast("ℹ️ بادینی بە پیتی عەرەبی بێ کلیلی Gemini ڕەشنووسە"); }
+      res = await freeTranslate(src, d);
+    }
+    grp.forEach((i,k)=>{ if(res[k]){ out[i]=res[k]; trCache[d+"|"+texts[i]]=res[k]; } });
+    saveTrCache();
+  }
+  return out;
+}
+
+/* ---- کارتەکان ---- */
+function paintCard(i){
+  const it = cur[i], card = $("news").children[i]; if(!it || !card || !card.classList.contains("card")) return;
+  const a = card.querySelector("a.t"); if(a) a.textContent = trTitle(it);
+  const b = card.querySelector('[data-act="tr"]');
+  if(b){ b.textContent = it._show ? "🔤 ڕەسەن" : TR_BTN[trDialect]; b.classList.toggle("on", !!it._show); }
+}
+const paintAll = () => { cur.forEach((_,i)=>paintCard(i)); refreshDigest(); };
+function refreshDigest(){ if($("digest").style.display==="block") updateDigest(cur); }
+async function toggleCardTr(i){
+  const it = cur[i]; if(!it) return;
+  if(it._show){ it._show=false; paintCard(i); return; }
+  if(it._tr && it._trd===trDialect){ it._show=true; paintCard(i); return; }
+  const b = $("news").children[i].querySelector('[data-act="tr"]'); if(b) b.textContent="⏳";
+  try{
+    const [t] = await translateBatch([it.title], false);
+    if(!t) throw new Error("empty");
+    it._tr=t; it._trd=trDialect; it._show=true;
+  }catch(e){ toast("❌ وەرگێڕان نەکرا — ئینتەرنێت بپشکنە"); }
+  paintCard(i);
+}
+async function autoTranslate(){
+  const gen = ++trGen, list = cur;
+  const todo = list.map((it,i)=>i).filter(i=>!(list[i]._tr && list[i]._trd===trDialect));
+  for(let k=0;k<todo.length;k+=15){
+    if(gen!==trGen || list!==cur || !trAuto) return;
+    const idx = todo.slice(k,k+15);
+    try{
+      const res = await translateBatch(idx.map(i=>list[i].title), false);
+      if(gen!==trGen || list!==cur || !trAuto) return;
+      idx.forEach((i,j)=>{ if(res[j]){ list[i]._tr=res[j]; list[i]._trd=trDialect; list[i]._show=true; } });
+      paintAll();
+    }catch(e){ if(k===0) toast("❌ وەرگێڕان نەکرا"); return; }
+  }
+}
+function syncTrUI(){
+  $("trDialect").value = trDialect;
+  $("trAllBtn").classList.toggle("on", trAuto);
+  $("trAllBtn").textContent = trAuto ? "✅ هەمووی بۆ کوردی" : "🌐 هەمووی بۆ کوردی";
+  $("gemState").textContent = gemKey() ? "✅" : "";
+}
+function toggleAuto(){
+  trAuto = !trAuto; localStorage.setItem("trAuto", trAuto?"1":"");
+  syncTrUI();
+  if(trAuto) autoTranslate();
+  else { trGen++; cur.forEach(it=>{ it._show=false; }); paintAll(); }
+}
+function setDialect(v){
+  trDialect=v; localStorage.setItem("trDialect",v); trWarned=false; trGen++;
+  cur.forEach(it=>{ if(it._trd!==v){ it._tr=null; it._show=false; } });
+  paintAll(); syncTrUI();
+  if(trAuto) autoTranslate();
+  if(readerTr){ readerTr=false; readerTranslate(); }
+}
+function setGemKey(){
+  closeMenu();
+  const v = prompt("کلیلی Gemini API بنووسە بۆ وەرگێڕانی باشتر (بادینی و سۆرانی).\nبێبەرامبەر لە aistudio.google.com/apikey وەردەگیرێت. کلیلەکە تەنها لەسەر مۆبایلی خۆت دەمێنێتەوە.\nبۆ سڕینەوە بەتاڵی بهێڵەوە.", gemKey());
+  if(v===null) return;
+  try{ if(v.trim()) localStorage.setItem("gemKey", v.trim()); else localStorage.removeItem("gemKey"); }catch(e){}
+  syncTrUI(); toast(v.trim() ? "✅ کلیل پاشەکەوت کرا" : "🗑️ کلیل سڕایەوە");
+}
+
+/* ---- دەقخوێن ---- */
+let readerTr=false, readerItem=null;
+async function readerTranslate(){
+  const btn = $("rTrBtn");
+  if(readerTr){ readerTr=false; $("rTitle").textContent = readerItem.title||""; document.querySelectorAll("#rBody p").forEach(p=>{ p.textContent=p.dataset.o; }); btn.textContent=TR_BTN[trDialect]; return; }
+  const ps = [...document.querySelectorAll("#rBody p")];
+  btn.textContent="⏳";
+  const rid = readerId;
+  try{
+    const res = await translateBatch([readerItem.title||"", ...ps.map(p=>p.dataset.o)], true);
+    if(rid!==readerId) return;
+    if(!res[0] && !res.some(Boolean)) throw new Error("empty");
+    readerTr=true;
+    if(res[0]) $("rTitle").textContent = res[0];
+    ps.forEach((p,i)=>{ if(res[i+1]) p.textContent=res[i+1]; });
+    btn.textContent="🔤 ڕەسەن";
+  }catch(e){ btn.textContent=TR_BTN[trDialect]; toast("❌ وەرگێڕان نەکرا"); }
+}
+
+/* ===== PWA: دابەزاندن + service worker ===== */
+let deferredInstall = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; $("installItem").style.display = "flex"; });
+window.addEventListener("appinstalled", () => { deferredInstall = null; $("installItem").style.display = "none"; toast("✅ ئەپەکە دابەزی"); });
+function installApp(){
+  closeMenu();
+  if(!deferredInstall){ toast("لە مینیوی براوزەرەوە «Add to Home screen» هەڵبژێرە"); return; }
+  deferredInstall.prompt(); deferredInstall = null; $("installItem").style.display = "none";
+}
+if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+
+/* ===== دەستپێک ===== */
+$("lang").innerHTML = LANG_LIST.map(l=>`<option value="${l[0]}">${l[3]}</option>`).join("");
+$("country").innerHTML = COUNTRY_LIST.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("");
+$("euSel").innerHTML = EU.map((e,i)=>`<option value="${i}">${e[2]}</option>`).join("");
+$("lang").value = LANGS[curLang] ? curLang : "ckb";
+$("country").value = curCountry;
+$("euSel").value = localStorage.getItem("euC") || "0";
+$("euEn").checked = !!localStorage.getItem("euEn");
+document.body.dir = (LANGS[curLang]||LANGS.ckb).dir;
+applyFont(); buildTabs(); syncUI(); syncTrUI(); updateCounts(); load(); loadWidgets();
+
+/* نوێکردنەوەی خۆکار + pull-to-refresh */
+setInterval(()=>{ if(!document.hidden && view==="feed") load(true); }, 5*60*1000);
+setInterval(()=>{ if(!document.hidden) loadWidgets(); }, 30*60*1000);
+let touchStart=0;
+window.addEventListener("touchstart",e=>{ touchStart=e.touches[0].clientY; },{passive:true});
+window.addEventListener("touchend",e=>{
+  if(view==="feed" && window.scrollY===0 && e.changedTouches[0].clientY-touchStart>80){ load(); toast("🔄 نوێکرایەوە"); }
+});
+</script>
+</body>
+</html>
