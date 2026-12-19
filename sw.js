@@ -1,10 +1,11 @@
-const VERSION = "kurdstan-v5.8";
+const VERSION = "kurdstan-v5.9";
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
+  "./og-image.png",
   "./icon-maskable-512.png"
 ];
 const API_HOSTS = [

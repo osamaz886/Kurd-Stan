@@ -7,6 +7,14 @@
 <meta name="description" content="ئەپی هەواڵی ڕۆژانە بە ٢٤ زمان">
 <meta property="og:title" content="Kurd Stan">
 <meta property="og:description" content="ئەپی هەواڵی ڕۆژانە بە ٢٤ زمان">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kurd-stan.vercel.app">
+<meta property="og:image" content="https://kurd-stan.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kurd-stan.vercel.app/og-image.png">
+<link rel="canonical" href="https://kurd-stan.vercel.app">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1a73e8">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -968,8 +976,12 @@
   </button>
   <a class="mitem tg" href="https://t.me/osamanzeermustafa" target="_blank" rel="noopener noreferrer">
     <span class="ic" data-ic="send"></span>
-    <span class="lbl" data-i18n="menuTelegram">کەناڵی تێلێگرامی ئێمە</span>
+    <span class="lbl" data-i18n="menuTelegram">پەیوەندی</span>
   </a>
+  <button class="mitem" type="button" onclick="shareFacebook()">
+    <span class="ic" data-ic="facebook"></span>
+    <span class="lbl" data-i18n="menuFacebook">فەیسبووک</span>
+  </button>
   <button class="mitem" type="button" onclick="shareApp()">
     <span class="ic" data-ic="share"></span>
     <span class="lbl" data-i18n="menuShare">شەیرکردنی ئەپەکە</span>
@@ -1146,6 +1158,7 @@ const SVG_PATHS = {
   share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>',
   externalLink: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
   refresh: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+  facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
   send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
   download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
   trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
@@ -1244,7 +1257,7 @@ const UI_I18N = {
     menuCurrency: "نرخی دراو", menuGold: "نرخی زێڕ و زیو", menuSaved: "پاشەکەوتکراوەکان",
     menuHistory: "مێژووی خوێندنەوە", menuSearch: "گەڕان",
     menuTheme: "ڕووناک / تاریک",
-    menuTelegram: "کەناڵی تێلێگرامی ئێمە", menuShare: "هاوبەشکردنی ئەپەکە",
+    menuTelegram: "پەیوەندی", menuFacebook: "هاوبەشکردن لە فەیسبووک", menuShare: "هاوبەشکردنی ئەپەکە",
     menuInstall: "دابەزاندن وەک ئەپ", menuClear: "پاککردنەوەی پاشەکەوت و مێژوو",
     panelTitle: "سەرچاوەکانم و شوێنکەوتن", panelAddSrc: "زیادکردنی سەرچاوە (RSS)", btnAdd: "زیادکردن",
     panelFollowTitle: "شوێنکەوتنی کەس / بابەت", btnFollow: "شوێنکەوتن", panelSugTitle: "سەرچاوەی پێشنیارکراو",
@@ -1278,7 +1291,7 @@ const UI_I18N = {
     menuCurrency: "Currency Rates", menuGold: "Gold & Silver", menuSaved: "Saved Articles",
     menuHistory: "Reading History", menuSearch: "Search",
     menuTheme: "Light / Dark Mode",
-    menuTelegram: "Our Telegram Channel", menuShare: "Share App",
+    menuTelegram: "Contact", menuFacebook: "Share on Facebook", menuShare: "Share App",
     menuInstall: "Install as App", menuClear: "Clear Saved & History",
     panelTitle: "My Sources & Follow", panelAddSrc: "Add RSS Source", btnAdd: "Add",
     panelFollowTitle: "Follow Person / Topic", btnFollow: "Follow", panelSugTitle: "Suggested Sources",
@@ -1312,7 +1325,7 @@ const UI_I18N = {
     menuCurrency: "أسعار العملات", menuGold: "أسعار الذهب والفضة", menuSaved: "المحفوظات",
     menuHistory: "سجل القراءة", menuSearch: "بحث",
     menuTheme: "فاتح / داكن",
-    menuTelegram: "قناتنا على تيليجرام", menuShare: "مشاركة التطبيق",
+    menuTelegram: "تواصل معنا", menuFacebook: "مشاركة على فيسبوك", menuShare: "مشاركة التطبيق",
     menuInstall: "تثبيت التطبيق", menuClear: "مسح المحفوظات والسجل",
     panelTitle: "مصادري والمتابعة", panelAddSrc: "إضافة مصدر (RSS)", btnAdd: "إضافة",
     panelFollowTitle: "متابعة شخص / موضوع", btnFollow: "متابعة", panelSugTitle: "مصادر مقترحة",
@@ -1712,11 +1725,26 @@ function calcConv() {
 }
 
 /* ===== Share & Clear ===== */
+const SITE_URL = "https://kurd-stan.vercel.app";
+const SHARE_TEXT = "📰 Kurd Stan — ئەپی هەواڵی ڕۆژانە بە ٢٤ زمان!\nهەواڵی ڕۆژ، نرخی دراو و زێڕ، بوومەلەرزە و کەشوهەوا — هەمووی لە یەک شوێن و بێ دابەزاندن 👇";
 async function shareApp() {
-  const txt = "Kurd Stan — ئەپی هەواڵی ڕۆژانە بە ٢٤ زمان!\nhttps://t.me/osamanzeermustafa";
-  if (navigator.share) { try { await navigator.share({ title: "Kurd Stan", text: txt }); return; } catch {} }
-  const ok = await copyText(txt);
-  toast(ok ? "لینک کۆپی کرا" : txt);
+  closeMenu();
+  const data = { title: "Kurd Stan", text: SHARE_TEXT, url: SITE_URL };
+  if (navigator.share) {
+    try {
+      const r = await fetch("og-image.png");
+      const file = new File([await r.blob()], "kurd-stan.png", { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ ...data, files: [file] }); return; }
+    } catch (e) { if (e && e.name === "AbortError") return; }
+    try { await navigator.share(data); return; } catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  const ok = await copyText(SHARE_TEXT + "\n" + SITE_URL);
+  toast(ok ? "لینک کۆپی کرا" : SITE_URL);
+}
+function shareFacebook() {
+  closeMenu();
+  // وێنەکە لە og:image ـی لاپەڕەکەوە دێت؛ دەقەکە بە quote
+  window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(SITE_URL) + "&quote=" + encodeURIComponent(SHARE_TEXT), "_blank", "noopener,noreferrer");
 }
 function openClearModal() {
   closeMenu();
