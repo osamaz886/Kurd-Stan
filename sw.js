@@ -1,7 +1,7 @@
-const VERSION = "kurdstan-v4.2";
+const VERSION = "kurdstan-v4.3";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
-const API_HOSTS = ["api.rss2json.com", "api.allorigins.win", "open.er-api.com", "wttr.in", "translate.googleapis.com", "corsproxy.io", "api.codetabs.com"];
+const API_HOSTS = ["api.rss2json.com", "api.allorigins.win", "open.er-api.com", "api.open-meteo.com", "translate.googleapis.com", "corsproxy.io", "api.codetabs.com"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

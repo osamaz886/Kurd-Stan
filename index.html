@@ -184,7 +184,7 @@
   <div class="mitem" onclick="clearAll()"><span class="ic">🗑️</span> سڕینەوەی پاشەکەوت/لایک/مێژوو</div>
 
   <div class="sep"></div>
-  <div style="text-align:center;color:#8a93a5;font-size:12px">Kurd Stan News v4.2 🇮🇶</div>
+  <div style="text-align:center;color:#8a93a5;font-size:12px">Kurd Stan News v4.3 🇮🇶</div>
 </div>
 
 <!-- ===== پانێڵی سەرچاوەکان ===== -->
@@ -697,15 +697,17 @@ function openOriginal(){ if(/^https?:/i.test(readerLink)) window.open(readerLink
 /* ===== ویدجێت: کەشوهەوا + نرخ ===== */
 const CITY = {IQ:"Erbil",US:"New York",GB:"London",TR:"Ankara",IR:"Tehran",SA:"Riyadh",DE:"Berlin",FR:"Paris",
   RU:"Moscow",IN:"Delhi",CN:"Beijing",JP:"Tokyo",UA:"Kyiv",IL:"Tel Aviv",EG:"Cairo"};
+const COORD = {IQ:[36.19,44.01],US:[40.71,-74.0],GB:[51.5,-0.12],TR:[39.93,32.86],IR:[35.69,51.39],SA:[24.71,46.68],DE:[52.52,13.4],FR:[48.85,2.35],RU:[55.75,37.62],IN:[28.61,77.2],CN:[39.9,116.4],JP:[35.68,139.69],UA:[50.45,30.52],IL:[32.08,34.78],EG:[30.04,31.24]};
 function setW(id,icon,val,label){
   const el=$(id); el.innerHTML=`<div class="wi">${esc(icon)}</div><div class="wv">${esc(val)}</div><div class="wl">${esc(label)}</div>`;
 }
 async function loadWidgets(){
-  fetch(`https://wttr.in/${encodeURIComponent(CITY[curCountry]||"Erbil")}?format=3`)
-    .then(r=>r.text()).then(t=>{
-      const rest = t.includes(":") ? t.slice(t.indexOf(":")+1).trim() : t.trim();
-      const sp = rest.indexOf(" ");
-      setW("wWeather", sp>0?rest.slice(0,sp):"🌤️", sp>0?rest.slice(sp+1):rest, CITY[curCountry]||"");
+  const co = COORD[curCountry] || COORD.IQ;
+  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${co[0]}&longitude=${co[1]}&current=temperature_2m,weather_code`)
+    .then(r=>r.json()).then(d=>{
+      const c = d.current, w = c.weather_code;
+      const ic = w===0?"☀️":w<=3?"⛅":w<=48?"🌫️":w<=67?"🌧️":w<=77?"❄️":w<=82?"🌦️":"⛈️";
+      setW("wWeather", ic, Math.round(c.temperature_2m)+"°C", CITY[curCountry]||"");
     }).catch(()=>setW("wWeather","🌤️","—","کەشوهەوا"));
   try{
     const d = await (await fetch("https://open.er-api.com/v6/latest/USD")).json();
