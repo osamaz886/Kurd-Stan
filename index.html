@@ -2314,7 +2314,8 @@ async function fetchMany(jobs) {
   const rs = await Promise.allSettled(jobs.map(j => j.soft ? Promise.race([fetchFeed(j.url, j), timeoutAfter(9000)]) : fetchFeed(j.url, j)));
   const buckets = [];
   let fail = 0;
-  rs.forEach(r => r.status === "fulfilled" ? buckets.push(r.value) : fail++);
+  const failed = [];
+  rs.forEach((r, k) => { if (r.status === "fulfilled") buckets.push(r.value); else { fail++; failed.push(jobs[k].src || "—"); } });
   // Round-robin interleave so every scroll mixes diverse sources and photos
   const all = [];
   const maxLen = Math.max(0, ...buckets.map(b => b.length));
@@ -2328,7 +2329,7 @@ async function fetchMany(jobs) {
   }
   const seen = new Set();
   const deduped = all.filter(i => !seen.has(i.link) && seen.add(i.link));
-  return { items: deduped.slice(0, 60), fail };
+  return { items: deduped.slice(0, 60), fail, failed };
 }
 
 // Verified direct RSS feeds per country (ALL aggregates top headlines across all regions/countries)
@@ -2530,7 +2531,7 @@ async function load(silent) {
     } else {
       rawItems = res.items;
       applySortAndRender();
-      if (res.fail) toast(`${res.fail} سەرچاوە بار نەبوو`);
+      if (res.fail) toast(`${res.fail} سەرچاوە بار نەبوو` + (mode === "KURDISH" && res.failed.length ? ": " + res.failed.join("، ") : ""));
     }
   } catch {
     if (id === reqId && !silent) $("news").innerHTML = `<div class="loader">${esc(ui.loadErr)}</div>`;
