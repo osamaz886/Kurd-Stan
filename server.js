@@ -21,6 +21,7 @@ const STATIC_PATHS = {
   '/icon-512.png': path.join(__dirname, 'icon-512.png'),
   '/icon-maskable-512.png': path.join(__dirname, 'icon-maskable-512.png'),
   '/apple-touch-icon.png': path.join(__dirname, 'apple-touch-icon.png'),
+  '/og-image.png': path.join(__dirname, 'og-image.png'),
 };
 
 app.disable('x-powered-by');
