@@ -664,7 +664,8 @@
   }
   body.light #reader { background: #f1f3f6; }
   #reader .inner { max-width: 700px; margin: auto; }
-  .rhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .rhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: -18px 0 14px; padding: 18px 0 10px; flex-wrap: wrap; position: sticky; top: 0; z-index: 5; background: #0e1117; }
+  body.light .rhead { background: #f1f3f6; }
   .rhead button, .rhead a {
     background: #1e2430;
     border: none;
@@ -1175,7 +1176,7 @@ const SVG_PATHS = {
 };
 const ic = (name, size = 16) => `<span class="svg-ic" aria-hidden="true"><svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${SVG_PATHS[name] || SVG_PATHS.newspaper}</svg></span>`;
 const TAB_ICONS = {
-  TOP_STORIES: "flame", WORLD: "globe", WAR: "shield", BUSINESS: "trending",
+  TOP_STORIES: "flame", KURDISH: "sun", WORLD: "globe", WAR: "shield", BUSINESS: "trending",
   TECHNOLOGY: "cpu", SPORTS: "trophy", SCIENCE: "atom", ENTERTAINMENT: "clapperboard",
   QUAKE: "activity", MINE: "rss", FOLLOW: "users"
 };
@@ -1235,7 +1236,7 @@ const KURDISTAN_CITIES = [
 const UI_I18N = {
   ckb: {
     tabs: {
-      TOP_STORIES: "سەرەکی", WORLD: "جیهان", WAR: "جەنگ",
+      TOP_STORIES: "سەرەکی", KURDISH: "کوردی", WORLD: "جیهان", WAR: "جەنگ",
       BUSINESS: "ئابووری", TECHNOLOGY: "تەکنەلۆژیا", SPORTS: "وەرزش", SCIENCE: "زانست",
       ENTERTAINMENT: "هونەر", QUAKE: "بوومەلەرزە", MINE: "سەرچاوەکانم", FOLLOW: "شوێنکەوتن"
     },
@@ -1252,7 +1253,7 @@ const UI_I18N = {
     panelRssHint: "سەرچاوەکان پێش زیادکردن دەپشکنرێن. نموونە:<br>• WordPress: <span dir='ltr'>site.com/feed</span><br>• Substack: <span dir='ltr'>name.substack.com</span><br>• Medium: <span dir='ltr'>medium.com/@name</span><br>• YouTube: <span dir='ltr'>youtube.com/feeds/videos.xml?channel_id=ID</span>",
     searchPh: "گەڕان...", searchBtn: "گەڕان", trAllOff: "وەرگێڕان بۆ کوردی", trAllOn: "وەرگێڕدراوە بۆ کوردی",
     backToNews: "گەڕانەوە بۆ هەواڵەکان", digestTitle: "کورتەی گرنگترین هەواڵەکانی ڕۆژ",
-    readerClose: "داخستن", readerOrig: "ڕەسەن", readerTrPage: "لاپەڕەی کوردی",
+    readerClose: "گەڕانەوە", readerOrig: "ڕەسەن", readerTrPage: "لاپەڕەی کوردی",
     actSave: "پاشەکەوت", actSaved: "پاشەکەوتکراو", actOrig: "ڕەسەن", actRead: "دەق", actShare: "هاوبەش",
     emptySaved: "هیچ پاشەکەوتکراوێک نییە", emptyHistory: "مێژووی خوێندنەوە بەتاڵە",
     emptyMine: "هیچ سەرچاوەیەکت زیاد نەکردووە", emptyFollow: "کەس یان بابەتێکت دیاری نەکردووە",
@@ -1269,7 +1270,7 @@ const UI_I18N = {
   },
   en: {
     tabs: {
-      TOP_STORIES: "Top", WORLD: "World", WAR: "War",
+      TOP_STORIES: "Top", KURDISH: "Kurdish", WORLD: "World", WAR: "War",
       BUSINESS: "Business", TECHNOLOGY: "Tech", SPORTS: "Sports", SCIENCE: "Science",
       ENTERTAINMENT: "Culture", QUAKE: "Quakes", MINE: "My Sources", FOLLOW: "Follow"
     },
@@ -1286,7 +1287,7 @@ const UI_I18N = {
     panelRssHint: "Feeds are verified before adding. Examples:<br>• WordPress: <span dir='ltr'>site.com/feed</span><br>• Substack: <span dir='ltr'>name.substack.com</span><br>• Medium: <span dir='ltr'>medium.com/@name</span><br>• YouTube: <span dir='ltr'>youtube.com/feeds/videos.xml?channel_id=ID</span>",
     searchPh: "Search...", searchBtn: "Search", trAllOff: "Translate to Kurdish", trAllOn: "Translated to Kurdish",
     backToNews: "Back to News", digestTitle: "Top Stories Digest",
-    readerClose: "Close", readerOrig: "Original", readerTrPage: "Kurdish View",
+    readerClose: "Back", readerOrig: "Original", readerTrPage: "Kurdish View",
     actSave: "Save", actSaved: "Saved", actOrig: "Orig", actRead: "Read", actShare: "Share",
     emptySaved: "No saved articles yet", emptyHistory: "Reading history is empty",
     emptyMine: "You haven't added any RSS sources yet", emptyFollow: "You aren't following any topics yet",
@@ -1303,7 +1304,7 @@ const UI_I18N = {
   },
   ar: {
     tabs: {
-      TOP_STORIES: "الرئيسية", WORLD: "العالم", WAR: "حرب",
+      TOP_STORIES: "الرئيسية", KURDISH: "كردي", WORLD: "العالم", WAR: "حرب",
       BUSINESS: "اقتصاد", TECHNOLOGY: "تقنية", SPORTS: "رياضة", SCIENCE: "علوم",
       ENTERTAINMENT: "ترفيه", QUAKE: "زلازل", MINE: "مصادري", FOLLOW: "متابعة"
     },
@@ -1320,7 +1321,7 @@ const UI_I18N = {
     panelRssHint: "يتم التحقق من الرابط قبل الإضافة:<br>• WordPress: <span dir='ltr'>site.com/feed</span><br>• Substack: <span dir='ltr'>name.substack.com</span>",
     searchPh: "بحث...", searchBtn: "بحث", trAllOff: "ترجمة الكل للكردية", trAllOn: "مترجم للكردية",
     backToNews: "العودة للأخبار", digestTitle: "أبرز أخبار اليوم",
-    readerClose: "إغلاق", readerOrig: "الأصل", readerTrPage: "الصفحة بالكردية",
+    readerClose: "رجوع", readerOrig: "الأصل", readerTrPage: "الصفحة بالكردية",
     actSave: "حفظ", actSaved: "محفوظ", actOrig: "الأصل", actRead: "نص", actShare: "مشاركة",
     emptySaved: "لا توجد مقالات محفوظة", emptyHistory: "سجل القراءة فارغ",
     emptyMine: "لم تضف أي مصادر بعد", emptyFollow: "لم تتابع أي مواضيع بعد",
@@ -1340,7 +1341,7 @@ const tUI = () => UI_I18N[curLang] || UI_I18N.en;
 
 // Clean logical tab order: Top (All Countries) -> World -> War -> Topics -> Quakes -> Sources -> Follow
 const TAB_KEYS = [
-  "TOP_STORIES","WORLD","WAR","BUSINESS",
+  "TOP_STORIES","KURDISH","WORLD","WAR","BUSINESS",
   "TECHNOLOGY","SPORTS","SCIENCE","ENTERTAINMENT","QUAKE","MINE","FOLLOW"
 ];
 const PALETTE = ["#1a73e8","#e91e63","#2e7d32","#ef6c00","#8e24aa","#00838f","#c62828"];
@@ -1774,7 +1775,7 @@ function applyI18n() {
   });
   $("q").placeholder = ui.searchPh;
   $("searchBtn").innerHTML = `${ic("search", 15)}<span>${esc(ui.searchBtn)}</span>`;
-  if ($("rCloseBtn")) $("rCloseBtn").innerHTML = `${ic("x", 15)}<span>${esc(ui.readerClose)}</span>`;
+  if ($("rCloseBtn")) $("rCloseBtn").innerHTML = `${ic(document.documentElement.dir === "rtl" ? "chevronRight" : "chevronLeft", 16)}<span>${esc(ui.readerClose)}</span>`;
   if ($("rOrigLink")) $("rOrigLink").innerHTML = `${ic("externalLink", 14)}<span>${esc(ui.readerOrig)}</span>`;
   if ($("rTransLink")) $("rTransLink").innerHTML = `${ic("languages", 15)}<span>${esc(ui.readerTrPage)}</span>`;
   rebuildSelectors();
@@ -2305,7 +2306,7 @@ async function fetchFeed(url, o = {}) {
     } catch {}
   }
   if (!raw) throw new Error("no-feed");
-  return raw.slice(0, o.limit || 40).map((it, idx) => norm(it, o, idx)).filter(i => Boolean(i.link));
+  return raw.slice(0, o.limit || 40).map((it, idx) => norm(it, o, idx)).filter(i => Boolean(i.link)).map(i => (o.ku ? Object.assign(i, { ku: true }) : i));
 }
 
 async function fetchMany(jobs) {
@@ -2446,6 +2447,13 @@ const DIRECT_FEEDS = {
   ],
 };
 
+/* Verified Kurdish-language sources (fail-soft: a dead feed is skipped).
+   To add more, append { url, src, ku: true, limit } here. */
+const KURDISH_FEEDS = [
+  { url: "https://www.kurdistan24.net/ckb/rss.xml", src: "کوردستان24", ku: true, limit: 30 },
+  { url: "https://shafaq.com/rss/ku", src: "شەفەق نیوز", ku: true, limit: 25 },
+];
+
 function buildJobs(hlOv) {
   if (oneJobs) return oneJobs;
   const gl = curCountry === "ALL" ? "IQ" : curCountry;
@@ -2453,6 +2461,7 @@ function buildJobs(hlOv) {
   if (mode === "MINE") return sources.map(s => ({ url: s.url, src: s.name, limit: 15 }));
   if (mode === "FOLLOW") return follows.map(f => ({ url: gSearch(`"${f}" when:7d`, main.gl, main.hl), google: true, limit: 12 }));
   if (searchQ) return [{ url: gSearch(searchQ, main.gl, main.hl), google: true }];
+  if (mode === "KURDISH") return KURDISH_FEEDS;
   if (mode === "TOP_STORIES") {
     return COUNTRY_FEEDS[curCountry] || COUNTRY_FEEDS.ALL;
   }
@@ -2708,6 +2717,7 @@ function openReader(it) {
 
   const ld = document.createElement("div"); ld.className = "loader"; ld.innerHTML = '<div class="spin"></div>'; b.appendChild(ld);
   $("reader").style.display = "block"; $("reader").scrollTop = 0; markRead(it);
+  if (!(history.state && history.state.reader)) history.pushState({ reader: 1 }, "");
 
   const shouldAutoTr = trAuto || curLang === "ckb";
   if (shouldAutoTr && it.title && !(it._tr && it._trd === trDialect)) {
@@ -2776,7 +2786,9 @@ function openReader(it) {
     })
     .catch(() => { if (rid !== readerId) return; ld.textContent = "دەقەکە بەردەست نەبوو؛ دەتوانیت بژاردەی «ڕەسەن» یان «لاپەڕەی کوردی» هەڵبژێریت."; });
 }
-function closeReader() { readerId++; $("reader").style.display = "none"; }
+function hideReader() { readerId++; $("reader").style.display = "none"; }
+function closeReader() { if (history.state && history.state.reader) history.back(); else hideReader(); }
+window.addEventListener("popstate", () => { if ($("reader").style.display === "block") hideReader(); });
 
 /* ===== Widgets Bar ===== */
 function setW(id, iconKey, val, label, sub) {
@@ -3240,7 +3252,7 @@ async function toggleCardTr(i) {
 }
 async function autoTranslate() {
   const gen = ++trGen, list = cur;
-  const todo = list.map((_, i) => i).filter(i => !(list[i]._tr && list[i]._trd === trDialect));
+  const todo = list.map((_, i) => i).filter(i => !list[i].ku && !(list[i]._tr && list[i]._trd === trDialect));
   // First translate top 10 headlines immediately (digest + top screen!)
   if (todo.length) {
     const first = todo.slice(0, 10);

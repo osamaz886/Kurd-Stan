@@ -1,4 +1,4 @@
-const VERSION = "kurdstan-v5.7";
+const VERSION = "kurdstan-v5.8";
 const SHELL = [
   "./",
   "./index.html",
