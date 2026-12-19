@@ -1649,7 +1649,9 @@ function renderDetail(type) {
       </div>
       <div class="sheet-sub">${curLang === "en" ? "Live Global Rates (vs IQD)" : "نرخی جیهانی ڕاستەوخۆ"}</div>
       ${rows}
-      <div class="hint">${curLang === "en" ? "Official global exchange rates updated automatically." : "نرخی فەرمیی جیهانی؛ لەوانەیە لە بازاڕی ناوخۆ کەمێک جیاواز بێت."}</div>
+      <div class="hint">${widgetData?.iqdSource === "market"
+        ? (curLang === "en" ? "Dollar: Baghdad market (parallel) rate; other currencies are derived from it." : "دۆلار: نرخی بازاڕی بەغدا؛ دراوەکانی تر لەسەر ئەوە حیساب کراون.") + ' <a href="https://iraqsm.com" target="_blank" rel="noopener noreferrer">Data: IQWealth</a>'
+        : (curLang === "en" ? "Official global exchange rates updated automatically." : "نرخی فەرمیی جیهانی؛ لەوانەیە لە بازاڕی ناوخۆ کەمێک جیاواز بێت.")}</div>
     `;
     calcConv();
     return;

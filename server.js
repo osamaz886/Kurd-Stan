@@ -791,6 +791,27 @@ app.get('/api/widgets', async (req, res) => {
     }
   };
 
+  // نرخی بازاڕی دۆلار (بەغدا) لە IQWealth — پێویستی بە IQWEALTH_KEY هەیە؛ ئەگەر نەبوو نرخی فەرمی بەکاردێت
+  const iqKey = (process.env.IQWEALTH_KEY || '').trim();
+  const mkCached = widgetCache.get('iq_market');
+  let market = mkCached || null;
+  if (!market && iqKey) {
+    try {
+      const ac = new AbortController();
+      const t = setTimeout(() => ac.abort(), 7000);
+      const mr = await fetch('https://iraqsm.com/api/v1/fx', { signal: ac.signal, headers: { 'Authorization': `Bearer ${iqKey}`, 'User-Agent': 'KurdStanNews/5.1' } });
+      clearTimeout(t);
+      if (mr.ok) {
+        const mj = await mr.json();
+        const buy = Number(mj?.data?.parallel?.buy), sell = Number(mj?.data?.parallel?.sell);
+        if (Number.isFinite(sell) && sell > 100) {
+          market = { buy: Number.isFinite(buy) ? buy : sell, sell, official: Number(mj?.data?.official?.cbi) || null, at: mj?.data?.parallel?.publishedAt || mj?.asOf || null };
+          widgetCache.set('iq_market', market, 30 * 60 * 1000);
+        }
+      }
+    } catch (e) { console.error('[market-rate]', e?.message || e); }
+  }
+
   const [weatherRes, aqiRes, fxRes, goldRes, silverRes, eqRes] = await Promise.allSettled([
     fetchJson(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,cloud_cover&hourly=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max&timezone=auto&forecast_days=7`),
     fetchJson(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi,pm10,pm2_5,carbon_monoxide,nitrogen_dioxide,sulphur_dioxide,ozone`),
@@ -824,7 +845,9 @@ app.get('/api/widgets', async (req, res) => {
   const payload = {
     weather: weatherRes.status === 'fulfilled' ? weatherRes.value : null,
     aqi: aqiRes.status === 'fulfilled' ? aqiRes.value : null,
-    rates: r ? { IQD: r.IQD, EUR: r.EUR, TRY: r.TRY, GBP: r.GBP, IRR: r.IRR, SAR: r.SAR, AED: r.AED } : null,
+    rates: r ? { IQD: market ? market.sell : r.IQD, EUR: r.EUR, TRY: r.TRY, GBP: r.GBP, IRR: r.IRR, SAR: r.SAR, AED: r.AED } : null,
+    iqdSource: market ? 'market' : 'official',
+    market,
     goldUsd: typeof gold?.price === 'number' ? gold.price : null,
     silverUsd: typeof silver?.price === 'number' ? silver.price : null,
     latestQuake,
