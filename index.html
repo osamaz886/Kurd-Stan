@@ -1626,6 +1626,15 @@ function renderDetail(type) {
     ];
     const opts = sel => curList.map(([k, l]) => `<option value="${k}" ${k === sel ? "selected" : ""}>${l}</option>`).join("");
     const toSel = activeConvFrom === "IQD" ? "USD" : "IQD";
+    const mkt = widgetData?.market?.sell || 0;
+    const locNames2 = { erbil: "هەولێر", sulaymaniah: "سلێمانی", duhok: "دهۆک", kirkuk: "کەرکووک", baghdad: "بەغدا" };
+    const mrows = mkt ? [
+      ["USD $1", `${Math.round(mkt).toLocaleString()} د.ع`],
+      ["USD $100", `${Math.round(mkt * 100).toLocaleString()} د.ع`],
+      ["EUR €1", `${Math.round(mkt / rates.EUR).toLocaleString()} د.ع`],
+      ["GBP £1", `${Math.round(mkt / rates.GBP).toLocaleString()} د.ع`],
+      ["TRY 1", `${(mkt / rates.TRY).toFixed(1)} د.ع`]
+    ].map(([l, v]) => `<div class="rate-row"><span>${esc(l)}</span><span class="rv">${esc(v)}</span></div>`).join("") : "";
     const rows = [
       ["USD $1", `${Math.round(rates.IQD).toLocaleString()} د.ع`],
       ["USD $100", `${Math.round(rates.IQD * 100).toLocaleString()} د.ع`],
@@ -1645,13 +1654,15 @@ function renderDetail(type) {
           <span>⇄</span>
           <select id="cvTo" onchange="calcConv()">${opts(toSel)}</select>
         </div>
+        ${mkt ? `<div class="conv-row" style="margin-top:8px"><select id="cvMode" onchange="calcConv()" style="width:100%"><option value="market">${curLang === "en" ? "Local market rate" : "نرخی بازاڕی ناوخۆ"}</option><option value="global">${curLang === "en" ? "Global (official) rate" : "نرخی جیهانی (فەرمی)"}</option></select></div>` : ""}
         <div class="conv-out" id="cvOut">...</div>
       </div>
+      ${mkt ? `<div class="sheet-sub">${curLang === "en" ? "Local Market Rates" : "نرخی بازاڕی ناوخۆ"}${widgetData.market.loc && curLang !== "en" ? " (" + (locNames2[widgetData.market.loc] || "") + ")" : ""}</div>
+      ${mrows}
+      <div class="hint"><a href="https://dinarlive.com" target="_blank" rel="noopener noreferrer">Data: Dinarlive</a></div>` : ""}
       <div class="sheet-sub">${curLang === "en" ? "Live Global Rates (vs IQD)" : "نرخی جیهانی ڕاستەوخۆ"}</div>
       ${rows}
-      <div class="hint">${widgetData?.iqdSource === "market"
-        ? (curLang === "en" ? "Dollar: Baghdad market (parallel) rate; other currencies are derived from it." : "دۆلار: نرخی بازاڕی بەغدا؛ دراوەکانی تر لەسەر ئەوە حیساب کراون.") + ' <a href="https://iraqsm.com" target="_blank" rel="noopener noreferrer">Data: IQWealth</a>'
-        : (curLang === "en" ? "Official global exchange rates updated automatically." : "نرخی فەرمیی جیهانی؛ لەوانەیە لە بازاڕی ناوخۆ کەمێک جیاواز بێت.")}</div>
+      <div class="hint">${curLang === "en" ? "Official global exchange rates updated automatically." : "نرخی فەرمیی جیهانی؛ لەوانەیە لە بازاڕی ناوخۆ کەمێک جیاواز بێت."}</div>
     `;
     calcConv();
     return;
@@ -1661,7 +1672,7 @@ function renderDetail(type) {
     $("sTitle").innerHTML = `${ic("goldBar", 18)}<span>${esc(ui.menuGold)}</span>`;
     const gOz = widgetData?.goldUsd;
     const sOz = widgetData?.silverUsd;
-    const iqd = widgetData?.rates?.IQD || 0;
+    const iqd = widgetData?.market?.sell || widgetData?.rates?.IQD || 0;
     if (typeof gOz !== "number") {
       body.innerHTML = '<div class="loader"><div class="spin"></div></div>';
       return;
@@ -1685,6 +1696,13 @@ function renderDetail(type) {
         <span class="rv">$${m.toFixed(2)}${iqd ? " · " + Math.round(m * iqd).toLocaleString() + " د.ع" : ""}</span>
       </div>`;
     }).join("");
+    const lg = widgetData?.market?.gold;
+    const locNames = { erbil: "هەولێر", sulaymaniah: "سلێمانی", duhok: "دهۆک", kirkuk: "کەرکووک", baghdad: "بەغدا" };
+    const locName = locNames[widgetData?.market?.loc] || "";
+    const localGoldHTML = lg ? `
+      <div class="sheet-sub">${curLang === "en" ? "Local market price per Mithqal (IQD)" : "نرخی بازاڕی ناوخۆ — مسقاڵ" + (locName ? " (" + locName + ")" : "")}</div>
+      ${[["24K", lg.k24], ["22K", lg.k22], ["21K", lg.k21], ["18K", lg.k18]].filter(x => x[1]).map(([k, v]) => `<div class="rate-row"><span>${ic("goldBar", 14)}${curLang === "en" ? `${k} Mithqal` : `مسقاڵی ${k}`}</span><span class="rv">${Math.round(v).toLocaleString()} د.ع</span></div>`).join("")}
+      <div class="hint"><a href="https://dinarlive.com" target="_blank" rel="noopener noreferrer">Data: Dinarlive</a></div>` : "";
     const silverHTML = typeof sOz === "number" ? `
       <div class="sheet-sub">${curLang === "en" ? "Silver (XAG)" : "زیو (Silver)"}</div>
       <div class="rate-row"><span>${curLang === "en" ? "1 Ounce" : "١ ئۆنس"}</span><span class="rv">$${sOz.toFixed(2)}${iqd ? " · " + Math.round(sOz * iqd).toLocaleString() + " د.ع" : ""}</span></div>
@@ -1696,6 +1714,7 @@ function renderDetail(type) {
         <div class="gv">$${Math.round(gOz).toLocaleString()}</div>
         <div class="gl">${curLang === "en" ? "Gold 1 Troy Ounce (XAU)" : "نرخی ١ ئۆنس زێڕ (XAU)"}</div>
       </div>
+      ${localGoldHTML}
       <div class="sheet-sub">${curLang === "en" ? "Price per Gram" : "نرخی گرام"}</div>
       ${kRows}
       <div class="sheet-sub">${curLang === "en" ? "Price per Mithqal (5g)" : "نرخی مسقاڵ (٥ گرام)"}</div>
@@ -1709,8 +1728,10 @@ function renderDetail(type) {
 }
 
 function calcConv() {
-  const rates = widgetData?.rates;
-  if (!rates) return;
+  const base = widgetData?.rates;
+  if (!base) return;
+  const useMkt = ($("cvMode")?.value || "market") === "market" && widgetData?.market?.sell;
+  const rates = useMkt ? { ...base, IQD: widgetData.market.sell } : base;
   const amt = Number($("cvAmt")?.value || 0);
   const from = $("cvFrom")?.value || "USD";
   const to = $("cvTo")?.value || "IQD";
@@ -2844,8 +2865,9 @@ async function loadWidgets() {
     } else {
       setW("wWeather", "cloudSun", "—", ui.wWeather, aqiSub);
     }
-    const iq = widgetData.rates?.IQD, eur = widgetData.rates?.EUR;
-    setW("wUsd", "dollar", iq ? Math.round(iq).toLocaleString() : "—", ui.wUsd);
+    const mk = widgetData.market?.sell;
+    const iq = mk || widgetData.rates?.IQD, eur = widgetData.rates?.EUR;
+    setW("wUsd", "dollar", iq ? Math.round(iq).toLocaleString() : "—", mk ? ui.wUsd + (curLang === "en" ? " · market" : " · بازاڕ") : ui.wUsd);
     setW("wEur", "euro", (iq && eur) ? Math.round(iq / eur).toLocaleString() : "—", ui.wEur);
     setW("wGold", "goldBar", typeof widgetData.goldUsd === "number" ? "$" + Math.round(widgetData.goldUsd).toLocaleString() : ui.wNews, ui.wGold);
     const lq = widgetData.latestQuake;

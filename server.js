@@ -791,25 +791,37 @@ app.get('/api/widgets', async (req, res) => {
     }
   };
 
-  // نرخی بازاڕی دۆلار (بەغدا) لە IQWealth — پێویستی بە IQWEALTH_KEY هەیە؛ ئەگەر نەبوو نرخی فەرمی بەکاردێت
-  const iqKey = (process.env.IQWEALTH_KEY || '').trim();
-  const mkCached = widgetCache.get('iq_market');
-  let market = mkCached || null;
-  if (!market && iqKey) {
-    try {
+  // نرخی بازاڕی دۆلار و زێڕ بە پێی نزیکترین شار — سەرچاوە: Dinarlive (API ی بەخۆڕایی، بێ کلیل)
+  const DL_LOCS = { erbil: [36.19, 44.01], sulaymaniah: [35.56, 45.43], duhok: [36.87, 42.99], kirkuk: [35.47, 44.39], baghdad: [33.31, 44.37] };
+  const dlLoc = Object.entries(DL_LOCS).map(([k, [a, b]]) => [k, (a - lat) ** 2 + (b - lon) ** 2]).sort((x, y) => x[1] - y[1])[0][0];
+  const dlNear = Math.sqrt(Math.min(...Object.values(DL_LOCS).map(([a, b]) => (a - lat) ** 2 + (b - lon) ** 2))) < 6; // نزیک عێراق
+  const dlKey = 'dl_' + dlLoc;
+  let market = widgetCache.get(dlKey) || null;
+  if (!market && dlNear) {
+    const getItem = async id => {
       const ac = new AbortController();
       const t = setTimeout(() => ac.abort(), 7000);
-      const mr = await fetch('https://iraqsm.com/api/v1/fx', { signal: ac.signal, headers: { 'Authorization': `Bearer ${iqKey}`, 'User-Agent': 'KurdStanNews/5.1' } });
-      clearTimeout(t);
-      if (mr.ok) {
+      try {
+        const mr = await fetch(`https://dinarlive.com/api/v2/get-price?id=${id}&location=${dlLoc}`, { signal: ac.signal, headers: { 'User-Agent': 'KurdStanNews/5.1' } });
+        if (!mr.ok) throw new Error('HTTP ' + mr.status);
         const mj = await mr.json();
-        const buy = Number(mj?.data?.parallel?.buy), sell = Number(mj?.data?.parallel?.sell);
-        if (Number.isFinite(sell) && sell > 100) {
-          market = { buy: Number.isFinite(buy) ? buy : sell, sell, official: Number(mj?.data?.official?.cbi) || null, at: mj?.data?.parallel?.publishedAt || mj?.asOf || null };
-          widgetCache.set('iq_market', market, 30 * 60 * 1000);
-        }
+        const v = Number(mj?.value);
+        return Number.isFinite(v) && v > 0 ? { v, at: mj?.created_at || null } : null;
+      } finally { clearTimeout(t); }
+    };
+    try {
+      const [usd, g24, g22, g21, g18] = await Promise.all([5, 3, 4, 2, 1].map(id => getItem(id).catch(e => { console.error('[dinarlive]', id, e?.message || e); return null; })));
+      if (usd && usd.v > 50000 && usd.v < 500000) {
+        market = {
+          loc: dlLoc,
+          usd100: usd.v,
+          sell: usd.v / 100,
+          at: usd.at,
+          gold: g24 ? { k24: g24.v, k22: g22?.v || null, k21: g21?.v || null, k18: g18?.v || null } : null,
+        };
+        widgetCache.set(dlKey, market, 15 * 60 * 1000);
       }
-    } catch (e) { console.error('[market-rate]', e?.message || e); }
+    } catch (e) { console.error('[dinarlive]', e?.message || e); }
   }
 
   const [weatherRes, aqiRes, fxRes, goldRes, silverRes, eqRes] = await Promise.allSettled([
@@ -845,7 +857,7 @@ app.get('/api/widgets', async (req, res) => {
   const payload = {
     weather: weatherRes.status === 'fulfilled' ? weatherRes.value : null,
     aqi: aqiRes.status === 'fulfilled' ? aqiRes.value : null,
-    rates: r ? { IQD: market ? market.sell : r.IQD, EUR: r.EUR, TRY: r.TRY, GBP: r.GBP, IRR: r.IRR, SAR: r.SAR, AED: r.AED } : null,
+    rates: r ? { IQD: r.IQD, EUR: r.EUR, TRY: r.TRY, GBP: r.GBP, IRR: r.IRR, SAR: r.SAR, AED: r.AED } : null,
     iqdSource: market ? 'market' : 'official',
     market,
     goldUsd: typeof gold?.price === 'number' ? gold.price : null,
