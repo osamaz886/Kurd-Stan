@@ -1725,17 +1725,22 @@ const SITE_URL = "https://kurd-stan.vercel.app";
 const SHARE_TEXT = "📰 Kurd Stan — ئەپی هەواڵی ڕۆژانە بە ٢٤ زمان!\nهەواڵی ڕۆژ، نرخی دراو و زێڕ، بوومەلەرزە و کەشوهەوا — هەمووی لە یەک شوێن و بێ دابەزاندن 👇";
 async function shareApp() {
   closeMenu();
-  const data = { title: "Kurd Stan", text: SHARE_TEXT, url: SITE_URL };
+  const full = SHARE_TEXT + "\n" + SITE_URL;
+  // فەیسبووک نووسینی ئامادەکراو وەرناگرێت، بۆیە نووسینەکە کۆپی دەکەین تا Paste بکرێت
+  const copied = await copyText(full);
+  const note = () => { if (copied) toast("نووسینەکە کۆپی کرا — ئەگەر دەرنەکەوت، Paste بکە"); };
   if (navigator.share) {
     try {
       const r = await fetch("og-image.png");
       const file = new File([await r.blob()], "kurd-stan.png", { type: "image/png" });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ ...data, files: [file] }); return; }
-    } catch (e) { if (e && e.name === "AbortError") return; }
-    try { await navigator.share(data); return; } catch (e) { if (e && e.name === "AbortError") return; }
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], text: full });
+        note(); return;
+      }
+    } catch (e) { if (e && e.name === "AbortError") { note(); return; } }
+    try { await navigator.share({ title: "Kurd Stan", text: full }); note(); return; } catch (e) { if (e && e.name === "AbortError") { note(); return; } }
   }
-  const ok = await copyText(SHARE_TEXT + "\n" + SITE_URL);
-  toast(ok ? "لینک کۆپی کرا" : SITE_URL);
+  toast(copied ? "نووسین و لینک کۆپی کرا" : SITE_URL);
 }
 function openClearModal() {
   closeMenu();
