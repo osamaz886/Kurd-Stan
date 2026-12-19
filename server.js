@@ -12,15 +12,16 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 
-const PUBLIC_FILES = new Set([
-  '/index.html',
-  '/manifest.webmanifest',
-  '/sw.js',
-  '/icon-192.png',
-  '/icon-512.png',
-  '/icon-maskable-512.png',
-  '/apple-touch-icon.png',
-]);
+// Literal path.join(__dirname, '...') calls let Vercel bundle each file into the function.
+const STATIC_PATHS = {
+  '/index.html': path.join(__dirname, 'index.html'),
+  '/manifest.webmanifest': path.join(__dirname, 'manifest.webmanifest'),
+  '/sw.js': path.join(__dirname, 'sw.js'),
+  '/icon-192.png': path.join(__dirname, 'icon-192.png'),
+  '/icon-512.png': path.join(__dirname, 'icon-512.png'),
+  '/icon-maskable-512.png': path.join(__dirname, 'icon-maskable-512.png'),
+  '/apple-touch-icon.png': path.join(__dirname, 'apple-touch-icon.png'),
+};
 
 app.disable('x-powered-by');
 app.use(express.json({ limit: '64kb' }));
@@ -903,8 +904,9 @@ app.use((req, res, next) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     return res.status(405).end();
   }
-  if (PUBLIC_FILES.has(req.path)) {
-    return res.sendFile(path.join(__dirname, req.path.slice(1)));
+  const staticFile = Object.prototype.hasOwnProperty.call(STATIC_PATHS, req.path) ? STATIC_PATHS[req.path] : null;
+  if (staticFile) {
+    return res.sendFile(staticFile);
   }
   next();
 });
