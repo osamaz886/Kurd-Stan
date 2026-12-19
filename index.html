@@ -2310,7 +2310,8 @@ async function fetchFeed(url, o = {}) {
 }
 
 async function fetchMany(jobs) {
-  const rs = await Promise.allSettled(jobs.map(j => fetchFeed(j.url, j)));
+  const timeoutAfter = (ms) => new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), ms));
+  const rs = await Promise.allSettled(jobs.map(j => j.soft ? Promise.race([fetchFeed(j.url, j), timeoutAfter(9000)]) : fetchFeed(j.url, j)));
   const buckets = [];
   let fail = 0;
   rs.forEach(r => r.status === "fulfilled" ? buckets.push(r.value) : fail++);
@@ -2447,12 +2448,21 @@ const DIRECT_FEEDS = {
   ],
 };
 
-/* Verified Kurdish-language sources (fail-soft: a dead feed is skipped).
-   To add more, append { url, src, ku: true, limit } here. */
+/* Kurdish sources. "soft" = not yet verified: skipped quietly if it fails or is slow.
+   Party sites are shown as party voices (via Google News site: search), same rule for each. */
 const KURDISH_FEEDS = [
-  { url: "https://www.kurdistan24.net/ckb/rss.xml", src: "کوردستان24", ku: true, limit: 30 },
-  { url: "https://shafaq.com/rss/ku", src: "شەفەق نیوز", ku: true, limit: 25 },
+  { url: "https://www.kurdistan24.net/ckb/rss.xml", src: "کوردستان24", ku: true, limit: 25 },
+  { url: "https://shafaq.com/rss/ku", src: "شەفەق نیوز", ku: true, limit: 20 },
+  { url: "https://xebat.net/ku/?feed=rss2", src: "خەبات", ku: true, soft: true, limit: 15 },
+  { url: "https://lvinpress.com/feed", src: "لڤین", ku: true, soft: true, limit: 15 },
+  { url: "https://www.basnews.com/ku/rss", src: "بەس نیوز", ku: true, soft: true, limit: 15 },
+  { url: "https://www.awene.com/rss", src: "ئاوێنە", ku: true, soft: true, limit: 15 },
+  { url: "https://www.nrttv.com/rss", src: "NRT", ku: true, soft: true, limit: 15 },
 ];
+function kurdishJobs(main) {
+  const party = (domain, name) => ({ url: gSearch(`site:${domain} when:14d`, main.gl, main.hl), google: true, src: name, soft: true, limit: 8 });
+  return [...KURDISH_FEEDS, party("kdp.info", "ماڵپەڕی پارتی (PDK)"), party("pukmedia.com", "ماڵپەڕی یەکێتی (YNK)")];
+}
 
 function buildJobs(hlOv) {
   if (oneJobs) return oneJobs;
@@ -2461,7 +2471,7 @@ function buildJobs(hlOv) {
   if (mode === "MINE") return sources.map(s => ({ url: s.url, src: s.name, limit: 15 }));
   if (mode === "FOLLOW") return follows.map(f => ({ url: gSearch(`"${f}" when:7d`, main.gl, main.hl), google: true, limit: 12 }));
   if (searchQ) return [{ url: gSearch(searchQ, main.gl, main.hl), google: true }];
-  if (mode === "KURDISH") return KURDISH_FEEDS;
+  if (mode === "KURDISH") return kurdishJobs(main);
   if (mode === "TOP_STORIES") {
     return COUNTRY_FEEDS[curCountry] || COUNTRY_FEEDS.ALL;
   }
@@ -3252,7 +3262,8 @@ async function toggleCardTr(i) {
 }
 async function autoTranslate() {
   const gen = ++trGen, list = cur;
-  const todo = list.map((_, i) => i).filter(i => !list[i].ku && !(list[i]._tr && list[i]._trd === trDialect));
+  const KU_LETTERS = /[ەێۆڕڵ]/;
+  const todo = list.map((_, i) => i).filter(i => !list[i].ku && !KU_LETTERS.test(list[i].title || "") && !(list[i]._tr && list[i]._trd === trDialect));
   // First translate top 10 headlines immediately (digest + top screen!)
   if (todo.length) {
     const first = todo.slice(0, 10);
