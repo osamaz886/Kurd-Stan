@@ -1726,19 +1726,13 @@ const SHARE_TEXT = "📰 Kurd Stan — ئەپی هەواڵی ڕۆژانە بە �
 async function shareApp() {
   closeMenu();
   const full = SHARE_TEXT + "\n" + SITE_URL;
-  // فەیسبووک نووسینی ئامادەکراو وەرناگرێت، بۆیە نووسینەکە کۆپی دەکەین تا Paste بکرێت
+  // وەک نموونەی نووری قورئان: تەنها لینک دەنێرین تا فەیسبووک/واتسئاپ/تێلێگرام کارتی وێنەدار (og:image) دروست بکەن
+  // نووسینەکەش کۆپی دەکرێت بۆ Paste
   const copied = await copyText(full);
-  const note = () => { if (copied) toast("نووسینەکە کۆپی کرا — ئەگەر دەرنەکەوت، Paste بکە"); };
+  const note = () => { if (copied) toast("نووسینەکە کۆپی کرا — لە خانەی پۆست Paste بکە"); };
   if (navigator.share) {
-    try {
-      const r = await fetch("og-image.png");
-      const file = new File([await r.blob()], "kurd-stan.png", { type: "image/png" });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], text: full });
-        note(); return;
-      }
-    } catch (e) { if (e && e.name === "AbortError") { note(); return; } }
-    try { await navigator.share({ title: "Kurd Stan", text: full }); note(); return; } catch (e) { if (e && e.name === "AbortError") { note(); return; } }
+    try { await navigator.share({ title: "Kurd Stan", text: SHARE_TEXT, url: SITE_URL }); note(); return; }
+    catch (e) { if (e && e.name === "AbortError") { note(); return; } }
   }
   toast(copied ? "نووسین و لینک کۆپی کرا" : SITE_URL);
 }
