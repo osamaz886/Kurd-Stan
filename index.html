@@ -2553,10 +2553,6 @@ function setMode(m) { mode = m; view = "feed"; searchQ = ""; $("q").value = ""; 
 function setLang(v) {
   curLang = LANGS[v] ? v : "ckb";
   localStorage.setItem("newsLang", curLang);
-  if (curLang === "ckb") {
-    trAuto = true;
-    localStorage.setItem("trAuto", "1");
-  }
   view = "feed"; oneJobs = null;
   applyI18n();
   load();
@@ -2730,7 +2726,7 @@ function openReader(it) {
   $("reader").style.display = "block"; $("reader").scrollTop = 0; markRead(it);
   if (!(history.state && history.state.reader)) history.pushState({ reader: 1 }, "");
 
-  const shouldAutoTr = trAuto || curLang === "ckb";
+  const shouldAutoTr = trAuto && !it.ku && !/[ەێۆڕڵ]/.test(it.title || "");
   if (shouldAutoTr && it.title && !(it._tr && it._trd === trDialect)) {
     translateBatch([it.title], false).then(([trT]) => {
       if (rid !== readerId || !trT) return;
@@ -2850,7 +2846,8 @@ const TR_BTN = {
   kmrl: `${ic("languages", 14)}<span>Kurmancî</span>`
 };
 let trDialect = ["ckb","kmr","kmrl"].includes(localStorage.getItem("trDialect")) ? localStorage.getItem("trDialect") : "ckb";
-let trAuto = localStorage.getItem("trAuto") === null ? curLang === "ckb" : localStorage.getItem("trAuto") === "1";
+// Translation is manual: off until the user presses the green button at the top (key v2 ignores old saved "on" values)
+let trAuto = localStorage.getItem("trAuto_v2") === "1";
 let trCache = store.get("trCache_v2", {});
 let trGen = 0, serverTrAvailable = true;
 
@@ -3297,12 +3294,12 @@ function syncTrUI() {
   $("trAllBtn").innerHTML = `${ic("languages", 15)}<span>${esc(trAuto ? ui.trAllOn : ui.trAllOff)}</span>`;
 }
 function toggleAuto() {
-  trAuto = !trAuto; localStorage.setItem("trAuto", trAuto ? "1" : ""); syncTrUI();
+  trAuto = !trAuto; localStorage.setItem("trAuto_v2", trAuto ? "1" : ""); syncTrUI();
   if (trAuto) autoTranslate(); else { trGen++; cur.forEach(it => { it._show = false; }); paintAll(); }
 }
 function setDialect(v) {
   trDialect = v; localStorage.setItem("trDialect", v);
-  trAuto = true; localStorage.setItem("trAuto", "1");
+  trAuto = true; localStorage.setItem("trAuto_v2", "1");
   trGen++;
   cur.forEach(it => { if (it._trd !== v) { it._tr = null; it._show = false; } });
   paintAll(); syncTrUI();
