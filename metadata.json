@@ -1,0 +1,8 @@
+{
+  "name": "Kurd Stan",
+  "description": "ئەپی هەواڵی ڕۆژانە بە ٢٤ زمان",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

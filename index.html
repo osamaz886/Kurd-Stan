@@ -1,0 +1,3345 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kurd Stan</title>
+<meta name="description" content="ئەپی هەواڵی ڕۆژانە بە ٢٤ زمان">
+<meta property="og:title" content="Kurd Stan">
+<meta property="og:description" content="ئەپی هەواڵی ڕۆژانە بە ٢٤ زمان">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1a73e8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kurd Stan">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  * { box-sizing: border-box; }
+  :root { --fs: clamp(14.5px, 1.05vw + 10.5px, 17.5px); }
+  html, body { margin: 0; overflow-x: hidden; }
+  body {
+    font-family: Tahoma, "Noto Naskh Arabic", system-ui, -apple-system, sans-serif;
+    background: #0e1117;
+    color: #e6e6e6;
+    transition: background .25s, color .25s;
+    min-height: 100vh;
+  }
+  body.light { background: #f1f3f6; color: #222; }
+  #top { position: sticky; top: 0; z-index: 20; background: #0e1117; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+  body.light #top { background: #f1f3f6; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+  header {
+    background: linear-gradient(135deg, #1a73e8, #0d47a1);
+    padding: 13px 56px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 3px 10px rgba(0,0,0,.35);
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  header h1 { margin: 0; font-size: 21px; color: #fff; letter-spacing: .2px; }
+  .hbtns { position: absolute; top: 50%; transform: translateY(-50%); display: flex; gap: 6px; }
+  .hbtns.r { right: 12px; }
+  .hbtns.l { left: 12px; }
+  .hbtns button {
+    background: rgba(255,255,255,.2);
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    border-radius: 9px;
+    padding: 6px 11px;
+    cursor: pointer;
+    line-height: 1;
+    transition: background .15s;
+  }
+  .hbtns button:hover { background: rgba(255,255,255,.32); }
+
+  .bar { padding: 7px 12px; text-align: center; }
+  .bar.row2 { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; align-items: center; }
+  select, input[type=text], input[type=number], input:not([type]), input[type=url] {
+    padding: 9px 11px;
+    border-radius: 10px;
+    border: 1px solid #2b3344;
+    background: #1e2430;
+    color: #fff;
+    font-size: 14px;
+    font-family: inherit;
+    max-width: 100%;
+  }
+  body.light select, body.light input:not([type=checkbox]) {
+    background: #fff;
+    color: #222;
+    border: 1px solid #d5dbe3;
+  }
+  .search { display: flex; gap: 6px; justify-content: center; align-items: center; max-width: 820px; margin: 0 auto; }
+  .search-wrap { position: relative; flex: 1; max-width: 380px; display: flex; align-items: center; }
+  .search-wrap input { width: 100%; padding-inline-end: 32px; }
+  .search-clear {
+    position: absolute;
+    inset-inline-end: 6px;
+    background: none !important;
+    border: none;
+    color: #8a93a5 !important;
+    font-size: 15px;
+    padding: 4px 6px !important;
+    cursor: pointer;
+    display: none;
+  }
+  .search-clear.show { display: inline-flex; }
+  .search button.sbtn, .pbtn {
+    padding: 9px 15px;
+    border: none;
+    border-radius: 10px;
+    background: #1a73e8;
+    color: #fff;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background .15s;
+  }
+  .search button.sbtn:hover, .pbtn:hover { background: #155fc2; }
+  .pbtn.danger { background: #c62828; }
+  .pbtn.danger:hover { background: #a81f1f; }
+  .pbtn.secondary { background: #2a3242; color: #e6e6e6; }
+  body.light .pbtn.secondary { background: #e2e6ec; color: #222; }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 9px 12px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button {
+    flex-shrink: 0;
+    padding: 7px 13px;
+    border: none;
+    border-radius: 20px;
+    background: #1e2430;
+    color: #c5ccd8;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background .18s, color .18s;
+    white-space: nowrap;
+  }
+  body.light .tabs button { background: #e2e6ec; color: #3a404c; }
+  .tabs button:hover { background: #283042; color: #fff; }
+  body.light .tabs button:hover { background: #d5dbe4; color: #111; }
+  .tabs button.active { background: #1a73e8; color: #fff; font-weight: bold; }
+  .tabs button[data-m="QUAKE"].active { background: #d32f2f; }
+
+  #trBar { align-items: center; padding-top: 0; }
+  .trall {
+    padding: 9px 14px;
+    border: none;
+    border-radius: 10px;
+    background: #232a38;
+    color: #cdd5e0;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  body.light .trall { background: #e2e6ec; color: #333; }
+  .trall.on { background: #2e7d32; color: #fff; }
+
+  /* ===== Sort Bar ===== */
+  .sort-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    max-width: 820px;
+    margin: 4px auto 0;
+    padding: 4px 12px 0;
+    flex-wrap: wrap;
+  }
+  .sort-pills { display: inline-flex; gap: 6px; }
+  .sort-pills button {
+    border: 1px solid #2b3344;
+    background: #171c26;
+    color: #aeb7c7;
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 12.5px;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  body.light .sort-pills button { background: #fff; border-color: #d5dbe3; color: #444; }
+  .sort-pills button.active { background: #1a73e8; color: #fff; border-color: #1a73e8; font-weight: bold; }
+  .sort-info { font-size: 12px; color: #8a93a5; }
+
+  .view-banner {
+    display: none;
+    max-width: 796px;
+    margin: 8px auto 0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #171c26;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  body.light .view-banner { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  .view-banner button {
+    border: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    background: #1a73e8;
+    color: #fff;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+  }
+
+  /* ===== News Grid & Cards ===== */
+  .grid {
+    padding: 12px 12px 88px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    max-width: 680px;
+    margin: auto;
+  }
+  @media (min-width: 700px) { .grid { grid-template-columns: 1fr 1fr; max-width: 820px; } }
+  .card {
+    background: #171c26;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,.32);
+    transition: opacity .2s, transform .15s;
+    display: flex;
+    flex-direction: column;
+  }
+  body.light .card { background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.1); }
+  .card.read { opacity: .52; }
+  .svg-ic { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; line-height: 0; vertical-align: middle; }
+  .svg-ic svg { display: block; }
+  .hbtns button { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; padding: 0; }
+  header h1 { display: inline-flex; align-items: center; gap: 8px; }
+  .media-box { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 158px; overflow: hidden; background: #1a202c; cursor: pointer; }
+  .media-box img.hero { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s ease; }
+  .media-box:hover img.hero { transform: scale(1.03); }
+  .vid-badge {
+    position: absolute;
+    bottom: 10px;
+    inset-inline-end: 10px;
+    background: rgba(0,0,0,.78);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    z-index: 2;
+    box-shadow: 0 2px 8px rgba(0,0,0,.4);
+  }
+  .thumb {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    color: #fff;
+    text-align: center;
+  }
+  .thumb .logo-wrap {
+    width: 62px;
+    height: 62px;
+    border-radius: 16px;
+    background: rgba(255,255,255,.96);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,.28);
+    overflow: hidden;
+    padding: 6px;
+  }
+  .thumb .logo-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .thumb .logo-wrap span { font-size: 28px; }
+  .thumb .ch-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0,0,0,.45);
+    max-width: 90%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .rank-badge {
+    position: absolute;
+    top: 10px;
+    inset-inline-start: 10px;
+    background: linear-gradient(135deg, #e53935, #ff6f00);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.4);
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .card .body { padding: 12px 14px; display: flex; flex-direction: column; flex: 1; }
+  .card a.t {
+    color: inherit;
+    text-decoration: none;
+    font-size: var(--fs);
+    font-weight: bold;
+    line-height: 1.65;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .card a.t:hover { color: #4da3ff; }
+  .meta {
+    margin-top: auto;
+    font-size: 12px;
+    color: #8a93a5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .meta .src-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #4da3ff;
+    font-weight: bold;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .meta .src-pill img { width: 15px; height: 15px; border-radius: 4px; object-fit: contain; background: #fff; flex-shrink: 0; }
+  .acts { display: flex; gap: 6px; margin-top: 10px; }
+  .acts button {
+    flex: 1;
+    padding: 8px 4px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    background: #232a38;
+    color: #cdd5e0;
+    font-size: 12px;
+    font-family: inherit;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: background .15s, color .15s;
+  }
+  body.light .acts button { background: #eef1f5; color: #333; }
+  .acts button:hover { background: #2d3648; color: #fff; }
+  body.light .acts button:hover { background: #e1e6ee; color: #111; }
+  .acts .saved { background: #1a73e8; color: #fff; }
+  .acts .on { background: #2e7d32; color: #fff; }
+
+  /* ===== Dedicated Earthquake Section ===== */
+  .quake-summary {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    background: linear-gradient(135deg, #b71c1c, #e65100);
+    border-radius: 14px;
+    padding: 14px;
+    color: #fff;
+    text-align: center;
+  }
+  .quake-summary .qs-val { font-size: 20px; font-weight: 800; }
+  .quake-summary .qs-lbl { font-size: 11.5px; opacity: .9; margin-top: 2px; }
+  .qcard {
+    background: #171c26;
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,.3);
+    border-inline-start: 4px solid #43a047;
+  }
+  body.light .qcard { background: #fff; box-shadow: 0 3px 10px rgba(0,0,0,.09); }
+  .qcard.sev-med { border-inline-start-color: #fb8c00; }
+  .qcard.sev-high { border-inline-start-color: #e53935; }
+  .qmag {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    background: #2e7d32;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-weight: 800;
+  }
+  .qcard.sev-med .qmag { background: #ef6c00; }
+  .qcard.sev-high .qmag { background: #c62828; }
+  .qmag .mv { font-size: 19px; line-height: 1.1; }
+  .qmag .ml { font-size: 10.5px; opacity: .92; margin-top: 2px; }
+  .qinfo { flex: 1; min-width: 0; }
+  .qinfo .qplace { font-size: 14.5px; font-weight: 700; line-height: 1.5; margin-bottom: 5px; }
+  .qmeta { font-size: 12px; color: #8a93a5; display: flex; flex-wrap: wrap; gap: 10px; line-height: 1.5; }
+  .qmeta span { display: inline-flex; align-items: center; gap: 4px; }
+  .qlink {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 7px;
+    font-size: 12px;
+    color: #4da3ff;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .loader {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 42px 16px;
+    color: #8a93a5;
+    line-height: 2;
+  }
+  .loader .empty-act { margin-top: 14px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .spin {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    border: 3px solid #1a73e8;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: sp .9s linear infinite;
+  }
+  @keyframes sp { to { transform: rotate(360deg); } }
+
+  #refresh {
+    position: fixed;
+    bottom: 20px;
+    inset-inline-end: 20px;
+    width: 52px;
+    height: 52px;
+    border: none;
+    border-radius: 50%;
+    background: #1a73e8;
+    color: #fff;
+    font-size: 21px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0,0,0,.45);
+    z-index: 18;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #refresh:hover { background: #155fc2; }
+  .toast {
+    position: fixed;
+    bottom: 84px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1a73e8;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    opacity: 0;
+    transition: opacity .25s;
+    z-index: 95;
+    pointer-events: none;
+    text-align: center;
+    max-width: 90%;
+    box-shadow: 0 4px 16px rgba(0,0,0,.35);
+  }
+  .toast.show { opacity: 1; }
+
+  /* ===== Menu Drawer ===== */
+  #overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 39; }
+  #menu {
+    position: fixed;
+    top: 0;
+    inset-inline-start: -300px;
+    width: 286px;
+    max-width: 86vw;
+    height: 100%;
+    background: #171c26;
+    z-index: 40;
+    transition: inset-inline-start .28s ease, visibility .28s;
+    visibility: hidden;
+    padding: 16px 14px 28px;
+    box-shadow: 0 0 24px rgba(0,0,0,.5);
+    overflow-y: auto;
+  }
+  body.light #menu { background: #fff; box-shadow: 0 0 24px rgba(0,0,0,.22); }
+  #menu.open { inset-inline-start: 0; visibility: visible; }
+  .mhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 4px 12px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid #2a3040;
+  }
+  body.light .mhead { border-color: #e3e7ed; }
+  .mhead h2 { color: #4da3ff; font-size: 19px; margin: 0; display: inline-flex; align-items: center; gap: 8px; }
+  .mclose {
+    background: #232a38;
+    border: none;
+    color: inherit;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    font-size: 16px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  body.light .mclose { background: #eef1f5; }
+  .mitem {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14.5px;
+    color: inherit;
+    text-decoration: none;
+    width: 100%;
+    border: none;
+    background: transparent;
+    text-align: start;
+    font-family: inherit;
+    transition: background .15s;
+  }
+  .mitem:hover { background: #1f2735; }
+  body.light .mitem:hover { background: #eef1f5; }
+  .mitem .ic { width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: #4da3ff; }
+  .mitem .ic[data-ic="flame"] { color: #ff7043; }
+  .mitem .ic[data-ic="activity"] { color: #ef5350; }
+  .mitem .ic[data-ic="cloudSun"] { color: #38bdf8; }
+  .mitem .ic[data-ic="wind"] { color: #26c6da; }
+  .mitem .ic[data-ic="dollar"] { color: #66bb6a; }
+  .mitem .ic[data-ic="goldBar"] { color: #f59e0b; }
+  .mitem .ic[data-ic="send"] { color: #2fa8dc; }
+  .mitem.danger .ic { color: #ff6b6b; }
+  .mitem .lbl { flex: 1; line-height: 1.4; }
+  .mitem .badge {
+    margin-inline-start: auto;
+    min-width: 24px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    background: #232b3b;
+    color: #9bb8e8;
+  }
+  body.light .mitem .badge { background: #eef1f5; color: #1a73e8; }
+  .mitem .badge.pink { color: #ff6b9d; }
+  .mitem.danger .lbl { color: #ff7b7b; }
+  .sep { border-top: 1px solid #2a3040; margin: 10px 0; }
+  body.light .sep { border-color: #e3e7ed; }
+  .tg .lbl { color: #2fa8dc; font-weight: bold; }
+  .mver { text-align: center; color: #8a93a5; font-size: 12px; padding-top: 6px; }
+
+  /* ===== Interactive Widgets ===== */
+  .widgets {
+    display: flex;
+    gap: 10px;
+    padding: 10px 12px 6px;
+    overflow-x: auto;
+    max-width: 820px;
+    margin: auto;
+    scrollbar-width: none;
+  }
+  .widgets::-webkit-scrollbar { display: none; }
+  button.wcard {
+    position: relative;
+    flex: 1 0 116px;
+    background: #161c27;
+    color: inherit;
+    border: 1px solid #283244;
+    border-radius: 13px;
+    padding: 12px 10px 11px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,.24);
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform .15s ease, border-color .15s ease, background .15s ease, box-shadow .15s ease;
+  }
+  button.wcard:hover, button.wcard:focus-visible {
+    transform: translateY(-2px);
+    border-color: #4da3ff;
+    background: #1d2636;
+    box-shadow: 0 6px 18px rgba(26,115,232,.18);
+    outline: none;
+  }
+  button.wcard:active { transform: translateY(0); }
+  body.light button.wcard {
+    background: #fff;
+    border-color: #dbe2ec;
+    box-shadow: 0 2px 8px rgba(15,23,42,.06);
+  }
+  body.light button.wcard:hover, body.light button.wcard:focus-visible {
+    border-color: #1a73e8;
+    background: #f5f9ff;
+    box-shadow: 0 6px 16px rgba(26,115,232,.12);
+  }
+  .wchev {
+    position: absolute;
+    top: 8px;
+    inset-inline-end: 8px;
+    color: #7c879c;
+    opacity: .6;
+    transition: color .15s, opacity .15s, transform .15s;
+  }
+  button.wcard:hover .wchev, button.wcard:focus-visible .wchev { color: #4da3ff; opacity: 1; }
+  .wi { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 11px; background: rgba(77,163,255,.12); color: #4da3ff; margin: 0 auto 6px; }
+  #wWeather .wi { background: rgba(56,189,248,.14); color: #38bdf8; }
+  #wUsd .wi { background: rgba(102,187,106,.14); color: #66bb6a; }
+  #wEur .wi { background: rgba(96,165,250,.14); color: #60a5fa; }
+  #wGold .wi { background: rgba(245,158,11,.16); color: #f59e0b; }
+  #wOil .wi { background: rgba(148,163,184,.16); color: #94a3b8; }
+  #wQuake .wi { background: rgba(239,83,80,.15); color: #ef5350; }
+  .wv { font-size: 14px; font-weight: 700; margin-top: 2px; white-space: nowrap; letter-spacing: .1px; }
+  .wl { font-size: 11px; font-weight: 500; color: #8d97ab; margin-top: 3px; line-height: 1.35; }
+  .wsub { font-size: 10.5px; font-weight: 600; color: #26c6da; margin-top: 2px; line-height: 1.25; white-space: nowrap; }
+  body.light .wsub { color: #00838f; }
+
+  #digest {
+    display: none;
+    max-width: 796px;
+    margin: 8px auto 0;
+    background: linear-gradient(135deg, #1a73e8, #0d47a1);
+    border-radius: 14px;
+    padding: 12px 16px;
+    color: #fff;
+  }
+  #digest summary { cursor: pointer; font-weight: bold; font-size: 15px; display: flex; align-items: center; gap: 7px; list-style: none; }
+  #digest summary::-webkit-details-marker { display: none; }
+  #digest ol { margin: 10px 0 0; padding-inline-start: 22px; }
+  #digest li { font-size: 13.5px; line-height: 1.9; }
+  #digest a { color: #ffe082; text-decoration: none; }
+  #digest a:hover { text-decoration: underline; }
+
+  /* ===== Reader ===== */
+  #reader {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0e1117;
+    z-index: 65;
+    overflow-y: auto;
+    padding: 18px 16px 64px;
+  }
+  body.light #reader { background: #f1f3f6; }
+  #reader .inner { max-width: 700px; margin: auto; }
+  .rhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .rhead button, .rhead a {
+    background: #1e2430;
+    border: none;
+    color: inherit;
+    font-size: 14px;
+    border-radius: 10px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-family: inherit;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  body.light .rhead button, body.light .rhead a { background: #e2e6ec; }
+  #reader h2 { color: #4da3ff; line-height: 1.7; font-size: 20px; margin: 8px 0; }
+  .rmeta { color: #8a93a5; font-size: 13px; margin-bottom: 14px; }
+  .rtext { line-height: 2; font-size: 16px; word-break: break-word; }
+  .rtext p { margin: 0 0 14px; }
+  .rimg { max-width: 100%; width: 100%; max-height: 420px; object-fit: cover; border-radius: 12px; margin: 8px 0 14px; display: block; background: #1a202c; }
+  .rvid-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; margin: 8px 0 14px; background: #000; }
+  .rvid-wrap iframe, .rvid-wrap video { width: 100%; height: 100%; border: 0; display: block; }
+
+  /* ===== Panels, Detail Sheet & Modal ===== */
+  #panel, #sheet, #modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.68);
+    z-index: 60;
+    overflow-y: auto;
+    padding: 16px 12px 36px;
+  }
+  #sheet { z-index: 70; }
+  #modal { z-index: 85; align-items: center; justify-content: center; }
+  #modal.open { display: flex; }
+  .pbox, .sbox, .mbox {
+    max-width: 560px;
+    width: 100%;
+    margin: 12px auto;
+    background: #171c26;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 10px 32px rgba(0,0,0,.5);
+  }
+  .mbox { max-width: 420px; margin: auto; }
+  body.light .pbox, body.light .sbox, body.light .mbox { background: #fff; }
+  .phead { display: flex; justify-content: space-between; align-items: center; font-size: 17px; margin-bottom: 12px; gap: 8px; }
+  .phead button {
+    background: #232a38;
+    border: none;
+    color: inherit;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    font-size: 16px;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  body.light .phead button { background: #eef1f5; }
+  .pbox h3 { font-size: 15px; color: #4da3ff; margin: 18px 0 8px; }
+  .pbox input, .mbox input { width: 100%; margin-bottom: 8px; }
+  .mbox p { font-size: 14px; line-height: 1.8; color: #cdd5e0; margin: 6px 0 14px; }
+  body.light .mbox p { color: #3a404c; }
+  .macts { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+  .hint { font-size: 12px; color: #8a93a5; line-height: 1.85; margin: 6px 0 8px; }
+  .prow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    margin: 5px 0;
+    border-radius: 10px;
+    background: #1e2430;
+  }
+  body.light .prow { background: #eef1f5; }
+  .prow .rn { flex: 1; cursor: pointer; font-size: 14px; display: inline-flex; align-items: center; gap: 7px; }
+  .prow button {
+    border: none;
+    border-radius: 8px;
+    padding: 6px 10px;
+    cursor: pointer;
+    background: #2a3040;
+    color: #fff;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  body.light .prow button { background: #dde2ea; color: #222; }
+  .prow button:disabled { opacity: .4; cursor: default; }
+
+  /* ===== Detail Sheet Interior ===== */
+  .city-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; margin-bottom: 6px; }
+  .city-row::-webkit-scrollbar { display: none; }
+  .city-row button {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border-radius: 16px;
+    border: 1px solid #2d364a;
+    background: #1f2634;
+    color: #c5ccd8;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12.5px;
+  }
+  body.light .city-row button { background: #eef1f5; border-color: #d5dbe3; color: #333; }
+  .city-row button.active { background: #1a73e8; border-color: #1a73e8; color: #fff; font-weight: 700; }
+
+  .wx-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #1a73e8, #0d47a1);
+    border-radius: 14px;
+    padding: 18px;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .wx-hero .wx-temp { font-size: 40px; font-weight: 800; line-height: 1; }
+  .wx-hero .wx-cond { font-size: 14px; margin-top: 6px; opacity: .95; }
+  .wx-hero .wx-ic { font-size: 52px; }
+  .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+  @media (min-width: 480px) { .stat-grid { grid-template-columns: repeat(3, 1fr); } }
+  .stat-box {
+    background: #1f2634;
+    border-radius: 11px;
+    padding: 10px;
+    text-align: center;
+  }
+  body.light .stat-box { background: #eef1f5; }
+  .stat-box .sv { font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+  .stat-box .sl { font-size: 11px; color: #8a93a5; margin-top: 3px; }
+  .hourly-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; scrollbar-width: none; }
+  .hourly-strip::-webkit-scrollbar { display: none; }
+  .h-item {
+    flex-shrink: 0;
+    min-width: 60px;
+    background: #1f2634;
+    border-radius: 11px;
+    padding: 8px 6px;
+    text-align: center;
+    font-size: 12px;
+  }
+  body.light .h-item { background: #eef1f5; }
+  .h-item .hi { font-size: 20px; margin: 3px 0; }
+  .day-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 10px;
+    border-radius: 10px;
+    background: #1f2634;
+    margin-bottom: 6px;
+    font-size: 13.5px;
+  }
+  body.light .day-row { background: #eef1f5; }
+  .day-row .dr-ic { font-size: 20px; width: 32px; text-align: center; }
+  .day-row .dr-day { flex: 1; }
+  .day-row .dr-rain { font-size: 11.5px; color: #4da3ff; margin-inline: 8px; display: inline-flex; align-items: center; gap: 3px; }
+  .day-row .dr-temp { font-weight: 700; direction: ltr; }
+
+  .aqi-hero {
+    border-radius: 14px;
+    padding: 18px;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .aqi-hero .an { font-size: 40px; font-weight: 800; line-height: 1.1; }
+  .aqi-hero .at { font-size: 16px; font-weight: 700; margin-top: 4px; }
+  .aqi-hero .ad { font-size: 13px; margin-top: 6px; opacity: .94; line-height: 1.6; }
+
+  .conv-box {
+    background: #1f2634;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  body.light .conv-box { background: #eef1f5; }
+  .conv-row { display: flex; gap: 8px; margin-bottom: 10px; align-items: center; }
+  .conv-row input { flex: 1; }
+  .conv-out {
+    background: #111622;
+    border-radius: 11px;
+    padding: 12px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 800;
+    color: #4da3ff;
+    direction: ltr;
+  }
+  body.light .conv-out { background: #fff; }
+  .rate-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: #1f2634;
+    margin-bottom: 6px;
+    font-size: 13.5px;
+  }
+  body.light .rate-row { background: #eef1f5; }
+  .rate-row span:first-child { display: inline-flex; align-items: center; gap: 6px; }
+  .rate-row .rv { font-weight: 700; color: #4da3ff; direction: ltr; }
+  .gold-hero {
+    background: linear-gradient(135deg, #c68400, #f5b400);
+    border-radius: 14px;
+    padding: 16px;
+    color: #1f1700;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .gold-hero .gv { font-size: 34px; font-weight: 800; }
+  .gold-hero .gl { font-size: 13px; font-weight: 600; margin-top: 2px; }
+  .sheet-sub { font-size: 13.5px; font-weight: 700; color: #4da3ff; margin: 12px 0 8px; }
+
+  @media (max-width: 520px) {
+    #digest, .view-banner { margin-inline: 12px; }
+    .acts button { font-size: 11.5px; padding: 7px 2px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="top">
+  <header>
+    <div class="hbtns r"><button id="themeBtn" type="button" onclick="toggleTheme()" aria-label="Theme"></button></div>
+    <h1><span id="brandIc"></span><span>Kurd Stan</span></h1>
+    <div class="hbtns l"><button id="menuBtn" type="button" onclick="openMenu()" aria-label="Menu"></button></div>
+  </header>
+  <div class="tabs" id="tabs"></div>
+</div>
+
+<!-- ===== Slide-out Menu ===== -->
+<div id="overlay" onclick="closeMenu()"></div>
+<nav id="menu" aria-label="Main Menu">
+  <div class="mhead">
+    <h2><span id="menuBrandIc"></span><span>Kurd Stan</span></h2>
+    <button class="mclose" id="menuCloseBtn" type="button" onclick="closeMenu()" aria-label="Close"></button>
+  </div>
+
+  <!-- 1. News & Discovery -->
+  <button class="mitem" type="button" onclick="closeMenu();setMode('TOP_STORIES');window.scrollTo({top:0,behavior:'smooth'})">
+    <span class="ic" data-ic="flame"></span>
+    <span class="lbl" data-i18n="menuDigest">کورتەی ڕۆژ</span>
+  </button>
+  <button class="mitem" type="button" onclick="closeMenu();setMode('QUAKE');window.scrollTo({top:0,behavior:'smooth'})">
+    <span class="ic" data-ic="activity"></span>
+    <span class="lbl" data-i18n="menuQuake">بوومەلەرزە</span>
+  </button>
+  <button class="mitem" type="button" onclick="focusSearch()">
+    <span class="ic" data-ic="search"></span>
+    <span class="lbl" data-i18n="menuSearch">گەڕان</span>
+  </button>
+  <div class="sep"></div>
+
+  <!-- 2. Live Info (Dollar, Gold, then Weather & Air Quality) -->
+  <button class="mitem" type="button" onclick="closeMenu();openDetail('currency')">
+    <span class="ic" data-ic="dollar"></span>
+    <span class="lbl" data-i18n="menuCurrency">نرخی دراو</span>
+  </button>
+  <button class="mitem" type="button" onclick="closeMenu();openDetail('gold')">
+    <span class="ic" data-ic="goldBar"></span>
+    <span class="lbl" data-i18n="menuGold">نرخی زێڕ و زیو</span>
+  </button>
+  <button class="mitem" type="button" onclick="closeMenu();openDetail('weather')">
+    <span class="ic" data-ic="cloudSun"></span>
+    <span class="lbl" data-i18n="wWeatherAqi">کەشوهەوا و کوالێتی هەوا</span>
+  </button>
+  <div class="sep"></div>
+
+  <!-- 3. Library & Sources -->
+  <button class="mitem" type="button" onclick="closeMenu();openPanel()">
+    <span class="ic" data-ic="rss"></span>
+    <span class="lbl" data-i18n="menuSources">سەرچاوەکانم و شوێنکەوتن</span>
+    <span class="badge" id="sourcesCount">0</span>
+  </button>
+  <button class="mitem" type="button" onclick="closeMenu();showView('saved')">
+    <span class="ic" data-ic="bookmark"></span>
+    <span class="lbl" data-i18n="menuSaved">پاشەکەوتکراوەکان</span>
+    <span class="badge" id="savedCount">0</span>
+  </button>
+  <button class="mitem" type="button" onclick="closeMenu();showView('history')">
+    <span class="ic" data-ic="history"></span>
+    <span class="lbl" data-i18n="menuHistory">مێژووی خوێندنەوە</span>
+    <span class="badge" id="historyCount">0</span>
+  </button>
+  <div class="sep"></div>
+
+  <!-- 4. App & Settings -->
+  <button class="mitem" type="button" onclick="toggleTheme();closeMenu()">
+    <span class="ic" data-ic="sunMoon"></span>
+    <span class="lbl" data-i18n="menuTheme">ڕووناک / تاریک</span>
+  </button>
+  <a class="mitem tg" href="https://t.me/osamanzeermustafa" target="_blank" rel="noopener noreferrer">
+    <span class="ic" data-ic="send"></span>
+    <span class="lbl" data-i18n="menuTelegram">کەناڵی تێلێگرامی ئێمە</span>
+  </a>
+  <button class="mitem" type="button" onclick="shareApp()">
+    <span class="ic" data-ic="share"></span>
+    <span class="lbl" data-i18n="menuShare">شەیرکردنی ئەپەکە</span>
+  </button>
+  <button class="mitem" id="installItem" type="button" onclick="installApp()">
+    <span class="ic" data-ic="download"></span>
+    <span class="lbl" data-i18n="menuInstall">دابەزاندن وەک ئەپ</span>
+  </button>
+  <button class="mitem danger" type="button" onclick="openClearModal()">
+    <span class="ic" data-ic="trash"></span>
+    <span class="lbl" data-i18n="menuClear">سڕینەوەی پاشەکەوت و مێژوو</span>
+  </button>
+
+  <div class="sep"></div>
+  <div class="mver">Kurd Stan News v5.7</div>
+</nav>
+
+<!-- ===== Sources & Follow Panel ===== -->
+<div id="panel" onclick="if(event.target===this)closePanel()">
+  <div class="pbox">
+    <div class="phead">
+      <b data-i18n="panelTitle">سەرچاوەکانم و شوێنکەوتن</b>
+      <button type="button" data-close-ic="1" onclick="closePanel()" aria-label="Close"></button>
+    </div>
+
+    <h3 data-i18n="panelAddSrc">زیادکردنی سەرچاوە (RSS)</h3>
+    <input id="srcName" type="text" placeholder="ناو (وەک: Bellingcat)">
+    <input id="srcUrl" type="url" dir="ltr" placeholder="https://example.com/feed">
+    <button class="pbtn" type="button" onclick="addSource()" data-i18n="btnAdd">زیادکردن</button>
+    <div class="hint" data-i18n="panelRssHint"></div>
+    <div id="srcList"></div>
+
+    <h3 data-i18n="panelFollowTitle">شوێنکەوتنی کەس / بابەت</h3>
+    <input id="folName" type="text" placeholder="ناوی کەس، ڕێکخراو یان بابەت" onkeydown="if(event.key==='Enter')addFollow()">
+    <button class="pbtn" type="button" onclick="addFollow()" data-i18n="btnFollow">شوێنکەوتن</button>
+    <div class="hint" data-i18n="panelFollowHint"></div>
+    <div id="folList"></div>
+
+    <h3 data-i18n="panelSugTitle">سەرچاوەی پێشنیارکراو</h3>
+    <div class="hint" data-i18n="panelSugHint"></div>
+    <div id="sugList"></div>
+  </div>
+</div>
+
+<!-- ===== Interactive Detail Sheet (Weather & AQI, Currency, Gold) ===== -->
+<div id="sheet" onclick="if(event.target===this)closeSheet()">
+  <div class="sbox">
+    <div class="phead">
+      <b id="sTitle" style="display:inline-flex;align-items:center;gap:7px"></b>
+      <button type="button" data-close-ic="1" onclick="closeSheet()" aria-label="Close"></button>
+    </div>
+    <div id="sBody"></div>
+  </div>
+</div>
+
+<!-- ===== In-App Modal ===== -->
+<div id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="mbox">
+    <div class="phead"><b id="mTitle"></b><button type="button" data-close-ic="1" onclick="closeModal()" aria-label="Close"></button></div>
+    <p id="mDesc"></p>
+    <input id="mInput" type="url" dir="ltr" style="display:none" placeholder="">
+    <div class="macts">
+      <button class="pbtn secondary" id="mCancel" type="button" onclick="closeModal()">پاشگەزبوونەوە</button>
+      <button class="pbtn" id="mOk" type="button">باشە</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Controls ===== -->
+<div class="bar row2">
+  <select id="lang" onchange="setLang(this.value)"></select>
+  <select id="country" onchange="setCountry(this.value)"></select>
+</div>
+<div class="bar row2" id="trBar">
+  <select id="trDialect" onchange="setDialect(this.value)">
+    <option value="ckb">کوردی (سۆرانی)</option>
+    <option value="kmr">بادینی (پیتی عەرەبی)</option>
+    <option value="kmrl">Kurmancî (Latin)</option>
+  </select>
+  <button class="trall" id="trAllBtn" type="button" onclick="toggleAuto()"></button>
+</div>
+<div class="bar" style="padding-top:2px">
+  <div class="search">
+    <div class="search-wrap">
+      <input id="q" type="text" placeholder="گەڕان..." oninput="syncSearchClear()" onkeydown="if(event.key==='Enter')doSearch()">
+      <button class="search-clear" id="qClear" type="button" onclick="clearSearch()" aria-label="Clear"></button>
+    </div>
+    <button class="sbtn" id="searchBtn" type="button" onclick="doSearch()"></button>
+  </div>
+</div>
+
+<!-- ===== Interactive Widgets (Dollar, Gold, Oil first) ===== -->
+<div class="widgets" id="widgets">
+  <button class="wcard" type="button" id="wUsd" onclick="openDetail('currency','USD')"><div class="wi" data-ic="dollar"></div><div class="wv">...</div><div class="wl">دۆلار</div></button>
+  <button class="wcard" type="button" id="wGold" onclick="openDetail('gold')"><div class="wi" data-ic="goldBar"></div><div class="wv">...</div><div class="wl">زێڕ</div></button>
+  <button class="wcard" type="button" id="wOil" onclick="openOilNews()"><div class="wi" data-ic="droplet"></div><div class="wv">...</div><div class="wl">نەوت</div></button>
+  <button class="wcard" type="button" id="wEur" onclick="openDetail('currency','EUR')"><div class="wi" data-ic="euro"></div><div class="wv">...</div><div class="wl">یۆرۆ</div></button>
+  <button class="wcard" type="button" id="wWeather" onclick="openDetail('weather')"><div class="wi" data-ic="cloudSun"></div><div class="wv">...</div><div class="wl">کەشوهەوا</div></button>
+  <button class="wcard" type="button" id="wQuake" onclick="setMode('QUAKE');window.scrollTo({top:0,behavior:'smooth'})"><div class="wi" data-ic="activity"></div><div class="wv">...</div><div class="wl">بوومەلەرزە</div></button>
+</div>
+
+<div class="sort-bar" id="sortBar">
+  <div class="sort-pills" id="sortPills"></div>
+  <span class="sort-info" id="sortInfo"></span>
+</div>
+
+<div class="view-banner" id="viewBanner">
+  <span id="viewBannerTitle" style="display:inline-flex;align-items:center;gap:6px"></span>
+  <button type="button" onclick="setMode(mode)" data-i18n="backToNews">گەڕانەوە بۆ هەواڵ</button>
+</div>
+<details id="digest" open></details>
+<div class="grid" id="news"><div class="loader"><div class="spin"></div></div></div>
+
+<!-- ===== Reader ===== -->
+<div id="reader">
+  <div class="inner">
+    <div class="rhead">
+      <button type="button" id="rCloseBtn" onclick="closeReader()"></button>
+      <button id="rTrBtn" type="button" onclick="readerTranslate()"></button>
+      <a id="rTransLink" href="#" target="_blank" rel="noopener noreferrer" style="background:#1a73e8;color:#fff"></a>
+      <a id="rOrigLink" href="#" target="_blank" rel="noopener noreferrer"></a>
+    </div>
+    <h2 id="rTitle" dir="auto"></h2>
+    <div class="rmeta" id="rMeta"></div>
+    <div id="rBody" class="rtext" dir="auto"></div>
+  </div>
+</div>
+
+<button id="refresh" type="button" onclick="load();loadWidgets()" aria-label="Refresh"></button>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeHttpUrl = u => {
+  try {
+    const p = new URL(String(u || "").trim());
+    return (p.protocol === "http:" || p.protocol === "https:") ? p.toString() : "";
+  } catch {
+    return "";
+  }
+};
+const store = {
+  get: (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+
+/* ===== Modern Vector SVG Icons (Lucide-style, offline) ===== */
+const SVG_PATHS = {
+  newspaper: '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/>',
+  menu: '<line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>',
+  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+  moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  sunMoon: '<path d="M12 8a2.83 2.83 0 0 0 4 4 4 4 0 1 1-4-4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.9 4.9 1.4 1.4"/><path d="m17.7 17.7 1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/>',
+  flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  globe: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+  shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+  trending: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+  cpu: '<rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/>',
+  trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+  atom: '<circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"/><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"/>',
+  clapperboard: '<path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',
+  compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+  activity: '<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>',
+  rss: '<path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  bookmark: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',
+  bookmarkCheck: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/><path d="m9 10 2 2 4-4"/>',
+  history: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
+  search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  languages: '<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
+  bookOpen: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>',
+  externalLink: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+  refresh: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+  send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+  trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+  plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  play: '<polygon points="6 3 20 12 6 21 6 3"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  mapPin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  arrowDown: '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
+  cloudSun: '<path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/>',
+  cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+  cloudRain: '<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/>',
+  cloudSnow: '<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M8 15h.01"/><path d="M8 19h.01"/><path d="M12 17h.01"/><path d="M12 21h.01"/><path d="M16 15h.01"/><path d="M16 19h.01"/>',
+  cloudLightning: '<path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973"/><path d="m13 12-3 5h4l-3 5"/>',
+  wind: '<path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>',
+  droplet: '<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+  dollar: '<line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+  euro: '<path d="M4 10h12"/><path d="M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/>',
+  goldBar: '<polygon points="9 6 15 6 16.6 11 7.4 11" fill="currentColor" fill-opacity="0.22"/><polygon points="3.5 14 9.5 14 11 19 2 19" fill="currentColor" fill-opacity="0.22"/><polygon points="14.5 14 20.5 14 22 19 13 19" fill="currentColor" fill-opacity="0.22"/>',
+  chevronLeft: '<path d="m15 18-6-6 6-6"/>',
+  chevronRight: '<path d="m9 18 6-6-6-6"/>',
+  zap: '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
+  sparkles: '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>',
+  sunrise: '<path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="M16 18a4 4 0 0 0-8 0"/>',
+  thermometer: '<path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/>',
+  shieldCheck: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>'
+};
+const ic = (name, size = 16) => `<span class="svg-ic" aria-hidden="true"><svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${SVG_PATHS[name] || SVG_PATHS.newspaper}</svg></span>`;
+const TAB_ICONS = {
+  TOP_STORIES: "flame", WORLD: "globe", WAR: "shield", BUSINESS: "trending",
+  TECHNOLOGY: "cpu", SPORTS: "trophy", SCIENCE: "atom", ENTERTAINMENT: "clapperboard",
+  QUAKE: "activity", MINE: "rss", FOLLOW: "users"
+};
+
+/* ===== Languages, Countries & Cities ===== */
+const LANG_LIST = [
+  ["ckb","ckb","rtl","کوردی (ckb)"],["en","en-US","ltr","English (en)"],
+  ["ar","ar","rtl","العربية (ar)"],["tr","tr","ltr","Türkçe (tr)"],
+  ["fa","fa","rtl","فارسی (fa)"],["de","de","ltr","Deutsch (de)"],
+  ["fr","fr","ltr","Français (fr)"],["ru","ru","ltr","Русский (ru)"],
+  ["zh-CN","zh-CN","ltr","中文 (zh)"],["ja","ja","ltr","日本語 (ja)"],["hi","hi","ltr","हिन्दी (hi)"],
+  ["es","es","ltr","Español (es)"],["pt","pt-PT","ltr","Português (pt)"],["it","it","ltr","Italiano (it)"],
+  ["nl","nl","ltr","Nederlands (nl)"],["sv","sv","ltr","Svenska (sv)"],["no","no","ltr","Norsk (no)"],
+  ["da","da","ltr","Dansk (da)"],["fi","fi","ltr","Suomi (fi)"],["pl","pl","ltr","Polski (pl)"],
+  ["cs","cs","ltr","Čeština (cs)"],["el","el","ltr","Ελληνικά (el)"],["he","he","rtl","עברית (he)"],
+  ["uk","uk","ltr","Українська (uk)"]
+];
+const LANGS = {}; LANG_LIST.forEach(([k, hl, dir]) => LANGS[k] = { hl, dir });
+
+const COUNTRY_LIST = [
+  ["ALL","هەموو وڵاتان","All Countries"],
+  ["IQ","عێراق · IQ","Iraq · IQ"],["US","ئەمریکا · US","USA · US"],["GB","بەریتانیا · GB","UK · GB"],["TR","تورکیا · TR","Türkiye · TR"],
+  ["IR","ئێران · IR","Iran · IR"],["SA","سعوودیە · SA","Saudi Arabia · SA"],["DE","ئەڵمانیا · DE","Germany · DE"],["FR","فەڕەنسا · FR","France · FR"],
+  ["RU","ڕووسیا · RU","Russia · RU"],["IN","هیندستان · IN","India · IN"],["CN","چین · CN","China · CN"],["JP","ژاپۆن · JP","Japan · JP"],
+  ["UA","ئۆکرانیا · UA","Ukraine · UA"],["IL","ئیسرائیل · IL","Israel · IL"],["EG","میسر · EG","Egypt · EG"]
+];
+
+const COUNTRY_CITIES = {
+  IQ: { id: "erbil", name: "هەولێر", lat: 36.19, lon: 44.01 },
+  US: { id: "nyc", name: "New York", lat: 40.71, lon: -74.0 },
+  GB: { id: "london", name: "London", lat: 51.5, lon: -0.12 },
+  TR: { id: "ankara", name: "Ankara", lat: 39.93, lon: 32.86 },
+  IR: { id: "tehran", name: "Tehran", lat: 35.69, lon: 51.39 },
+  SA: { id: "riyadh", name: "Riyadh", lat: 24.71, lon: 46.68 },
+  DE: { id: "berlin", name: "Berlin", lat: 52.52, lon: 13.4 },
+  FR: { id: "paris", name: "Paris", lat: 48.85, lon: 2.35 },
+  RU: { id: "moscow", name: "Moscow", lat: 55.75, lon: 37.62 },
+  IN: { id: "delhi", name: "Delhi", lat: 28.61, lon: 77.2 },
+  CN: { id: "beijing", name: "Beijing", lat: 39.9, lon: 116.4 },
+  JP: { id: "tokyo", name: "Tokyo", lat: 35.68, lon: 139.69 },
+  UA: { id: "kyiv", name: "Kyiv", lat: 50.45, lon: 30.52 },
+  IL: { id: "telaviv", name: "Tel Aviv", lat: 32.08, lon: 34.78 },
+  EG: { id: "cairo", name: "Cairo", lat: 30.04, lon: 31.24 }
+};
+
+const KURDISTAN_CITIES = [
+  { id: "erbil", name: "هەولێر", en: "Erbil", lat: 36.19, lon: 44.01 },
+  { id: "sulaymaniyah", name: "سلێمانی", en: "Sulaymaniyah", lat: 35.56, lon: 45.43 },
+  { id: "duhok", name: "دهۆک", en: "Duhok", lat: 36.87, lon: 42.99 },
+  { id: "kirkuk", name: "کەرکووک", en: "Kirkuk", lat: 35.47, lon: 44.39 },
+  { id: "halabja", name: "هەڵەبجە", en: "Halabja", lat: 35.18, lon: 45.98 },
+  { id: "zakho", name: "زاخۆ", en: "Zakho", lat: 37.14, lon: 42.68 },
+  { id: "baghdad", name: "بەغدا", en: "Baghdad", lat: 33.31, lon: 44.36 },
+  { id: "basra", name: "بەسڕە", en: "Basra", lat: 30.51, lon: 47.78 }
+];
+
+const UI_I18N = {
+  ckb: {
+    tabs: {
+      TOP_STORIES: "سەرەکی", WORLD: "جیهان", WAR: "جەنگ",
+      BUSINESS: "ئابووری", TECHNOLOGY: "تەکنەلۆژیا", SPORTS: "وەرزش", SCIENCE: "زانست",
+      ENTERTAINMENT: "هونەر", QUAKE: "بوومەلەرزە", MINE: "سەرچاوەکانم", FOLLOW: "شوێنکەوتن"
+    },
+    menuSources: "سەرچاوەکانم و شوێنکەوتن", menuDigest: "کورتەی ڕۆژ", menuQuake: "بوومەلەرزە",
+    menuCurrency: "نرخی دراو", menuGold: "نرخی زێڕ و زیو", menuSaved: "پاشەکەوتکراوەکان",
+    menuHistory: "مێژووی خوێندنەوە", menuSearch: "گەڕان",
+    menuTheme: "ڕووناک / تاریک",
+    menuTelegram: "کەناڵی تێلێگرامی ئێمە", menuShare: "هاوبەشکردنی ئەپەکە",
+    menuInstall: "دابەزاندن وەک ئەپ", menuClear: "پاککردنەوەی پاشەکەوت و مێژوو",
+    panelTitle: "سەرچاوەکانم و شوێنکەوتن", panelAddSrc: "زیادکردنی سەرچاوە (RSS)", btnAdd: "زیادکردن",
+    panelFollowTitle: "شوێنکەوتنی کەس / بابەت", btnFollow: "شوێنکەوتن", panelSugTitle: "سەرچاوەی پێشنیارکراو",
+    panelSugHint: "بۆ پشکنین و زیادکردنی ڕاستەوخۆ، نیشانەی «+» هەڵبژێرە.",
+    panelFollowHint: "هەواڵی ٧ ڕۆژی ڕابردووی ئەو بابەتە دەهێنێت.",
+    panelRssHint: "سەرچاوەکان پێش زیادکردن دەپشکنرێن. نموونە:<br>• WordPress: <span dir='ltr'>site.com/feed</span><br>• Substack: <span dir='ltr'>name.substack.com</span><br>• Medium: <span dir='ltr'>medium.com/@name</span><br>• YouTube: <span dir='ltr'>youtube.com/feeds/videos.xml?channel_id=ID</span>",
+    searchPh: "گەڕان...", searchBtn: "گەڕان", trAllOff: "وەرگێڕان بۆ کوردی", trAllOn: "وەرگێڕدراوە بۆ کوردی",
+    backToNews: "گەڕانەوە بۆ هەواڵەکان", digestTitle: "کورتەی گرنگترین هەواڵەکانی ڕۆژ",
+    readerClose: "داخستن", readerOrig: "ڕەسەن", readerTrPage: "لاپەڕەی کوردی",
+    actSave: "پاشەکەوت", actSaved: "پاشەکەوتکراو", actOrig: "ڕەسەن", actRead: "دەق", actShare: "هاوبەش",
+    emptySaved: "هیچ پاشەکەوتکراوێک نییە", emptyHistory: "مێژووی خوێندنەوە بەتاڵە",
+    emptyMine: "هیچ سەرچاوەیەکت زیاد نەکردووە", emptyFollow: "کەس یان بابەتێکت دیاری نەکردووە",
+    emptyNews: "هیچ هەواڵێک نەدۆزرا", emptyQuake: "هیچ بوومەلەرزەیەک تۆمار نەکراوە",
+    loadErr: "نەتوانرا باربکرێت — هێڵی ئینتەرنێت بپشکنە", openPanelBtn: "زیادکردن لە سەرچاوەکانم",
+    wWeather: "کەشوهەوا", wWeatherAqi: "کەشوهەوا و کوالێتی هەوا", wAqi: "کوالێتی هەوا", wUsd: "دۆلار (IQD)", wEur: "یۆرۆ (IQD)", wGold: "زێڕ (oz)", wOil: "نەوت", wQuake: "بوومەلەرزە", wNews: "ڕاپۆرتەکان",
+    sortImportant: "گرنگترین", sortLatest: "نوێترین", sortStrongest: "بەهێزترین", badgeTop: "گرنگ",
+    qTotal: "کۆی بوومەلەرزەکان", qMax: "بەهێزترین", qDepth: "قووڵایی", qMap: "نەخشەی USGS",
+    qLow: "سووک", qMed: "مام ناوەند", qHigh: "بەهێز",
+    clearTitle: "پاککردنەوەی زانیارییەکان", clearDesc: "دڵنیایی لە سڕینەوەی پاشەکەوتکراوەکان و مێژووی خوێندنەوە؟",
+    clearConfirm: "سڕینەوە", cancel: "پاشگەزبوونەوە", ok: "باشە",
+    installTitle: "دابەزاندن وەک ئەپ", installDesc: "لە مینیوی براوزەرەوە بژاردەی «Add to Home screen» هەڵبژێرە."
+  },
+  en: {
+    tabs: {
+      TOP_STORIES: "Top", WORLD: "World", WAR: "War",
+      BUSINESS: "Business", TECHNOLOGY: "Tech", SPORTS: "Sports", SCIENCE: "Science",
+      ENTERTAINMENT: "Culture", QUAKE: "Quakes", MINE: "My Sources", FOLLOW: "Follow"
+    },
+    menuSources: "My Sources & Follow", menuDigest: "Daily Digest", menuQuake: "Earthquakes",
+    menuCurrency: "Currency Rates", menuGold: "Gold & Silver", menuSaved: "Saved Articles",
+    menuHistory: "Reading History", menuSearch: "Search",
+    menuTheme: "Light / Dark Mode",
+    menuTelegram: "Our Telegram Channel", menuShare: "Share App",
+    menuInstall: "Install as App", menuClear: "Clear Saved & History",
+    panelTitle: "My Sources & Follow", panelAddSrc: "Add RSS Source", btnAdd: "Add",
+    panelFollowTitle: "Follow Person / Topic", btnFollow: "Follow", panelSugTitle: "Suggested Sources",
+    panelSugHint: "Select «+» to verify and add directly.",
+    panelFollowHint: "Fetches the last 7 days of news from Google News.",
+    panelRssHint: "Feeds are verified before adding. Examples:<br>• WordPress: <span dir='ltr'>site.com/feed</span><br>• Substack: <span dir='ltr'>name.substack.com</span><br>• Medium: <span dir='ltr'>medium.com/@name</span><br>• YouTube: <span dir='ltr'>youtube.com/feeds/videos.xml?channel_id=ID</span>",
+    searchPh: "Search...", searchBtn: "Search", trAllOff: "Translate to Kurdish", trAllOn: "Translated to Kurdish",
+    backToNews: "Back to News", digestTitle: "Top Stories Digest",
+    readerClose: "Close", readerOrig: "Original", readerTrPage: "Kurdish View",
+    actSave: "Save", actSaved: "Saved", actOrig: "Orig", actRead: "Read", actShare: "Share",
+    emptySaved: "No saved articles yet", emptyHistory: "Reading history is empty",
+    emptyMine: "You haven't added any RSS sources yet", emptyFollow: "You aren't following any topics yet",
+    emptyNews: "No articles found", emptyQuake: "No recent earthquakes found",
+    loadErr: "Could not load — check your connection", openPanelBtn: "Open My Sources",
+    wWeather: "Weather", wWeatherAqi: "Weather & Air Quality", wAqi: "Air Quality", wUsd: "USD (IQD)", wEur: "EUR (IQD)", wGold: "Gold (oz)", wOil: "Oil", wQuake: "Quakes", wNews: "Reports",
+    sortImportant: "Important", sortLatest: "Latest", sortStrongest: "Strongest", badgeTop: "Top",
+    qTotal: "Recent Quakes", qMax: "Strongest", qDepth: "Depth", qMap: "USGS Map",
+    qLow: "Light", qMed: "Moderate", qHigh: "Strong",
+    clearTitle: "Clear Data", clearDesc: "Clear saved articles and reading history?",
+    clearConfirm: "Clear", cancel: "Cancel", ok: "OK",
+    installTitle: "Install as App", installDesc: "Open your browser menu and choose \"Add to Home screen\"."
+  },
+  ar: {
+    tabs: {
+      TOP_STORIES: "الرئيسية", WORLD: "العالم", WAR: "حرب",
+      BUSINESS: "اقتصاد", TECHNOLOGY: "تقنية", SPORTS: "رياضة", SCIENCE: "علوم",
+      ENTERTAINMENT: "ترفيه", QUAKE: "زلازل", MINE: "مصادري", FOLLOW: "متابعة"
+    },
+    menuSources: "مصادري والمتابعة", menuDigest: "ملخص اليوم", menuQuake: "الزلازل",
+    menuCurrency: "أسعار العملات", menuGold: "أسعار الذهب والفضة", menuSaved: "المحفوظات",
+    menuHistory: "سجل القراءة", menuSearch: "بحث",
+    menuTheme: "فاتح / داكن",
+    menuTelegram: "قناتنا على تيليجرام", menuShare: "مشاركة التطبيق",
+    menuInstall: "تثبيت التطبيق", menuClear: "مسح المحفوظات والسجل",
+    panelTitle: "مصادري والمتابعة", panelAddSrc: "إضافة مصدر (RSS)", btnAdd: "إضافة",
+    panelFollowTitle: "متابعة شخص / موضوع", btnFollow: "متابعة", panelSugTitle: "مصادر مقترحة",
+    panelSugHint: "اختر علامة «+» للتحقق والإضافة مباشرة.",
+    panelFollowHint: "يجلب أخبار آخر ٧ أيام من أخبار Google.",
+    panelRssHint: "يتم التحقق من الرابط قبل الإضافة:<br>• WordPress: <span dir='ltr'>site.com/feed</span><br>• Substack: <span dir='ltr'>name.substack.com</span>",
+    searchPh: "بحث...", searchBtn: "بحث", trAllOff: "ترجمة الكل للكردية", trAllOn: "مترجم للكردية",
+    backToNews: "العودة للأخبار", digestTitle: "أبرز أخبار اليوم",
+    readerClose: "إغلاق", readerOrig: "الأصل", readerTrPage: "الصفحة بالكردية",
+    actSave: "حفظ", actSaved: "محفوظ", actOrig: "الأصل", actRead: "نص", actShare: "مشاركة",
+    emptySaved: "لا توجد مقالات محفوظة", emptyHistory: "سجل القراءة فارغ",
+    emptyMine: "لم تضف أي مصادر بعد", emptyFollow: "لم تتابع أي مواضيع بعد",
+    emptyNews: "لم يتم العثور على أخبار", emptyQuake: "لا توجد زلازل حديثة",
+    loadErr: "تعذر التحميل — تحقق من الاتصال", openPanelBtn: "فتح مصادري",
+    wWeather: "الطقس", wWeatherAqi: "الطقس وجودة الهواء", wAqi: "جودة الهواء", wUsd: "دولار (IQD)", wEur: "يورو (IQD)", wGold: "الذهب (أونصة)", wOil: "النفط", wQuake: "زلازل", wNews: "تقارير",
+    sortImportant: "الأهم", sortLatest: "الأحدث", sortStrongest: "الأقوى", badgeTop: "مهم",
+    qTotal: "عدد الزلازل", qMax: "الأقوى", qDepth: "العمق", qMap: "خريطة USGS",
+    qLow: "خفيف", qMed: "متوسط", qHigh: "قوي",
+    clearTitle: "مسح البيانات", clearDesc: "هل تريد مسح المحفوظات وسجل القراءة؟",
+    clearConfirm: "مسح", cancel: "إلغاء", ok: "حسناً",
+    installTitle: "تثبيت التطبيق", installDesc: "من قائمة المتصفح اختر «الإضافة إلى الشاشة الرئيسية»."
+  }
+};
+const tUI = () => UI_I18N[curLang] || UI_I18N.en;
+
+// Clean logical tab order: Top (All Countries) -> World -> War -> Topics -> Quakes -> Sources -> Follow
+const TAB_KEYS = [
+  "TOP_STORIES","WORLD","WAR","BUSINESS",
+  "TECHNOLOGY","SPORTS","SCIENCE","ENTERTAINMENT","QUAKE","MINE","FOLLOW"
+];
+const PALETTE = ["#1a73e8","#e91e63","#2e7d32","#ef6c00","#8e24aa","#00838f","#c62828"];
+const colorOf = l => { let h = 0; for (const c of String(l || "")) h = (h * 31 + c.charCodeAt(0)) >>> 0; return PALETTE[h % PALETTE.length]; };
+
+const SUGG = [
+  ["Baghdad Today","https://baghdadtoday.news/rss"],
+  ["Iraqi News","https://www.iraqinews.com/feed/"],
+  ["BBC Arabic","https://feeds.bbci.co.uk/arabic/rss.xml"],
+  ["BBC Persian","https://feeds.bbci.co.uk/persian/rss.xml"],
+  ["Al Jazeera English","https://www.aljazeera.com/xml/rss/all.xml"],
+  ["DW News","https://rss.dw.com/xml/rss-de-all"],
+  ["France 24","https://www.france24.com/en/rss"],
+  ["Bellingcat","https://www.bellingcat.com/feed/"],
+  ["netzpolitik.org","https://netzpolitik.org/feed/"],
+  ["CORRECTIV","https://correctiv.org/feed/"],
+  ["Balkan Insight","https://balkaninsight.com/feed/"],
+  ["Meduza English","https://meduza.io/rss/en/all"],
+  ["The Intercept","https://theintercept.com/feed/?rss"],
+  ["Euronews","https://www.euronews.com/rss"]
+];
+
+/* ===== State ===== */
+let curLang = LANGS[localStorage.getItem("newsLang")] ? localStorage.getItem("newsLang") : "ckb";
+const savedCountry = localStorage.getItem("newsCountry");
+let curCountry = (savedCountry === "ALL" || COUNTRY_CITIES[savedCountry]) ? savedCountry : "ALL";
+let selectedCityId = localStorage.getItem("weatherCity") || "";
+let mode = "TOP_STORIES", view = "feed", searchQ = "", oneJobs = null, reqId = 0;
+let sortMode = "important"; // important | latest
+let quakeSort = "latest";   // latest | strongest
+let rawItems = [], quakeItems = [];
+let widgetData = null;
+let activeSheet = null, activeConvFrom = "USD";
+
+let saved = store.get("saved", []);
+let read = store.get("read", []).map(x => typeof x === "string" ? { link: x, title: safeDecode(x).slice(0, 100), date: 0 } : x);
+let sources = store.get("mySources", []);
+let follows = store.get("follows", []);
+let readSet = new Set(read.map(r => r.link));
+let cur = [];
+
+const logoCache = store.get("logoCache", {}); // origin -> logo url
+
+function getActiveCity() {
+  if (selectedCityId) {
+    const k = KURDISTAN_CITIES.find(c => c.id === selectedCityId);
+    if (k) return k;
+  }
+  return COUNTRY_CITIES[curCountry] || KURDISTAN_CITIES[0];
+}
+function getCityList() {
+  const cap = COUNTRY_CITIES[curCountry];
+  const list = [...KURDISTAN_CITIES];
+  if (cap && !list.some(c => c.id === cap.id)) list.unshift({ ...cap, en: cap.name });
+  return list;
+}
+function cityLabel(c) {
+  return curLang === "ckb" || curLang === "ar" ? c.name : (c.en || c.name);
+}
+
+function safeDecode(s) { try { return decodeURIComponent(s); } catch { return s; } }
+const saveLS = () => { store.set("saved", saved); store.set("read", read.slice(0, 300)); };
+const saveSources = () => { store.set("mySources", sources); store.set("follows", follows); };
+
+function timeAgo(ts) {
+  if (!ts) return "";
+  const diff = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+  if (diff < 60) return curLang === "ckb" ? "ئێستا" : curLang === "ar" ? "الآن" : "just now";
+  const m = Math.floor(diff / 60);
+  if (m < 60) return curLang === "ckb" ? `پێش ${m} خولەک` : curLang === "ar" ? `منذ ${m} د` : `${m}m ago`;
+  const h = Math.floor(m / 60);
+  if (h < 24) return curLang === "ckb" ? `پێش ${h} کاتژمێر` : curLang === "ar" ? `منذ ${h} س` : `${h}h ago`;
+  const d = Math.floor(h / 24);
+  return curLang === "ckb" ? `پێش ${d} ڕۆژ` : curLang === "ar" ? `منذ ${d} يوم` : `${d}d ago`;
+}
+
+function weatherInfo(code) {
+  const ckb = code === 0 ? ["sun","ساماڵ"] : code <= 2 ? ["cloudSun","کەمێک هەور"] : code === 3 ? ["cloud","هەوراوی"] :
+    code <= 48 ? ["wind","تەم"] : code <= 57 ? ["cloudRain","نمەباران"] : code <= 67 ? ["cloudRain","باران"] :
+    code <= 77 ? ["cloudSnow","بەفر"] : code <= 82 ? ["cloudRain","ڕێژنەباران"] : ["cloudLightning","هەورە بروسکە"];
+  const en = code === 0 ? ["sun","Clear"] : code <= 2 ? ["cloudSun","Partly Cloudy"] : code === 3 ? ["cloud","Cloudy"] :
+    code <= 48 ? ["wind","Fog"] : code <= 57 ? ["cloudRain","Drizzle"] : code <= 67 ? ["cloudRain","Rain"] :
+    code <= 77 ? ["cloudSnow","Snow"] : code <= 82 ? ["cloudRain","Showers"] : ["cloudLightning","Thunderstorm"];
+  return curLang === "en" ? en : ckb;
+}
+
+function aqiInfo(a) {
+  if (a <= 50) return { ic: "shieldCheck", bg: "linear-gradient(135deg,#2e7d32,#43a047)", label: curLang === "en" ? "Good" : curLang === "ar" ? "جيد" : "باش", advice: curLang === "en" ? "Air quality is clean and safe for outdoor activities." : "کوالیتی هەوا زۆر باش و گونجاوە بۆ هەموو کەسێک." };
+  if (a <= 100) return { ic: "wind", bg: "linear-gradient(135deg,#f9a825,#fb8c00)", label: curLang === "en" ? "Moderate" : curLang === "ar" ? "متوسط" : "مام ناوەند", advice: curLang === "en" ? "Acceptable; unusually sensitive people should reduce prolonged outdoor exertion." : "ئاساییە؛ کەسانی هەستیار باشترە ماوەی زۆر لە دەرەوە نەمێننەوە." };
+  if (a <= 150) return { ic: "alert", bg: "linear-gradient(135deg,#ef6c00,#e65100)", label: curLang === "en" ? "Sensitive" : curLang === "ar" ? "غير صحي للحساسين" : "خراپ بۆ هەستیاران", advice: curLang === "en" ? "Sensitive groups should limit outdoor activity." : "منداڵان و بەساڵاچووان و هەستیاران کەمتر لە دەرەوە بن." };
+  if (a <= 200) return { ic: "alert", bg: "linear-gradient(135deg,#c62828,#b71c1c)", label: curLang === "en" ? "Unhealthy" : curLang === "ar" ? "غير صحي" : "خراپ", advice: curLang === "en" ? "Everyone should reduce outdoor exertion and consider a mask." : "هەوا پیسە؛ باشترە پەنجەرەکان دابخرێن و ماسک بەکاربێت." };
+  return { ic: "alert", bg: "linear-gradient(135deg,#6a1b9a,#4a148c)", label: curLang === "en" ? "Hazardous" : curLang === "ar" ? "خطر" : "زۆر خراپ", advice: curLang === "en" ? "Avoid going outdoors whenever possible." : "تا دەکرێت لە ماڵەوە بمێنەرەوە." };
+}
+
+function toast(m) {
+  const t = $("toast");
+  t.textContent = m;
+  t.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand("copy"); ta.remove(); return ok;
+    } catch { return false; }
+  }
+}
+
+/* ===== In-App Modal ===== */
+let modalAction = null;
+function openModal({ title, desc, showInput = false, inputValue = "", okText, danger = false, cancelText, onOk }) {
+  const ui = tUI();
+  $("mTitle").textContent = title;
+  $("mDesc").textContent = desc;
+  const inp = $("mInput");
+  inp.style.display = showInput ? "block" : "none";
+  inp.value = inputValue;
+  const okBtn = $("mOk");
+  okBtn.textContent = okText || ui.ok;
+  okBtn.className = "pbtn" + (danger ? " danger" : "");
+  const cancelBtn = $("mCancel");
+  cancelBtn.textContent = cancelText || ui.cancel;
+  cancelBtn.style.display = onOk ? "inline-flex" : "none";
+  modalAction = onOk || null;
+  $("modal").classList.add("open");
+  if (showInput) setTimeout(() => inp.focus(), 50);
+}
+function closeModal() { $("modal").classList.remove("open"); modalAction = null; }
+$("mOk").addEventListener("click", () => {
+  const fn = modalAction, val = $("mInput").value;
+  closeModal(); if (fn) fn(val);
+});
+
+/* ===== Menu, Panel & Sheet ===== */
+function openMenu() { updateCounts(); $("menu").classList.add("open"); $("overlay").style.display = "block"; }
+function closeMenu() { $("menu").classList.remove("open"); $("overlay").style.display = "none"; }
+function openPanel() { renderPanel(); $("panel").style.display = "block"; }
+function closePanel() { $("panel").style.display = "none"; }
+function closeSheet() { activeSheet = null; $("sheet").style.display = "none"; }
+function focusSearch() { closeMenu(); window.scrollTo({ top: 0, behavior: "smooth" }); setTimeout(() => $("q").focus(), 180); }
+function openOilNews() {
+  $("q").value = curLang === "ckb" ? "oil price OR نرخی نەوت" : "Brent oil price";
+  doSearch();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ===== Interactive Detail Sheet ===== */
+function cityChipsHTML() {
+  const active = getActiveCity();
+  return `<div class="city-row">${getCityList().map(c =>
+    `<button type="button" class="${c.id === active.id ? "active" : ""}" onclick="selectCity('${esc(c.id)}')">${esc(cityLabel(c))}</button>`
+  ).join("")}</div>`;
+}
+async function selectCity(id) {
+  selectedCityId = id;
+  localStorage.setItem("weatherCity", id);
+  await loadWidgets();
+  if (activeSheet === "weather") renderDetail("weather");
+}
+
+function openDetail(type, param) {
+  if (type === "aqi") type = "weather";
+  activeSheet = type;
+  if (type === "currency" && param) activeConvFrom = param;
+  renderDetail(type);
+  $("sheet").style.display = "block";
+  $("sheet").scrollTop = 0;
+  if (!widgetData) loadWidgets().then(() => { if (activeSheet === type) renderDetail(type); });
+}
+
+function renderDetail(type) {
+  const ui = tUI();
+  const body = $("sBody");
+  const city = getActiveCity();
+
+  if (type === "weather" || type === "aqi") {
+    $("sTitle").innerHTML = `${ic("cloudSun", 18)}<span>${esc(ui.wWeatherAqi)} — ${esc(cityLabel(city))}</span>`;
+    const wx = widgetData?.weather;
+    if (!wx?.current) {
+      body.innerHTML = cityChipsHTML() + '<div class="loader"><div class="spin"></div></div>';
+      return;
+    }
+    const c = wx.current;
+    const [icName, cond] = weatherInfo(c.weather_code);
+    const sunrise = (wx.daily?.sunrise?.[0] || "").slice(11, 16) || "—";
+    const sunset = (wx.daily?.sunset?.[0] || "").slice(11, 16) || "—";
+
+    const aq = widgetData?.aqi?.current;
+    let aqiHTML = "";
+    if (aq && typeof aq.us_aqi === "number") {
+      const a = Math.round(aq.us_aqi);
+      const info = aqiInfo(a);
+      aqiHTML = `
+        <div class="sheet-sub" style="display:flex;align-items:center;gap:6px">${ic("wind", 15)}<span>${esc(ui.wAqi)}</span></div>
+        <div class="aqi-hero" style="background:${info.bg}">
+          <div class="an" style="display:inline-flex;align-items:center;gap:8px">${ic(info.ic, 30)}<span>${a}</span></div>
+          <div class="at">${esc(info.label)} (US AQI)</div>
+          <div class="ad">${esc(info.advice)}</div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-box"><div class="sv">${(aq.pm2_5 ?? 0).toFixed(1)} µg/m³</div><div class="sl">PM2.5</div></div>
+          <div class="stat-box"><div class="sv">${(aq.pm10 ?? 0).toFixed(1)} µg/m³</div><div class="sl">PM10</div></div>
+          <div class="stat-box"><div class="sv">${Math.round(aq.ozone ?? 0)} µg/m³</div><div class="sl">O₃ (Ozone)</div></div>
+          <div class="stat-box"><div class="sv">${(aq.nitrogen_dioxide ?? 0).toFixed(1)} µg/m³</div><div class="sl">NO₂</div></div>
+          <div class="stat-box"><div class="sv">${(aq.sulphur_dioxide ?? 0).toFixed(1)} µg/m³</div><div class="sl">SO₂</div></div>
+          <div class="stat-box"><div class="sv">${Math.round(aq.carbon_monoxide ?? 0)} µg/m³</div><div class="sl">CO</div></div>
+        </div>
+      `;
+    }
+
+    const nowIso = c.time || "";
+    const hrs = wx.hourly?.time || [];
+    let startIdx = hrs.findIndex(t => t >= nowIso.slice(0, 13));
+    if (startIdx < 0) startIdx = 0;
+    const hourHTML = hrs.slice(startIdx, startIdx + 12).map((t, k) => {
+      const i = startIdx + k;
+      const [hi] = weatherInfo(wx.hourly.weather_code[i]);
+      const tp = Math.round(wx.hourly.temperature_2m[i]);
+      return `<div class="h-item"><div>${esc(t.slice(11, 16))}</div><div class="hi" style="display:flex;justify-content:center;margin:4px 0;color:#4da3ff">${ic(hi, 20)}</div><div><b>${tp}°</b></div></div>`;
+    }).join("");
+
+    const days = (wx.daily?.time || []).map((dt, i) => {
+      const [di] = weatherInfo(wx.daily.weather_code[i]);
+      const dObj = new Date(dt + "T12:00:00");
+      const dayName = i === 0 ? (curLang === "en" ? "Today" : curLang === "ar" ? "اليوم" : "ئەمڕۆ")
+        : dObj.toLocaleDateString(curLang === "ckb" ? "ar" : curLang, { weekday: "short", month: "numeric", day: "numeric" });
+      const rain = wx.daily.precipitation_probability_max?.[i] ?? 0;
+      const hi = Math.round(wx.daily.temperature_2m_max[i]);
+      const lo = Math.round(wx.daily.temperature_2m_min[i]);
+      return `<div class="day-row"><span class="dr-ic" style="display:inline-flex;justify-content:center;color:#4da3ff">${ic(di, 18)}</span><span class="dr-day">${esc(dayName)}</span><span class="dr-rain">${ic("droplet", 13)}${rain}%</span><span class="dr-temp">${hi}° / ${lo}°</span></div>`;
+    }).join("");
+
+    body.innerHTML = cityChipsHTML() + `
+      <div class="wx-hero">
+        <div>
+          <div class="wx-temp">${Math.round(c.temperature_2m)}°C</div>
+          <div class="wx-cond">${esc(cond)} · ${curLang === "en" ? "Feels like" : "هەستکردن"} ${Math.round(c.apparent_temperature ?? c.temperature_2m)}°C</div>
+        </div>
+        <div class="wx-ic" style="color:#ffca28">${ic(icName, 44)}</div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-box"><div class="sv">${ic("droplet", 14)}${Math.round(c.relative_humidity_2m ?? 0)}%</div><div class="sl">${curLang === "en" ? "Humidity" : "شێداری"}</div></div>
+        <div class="stat-box"><div class="sv">${ic("wind", 14)}${Math.round(c.wind_speed_10m ?? 0)} km/h</div><div class="sl">${curLang === "en" ? "Wind" : "با"}</div></div>
+        <div class="stat-box"><div class="sv">${ic("cloud", 14)}${Math.round(c.cloud_cover ?? 0)}%</div><div class="sl">${curLang === "en" ? "Clouds" : "هەور"}</div></div>
+        <div class="stat-box"><div class="sv">${ic("sunrise", 14)}${esc(sunrise)}</div><div class="sl">${curLang === "en" ? "Sunrise" : "خۆرهەڵات"}</div></div>
+        <div class="stat-box"><div class="sv">${ic("moon", 14)}${esc(sunset)}</div><div class="sl">${curLang === "en" ? "Sunset" : "خۆرئاوا"}</div></div>
+        <div class="stat-box"><div class="sv">${ic("thermometer", 14)}${Math.round(wx.daily?.temperature_2m_max?.[0] ?? 0)}° / ${Math.round(wx.daily?.temperature_2m_min?.[0] ?? 0)}°</div><div class="sl">${curLang === "en" ? "High / Low" : "بەرز / نزم"}</div></div>
+      </div>
+      ${aqiHTML}
+      <div class="sheet-sub">${curLang === "en" ? "Next 12 Hours" : "١٢ کاتژمێری داهاتوو"}</div>
+      <div class="hourly-strip">${hourHTML}</div>
+      <div class="sheet-sub">${curLang === "en" ? "7-Day Forecast" : "پێشبینی ٧ ڕۆژ"}</div>
+      ${days}
+    `;
+    return;
+  }
+
+  if (type === "currency") {
+    $("sTitle").innerHTML = `${ic("dollar", 18)}<span>${esc(ui.menuCurrency)}</span>`;
+    const rates = widgetData?.rates;
+    if (!rates || !rates.IQD) {
+      body.innerHTML = '<div class="loader"><div class="spin"></div></div>';
+      return;
+    }
+    const curList = [
+      ["USD","USD"],["IQD","IQD"],["EUR","EUR"],["GBP","GBP"],
+      ["TRY","TRY"],["SAR","SAR"],["AED","AED"],["IRR","IRR"]
+    ];
+    const opts = sel => curList.map(([k, l]) => `<option value="${k}" ${k === sel ? "selected" : ""}>${l}</option>`).join("");
+    const toSel = activeConvFrom === "IQD" ? "USD" : "IQD";
+    const rows = [
+      ["USD $1", `${Math.round(rates.IQD).toLocaleString()} د.ع`],
+      ["USD $100", `${Math.round(rates.IQD * 100).toLocaleString()} د.ع`],
+      ["EUR €1", `${Math.round(rates.IQD / rates.EUR).toLocaleString()} د.ع`],
+      ["GBP £1", `${Math.round(rates.IQD / rates.GBP).toLocaleString()} د.ع`],
+      ["TRY 1", `${(rates.IQD / rates.TRY).toFixed(1)} د.ع`],
+      ["SAR 1", `${Math.round(rates.IQD / rates.SAR).toLocaleString()} د.ع`],
+      ["AED 1", `${Math.round(rates.IQD / rates.AED).toLocaleString()} د.ع`],
+      ["USD → IRR", `${Math.round(rates.IRR).toLocaleString()}`]
+    ].map(([l, v]) => `<div class="rate-row"><span>${esc(l)}</span><span class="rv">${esc(v)}</span></div>`).join("");
+
+    body.innerHTML = `
+      <div class="conv-box">
+        <div class="conv-row">
+          <input id="cvAmt" type="number" min="0" step="any" value="100" oninput="calcConv()">
+          <select id="cvFrom" onchange="calcConv()">${opts(activeConvFrom)}</select>
+          <span>⇄</span>
+          <select id="cvTo" onchange="calcConv()">${opts(toSel)}</select>
+        </div>
+        <div class="conv-out" id="cvOut">...</div>
+      </div>
+      <div class="sheet-sub">${curLang === "en" ? "Live Global Rates (vs IQD)" : "نرخی جیهانی ڕاستەوخۆ"}</div>
+      ${rows}
+      <div class="hint">${curLang === "en" ? "Official global exchange rates updated automatically." : "نرخی فەرمیی جیهانی؛ لەوانەیە لە بازاڕی ناوخۆ کەمێک جیاواز بێت."}</div>
+    `;
+    calcConv();
+    return;
+  }
+
+  if (type === "gold") {
+    $("sTitle").innerHTML = `${ic("goldBar", 18)}<span>${esc(ui.menuGold)}</span>`;
+    const gOz = widgetData?.goldUsd;
+    const sOz = widgetData?.silverUsd;
+    const iqd = widgetData?.rates?.IQD || 0;
+    if (typeof gOz !== "number") {
+      body.innerHTML = '<div class="loader"><div class="spin"></div></div>';
+      return;
+    }
+    const g24 = gOz / 31.1034768;
+    const karats = [
+      ["24K", g24],
+      ["22K", g24 * (22 / 24)],
+      ["21K", g24 * (21 / 24)],
+      ["18K", g24 * (18 / 24)]
+    ];
+    const kRows = karats.map(([k, p]) => `
+      <div class="rate-row">
+        <span>${ic("goldBar", 14)}${curLang === "en" ? `${k} per Gram` : `زێڕی ${k} (١ گرام)`}</span>
+        <span class="rv">$${p.toFixed(2)}${iqd ? " · " + Math.round(p * iqd).toLocaleString() + " د.ع" : ""}</span>
+      </div>`).join("");
+    const mRows = karats.map(([k, p]) => {
+      const m = p * 5;
+      return `<div class="rate-row">
+        <span>${ic("goldBar", 14)}${curLang === "en" ? `${k} Mithqal (5g)` : `مسقاڵێکی ${k} (٥ گرام)`}</span>
+        <span class="rv">$${m.toFixed(2)}${iqd ? " · " + Math.round(m * iqd).toLocaleString() + " د.ع" : ""}</span>
+      </div>`;
+    }).join("");
+    const silverHTML = typeof sOz === "number" ? `
+      <div class="sheet-sub">${curLang === "en" ? "Silver (XAG)" : "زیو (Silver)"}</div>
+      <div class="rate-row"><span>${curLang === "en" ? "1 Ounce" : "١ ئۆنس"}</span><span class="rv">$${sOz.toFixed(2)}${iqd ? " · " + Math.round(sOz * iqd).toLocaleString() + " د.ع" : ""}</span></div>
+      <div class="rate-row"><span>${curLang === "en" ? "1 Gram" : "١ گرام"}</span><span class="rv">$${(sOz / 31.1034768).toFixed(2)}</span></div>
+    ` : "";
+
+    body.innerHTML = `
+      <div class="gold-hero">
+        <div class="gv">$${Math.round(gOz).toLocaleString()}</div>
+        <div class="gl">${curLang === "en" ? "Gold 1 Troy Ounce (XAU)" : "نرخی ١ ئۆنس زێڕ (XAU)"}</div>
+      </div>
+      <div class="sheet-sub">${curLang === "en" ? "Price per Gram" : "نرخی گرام"}</div>
+      ${kRows}
+      <div class="sheet-sub">${curLang === "en" ? "Price per Mithqal (5g)" : "نرخی مسقاڵ (٥ گرام)"}</div>
+      ${mRows}
+      ${silverHTML}
+      <div style="text-align:center;margin-top:14px">
+        <button class="pbtn" type="button" style="display:inline-flex;align-items:center;gap:6px" onclick="closeSheet();$('q').value='gold price';doSearch();window.scrollTo({top:0,behavior:'smooth'})">${ic("newspaper", 15)}${curLang === "en" ? "Latest Gold News" : "هەواڵەکانی زێڕ"}</button>
+      </div>
+    `;
+  }
+}
+
+function calcConv() {
+  const rates = widgetData?.rates;
+  if (!rates) return;
+  const amt = Number($("cvAmt")?.value || 0);
+  const from = $("cvFrom")?.value || "USD";
+  const to = $("cvTo")?.value || "IQD";
+  const rFrom = from === "USD" ? 1 : rates[from];
+  const rTo = to === "USD" ? 1 : rates[to];
+  if (!rFrom || !rTo) return;
+  const res = (amt / rFrom) * rTo;
+  const formatted = res >= 100 ? Math.round(res).toLocaleString() : res.toFixed(2);
+  $("cvOut").textContent = `${formatted} ${to}`;
+}
+
+/* ===== Share & Clear ===== */
+async function shareApp() {
+  const txt = "Kurd Stan — ئەپی هەواڵی ڕۆژانە بە ٢٤ زمان!\nhttps://t.me/osamanzeermustafa";
+  if (navigator.share) { try { await navigator.share({ title: "Kurd Stan", text: txt }); return; } catch {} }
+  const ok = await copyText(txt);
+  toast(ok ? "لینک کۆپی کرا" : txt);
+}
+function openClearModal() {
+  closeMenu();
+  const ui = tUI();
+  openModal({
+    title: ui.clearTitle, desc: ui.clearDesc, okText: ui.clearConfirm, danger: true,
+    onOk: () => { saved = []; read = []; readSet = new Set(); try { localStorage.removeItem("liked"); } catch {} saveLS(); updateCounts(); toast("سڕدرانەوە"); load(); }
+  });
+}
+
+/* ===== Theme & I18N ===== */
+function syncThemeIcon() {
+  const isLight = document.body.classList.contains("light");
+  if ($("themeBtn")) $("themeBtn").innerHTML = ic(isLight ? "moon" : "sun", 19);
+}
+function toggleTheme() {
+  document.body.classList.toggle("light");
+  localStorage.setItem("theme", document.body.classList.contains("light") ? "light" : "dark");
+  syncThemeIcon();
+}
+if (localStorage.getItem("theme") === "light") document.body.classList.add("light");
+
+function initStaticIcons() {
+  if ($("brandIc")) $("brandIc").innerHTML = ic("newspaper", 20);
+  if ($("menuBrandIc")) $("menuBrandIc").innerHTML = ic("newspaper", 19);
+  if ($("menuBtn")) $("menuBtn").innerHTML = ic("menu", 20);
+  if ($("menuCloseBtn")) $("menuCloseBtn").innerHTML = ic("x", 18);
+  if ($("qClear")) $("qClear").innerHTML = ic("x", 15);
+  if ($("refresh")) $("refresh").innerHTML = ic("refresh", 22);
+  document.querySelectorAll("[data-ic]").forEach(el => {
+    el.innerHTML = ic(el.dataset.ic, el.closest(".wcard") ? 22 : 18);
+  });
+  document.querySelectorAll("[data-close-ic]").forEach(el => {
+    el.innerHTML = ic("x", 18);
+  });
+  syncThemeIcon();
+}
+
+function rebuildSelectors() {
+  const isKu = curLang === "ckb";
+  $("country").innerHTML = COUNTRY_LIST.map(c => `<option value="${c[0]}">${esc(isKu ? c[1] : c[2])}</option>`).join("");
+  $("country").value = curCountry;
+}
+
+function applyI18n() {
+  const ui = tUI();
+  const langInfo = LANGS[curLang] || LANGS.ckb;
+  document.documentElement.lang = curLang;
+  document.documentElement.dir = langInfo.dir;
+  document.body.dir = langInfo.dir;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.dataset.i18n;
+    if (!ui[key]) return;
+    if (key === "panelRssHint") el.innerHTML = ui[key];
+    else el.textContent = ui[key];
+  });
+  $("q").placeholder = ui.searchPh;
+  $("searchBtn").innerHTML = `${ic("search", 15)}<span>${esc(ui.searchBtn)}</span>`;
+  if ($("rCloseBtn")) $("rCloseBtn").innerHTML = `${ic("x", 15)}<span>${esc(ui.readerClose)}</span>`;
+  if ($("rOrigLink")) $("rOrigLink").innerHTML = `${ic("externalLink", 14)}<span>${esc(ui.readerOrig)}</span>`;
+  if ($("rTransLink")) $("rTransLink").innerHTML = `${ic("languages", 15)}<span>${esc(ui.readerTrPage)}</span>`;
+  rebuildSelectors();
+  buildTabs();
+  syncUI();
+  syncSortUI();
+  syncTrUI();
+  updateCounts();
+}
+
+/* ===== Saves & Read History ===== */
+const isSaved = l => saved.some(s => s.link === l);
+const slim = it => ({ link: it.link, resolvedUrl: it.resolvedUrl || "", title: it.title, src: it.src || "", srcUrl: it.srcUrl || "", img: it.img || "", video: it.video || "", videoType: it.videoType || "", logo: it.logo || "", date: it.date || Date.now() });
+
+function updateCounts() {
+  $("sourcesCount").textContent = String(sources.length + follows.length);
+  $("savedCount").textContent = String(saved.length);
+  $("historyCount").textContent = String(read.length);
+}
+function markRead(it, card) {
+  if (!it || !it.link) return;
+  if (!readSet.has(it.link)) { readSet.add(it.link); read.unshift(slim(it)); saveLS(); updateCounts(); }
+  if (card) card.classList.add("read");
+}
+async function shareItem(it) {
+  const url = safeHttpUrl(it.link);
+  if (!url) return;
+  if (navigator.share) { try { await navigator.share({ title: it.title, url }); return; } catch {} }
+  const ok = await copyText(url);
+  toast(ok ? "لینک کۆپی کرا" : url);
+}
+
+/* ===== Channel Logo & Article Image Enrichment ===== */
+function originOf(url) {
+  try { return new URL(safeHttpUrl(url)).origin; } catch { return ""; }
+}
+function hostOf(url) {
+  try { return new URL(safeHttpUrl(url)).hostname; } catch { return ""; }
+}
+function channelFallbackLogo(it) {
+  const org = originOf(it.srcUrl) || (hostOf(it.link) && !/google\./.test(hostOf(it.link)) ? originOf(it.link) : "");
+  if (it.logo) return safeHttpUrl(it.logo);
+  if (org && logoCache[org]) return safeHttpUrl(logoCache[org]);
+  const h = hostOf(it.srcUrl) || hostOf(it.link);
+  if (h && !/google\./.test(h)) return `https://www.google.com/s2/favicons?sz=128&domain=${encodeURIComponent(h)}`;
+  return "";
+}
+function upgradeImgQuality(rawUrl) {
+  const u = safeHttpUrl(rawUrl);
+  if (!u) return "";
+  try {
+    const p = new URL(u);
+    if (/ichef\.bbci\.co\.uk$/i.test(p.hostname)) {
+      p.pathname = p.pathname
+        .replace(/\/ace\/ws\/\d+\//i, "/ace/ws/976/")
+        .replace(/\/ace\/standard\/\d+\//i, "/ace/standard/976/")
+        .replace(/\/news\/\d+\//i, "/news/976/");
+      return p.toString();
+    }
+    if (/s\.france24\.com$/i.test(p.hostname)) {
+      return u.replace(/\/w:\d+\//i, "/w:1280/");
+    }
+    if (/cnn\.com$/i.test(p.hostname) && /\/w_\d+/i.test(u)) {
+      return u.replace(/\/w_\d+/i, "/w_1200");
+    }
+    if (/s\.yimg\.com$/i.test(p.hostname) && /\/(120|150|200|240)x/i.test(u)) {
+      return u.replace(/\/(\d{2,3})x(\d{2,3})/i, "/1200x675");
+    }
+  } catch {}
+  return u;
+}
+function isTinyThumb(rawUrl) {
+  const u = String(rawUrl || "");
+  if (!u) return false;
+  if (/skynewsarabia\.com\/images\/v\d+\/\d{4}\/\d{2}\/\d{2}\/\d+\/(95|100|120|150|160|200)\//i.test(u)) return true;
+  if (/[?&](w|width|mw|maxwidth)=(95|100|120|140|150|160|180)\b/i.test(u)) return true;
+  if (/\/(95|100|120|150)x(53|67|80|90|100|120|150)\//i.test(u)) return true;
+  return false;
+}
+function thumbHTML(it, badgeHTML = "") {
+  const logo = channelFallbackLogo(it);
+  const label = it.src || hostOf(it.srcUrl) || "";
+  const inner = logo
+    ? `<img src="${esc(logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=ic('newspaper',26)">`
+    : ic("newspaper", 26);
+  return `${badgeHTML}<div class="thumb" style="background:linear-gradient(135deg,${colorOf(label || it.link)},#0d47a1)"><div class="logo-wrap">${inner}</div>${label ? `<div class="ch-name">${esc(label)}</div>` : ""}</div>`;
+}
+function mediaInnerHTML(it, badgeHTML = "") {
+  const imgUrl = upgradeImgQuality(it.img);
+  const vidUrl = safeHttpUrl(it.video);
+  const vidBadge = vidUrl ? `<span class="vid-badge">${ic("play", 11)}<span>ڤیدیۆ</span></span>` : "";
+  if (imgUrl && !isTinyThumb(imgUrl)) {
+    const logo = channelFallbackLogo(it);
+    const label = esc(it.src || "");
+    return `${badgeHTML}${vidBadge}<img class="hero" src="${esc(imgUrl)}" loading="lazy" referrerpolicy="no-referrer" alt="" data-fallback-logo="${esc(logo)}" data-fallback-label="${label}" onerror="fallbackMedia(this)">`;
+  }
+  return `${thumbHTML(it, badgeHTML)}${vidBadge}`;
+}
+function cardMediaHTML(it, i, badgeHTML = "") {
+  return `<div class="media-box" role="button" tabindex="0" data-act="open" data-i="${i}" aria-label="${esc(it.title || "")}">${mediaInnerHTML(it, badgeHTML)}</div>`;
+}
+function fallbackMedia(imgEl) {
+  const box = imgEl.closest(".media-box");
+  if (!box) { imgEl.style.display = "none"; return; }
+  const badge = box.querySelector(".rank-badge");
+  const vid = box.querySelector(".vid-badge");
+  const extras = (badge ? badge.outerHTML : "") + (vid ? vid.outerHTML : "");
+  const logo = imgEl.dataset.fallbackLogo || "";
+  const label = imgEl.dataset.fallbackLabel || "";
+  const inner = logo
+    ? `<img src="${esc(logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=ic('newspaper',26)">`
+    : ic("newspaper", 26);
+  box.innerHTML = `${extras}<div class="thumb" style="background:linear-gradient(135deg,${colorOf(label)},#0d47a1)"><div class="logo-wrap">${inner}</div>${label ? `<div class="ch-name">${esc(label)}</div>` : ""}</div>`;
+}
+
+let enrichGen = 0;
+const inflightLogos = new Map();
+
+function fetchChannelLogo(origin) {
+  if (!origin || /google\./.test(origin)) return Promise.resolve("");
+  if (logoCache[origin]) return Promise.resolve(logoCache[origin]);
+  if (inflightLogos.has(origin)) return inflightLogos.get(origin);
+  const p = fetch("/api/channel-logo?url=" + encodeURIComponent(origin))
+    .then(r => r.json())
+    .then(d => {
+      const logo = safeHttpUrl(d?.logo);
+      if (logo) {
+        logoCache[origin] = logo;
+        store.set("logoCache", logoCache);
+      }
+      return logo;
+    })
+    .catch(() => "")
+    .finally(() => inflightLogos.delete(origin));
+  inflightLogos.set(origin, p);
+  return p;
+}
+
+async function enrichMedia(list) {
+  const gen = ++enrichGen;
+  const maxCheck = Math.min(list.length, 36);
+  const logoOrigins = new Set();
+
+  // 1. Pre-load channel logos for fallback (deduplicated per channel)
+  for (let i = 0; i < maxCheck; i++) {
+    const it = list[i];
+    if (!it.img) {
+      const org = originOf(it.srcUrl) || (!/google\./.test(hostOf(it.resolvedUrl || it.link)) ? originOf(it.resolvedUrl || it.link) : "");
+      if (org && !logoCache[org]) logoOrigins.add(org);
+    }
+  }
+  const logoTasks = [...logoOrigins].slice(0, 12).map(async org => {
+    const logo = await fetchChannelLogo(org);
+    if (gen !== enrichGen || list !== cur || !logo) return;
+    list.forEach((it, idx) => {
+      const itOrg = originOf(it.srcUrl) || originOf(it.resolvedUrl || it.link);
+      if (itOrg === org && !it.img) {
+        it.logo = logo;
+        const card = $("news").children[idx];
+        const logoImg = card?.querySelector(".thumb .logo-wrap img");
+        if (logoImg) logoImg.src = logo;
+      }
+    });
+  });
+
+  // 2. Fetch real article hero photo & video for direct publisher articles lacking RSS images
+  const previewTargets = [];
+  for (let i = 0; i < maxCheck; i++) {
+    const it = list[i];
+    const h = hostOf(it.resolvedUrl || it.link);
+    if (!it.img && h && !/news\.google\.com/i.test(h)) previewTargets.push(i);
+  }
+  // Only try resolving at most 3 Google News items lazily to avoid HTTP 429 rate-limits
+  let gnCount = 0;
+  for (let i = 0; i < Math.min(list.length, 10) && gnCount < 3; i++) {
+    const it = list[i];
+    if (!it.img && /news\.google\.com/i.test(hostOf(it.link)) && !it.resolvedUrl) {
+      previewTargets.push(i);
+      gnCount++;
+    }
+  }
+  let ptr = 0;
+  const previewWorker = async () => {
+    while (ptr < previewTargets.length && gen === enrichGen && list === cur) {
+      const idx = previewTargets[ptr++];
+      const it = list[idx];
+      try {
+        const r = await fetch("/api/preview?url=" + encodeURIComponent(it.resolvedUrl || it.link));
+        const d = await r.json();
+        if (gen !== enrichGen || list !== cur) return;
+        const resolvedUrl = safeHttpUrl(d?.resolvedUrl);
+        if (resolvedUrl && !/news\.google\.com/i.test(hostOf(resolvedUrl))) {
+          it.resolvedUrl = resolvedUrl;
+          const card = $("news").children[idx];
+          const a = card?.querySelector("a.t");
+          if (a) a.href = resolvedUrl;
+        }
+        const img = upgradeImgQuality(d?.img);
+        const video = safeHttpUrl(d?.video);
+        const videoType = d?.videoType === "embed" || d?.videoType === "file" ? d.videoType : "";
+        const logo = safeHttpUrl(d?.logo);
+        if (video) {
+          it.video = video;
+          it.videoType = videoType;
+        }
+        if (img && !isTinyThumb(img) && !it.img) {
+          it.img = img;
+          const card = $("news").children[idx];
+          const box = card?.querySelector(".media-box");
+          if (box) {
+            const badge = box.querySelector(".rank-badge");
+            box.innerHTML = mediaInnerHTML(it, badge ? badge.outerHTML : "");
+          }
+        } else if (video && !it._vidShown) {
+          it._vidShown = true;
+          const card = $("news").children[idx];
+          const box = card?.querySelector(".media-box");
+          if (box && !box.querySelector(".vid-badge")) {
+            box.insertAdjacentHTML("beforeend", `<span class="vid-badge">${ic("play", 11)}<span>ڤیدیۆ</span></span>`);
+          }
+        }
+        if (logo && !it.img) {
+          it.logo = logo;
+          const card = $("news").children[idx];
+          const logoImg = card?.querySelector(".thumb .logo-wrap img");
+          if (logoImg) logoImg.src = logo;
+        }
+      } catch {}
+    }
+  };
+  await Promise.allSettled([
+    ...logoTasks,
+    previewWorker(), previewWorker(), previewWorker(),
+    previewWorker(), previewWorker(), previewWorker(),
+  ]);
+}
+
+/* ===== Cards & Rendering ===== */
+function cardHTML(it, i) {
+  const ui = tUI();
+  const link = safeHttpUrl(it.resolvedUrl || it.link);
+  const badgeHTML = (view === "feed" && !searchQ && !oneJobs && sortMode === "important" && (mode === "TOP_STORIES" || mode === "WORLD") && i < 3)
+    ? `<span class="rank-badge">${ic("flame", 11)}<span>${esc(ui.badgeTop)} #${i + 1}</span></span>` : "";
+  const miniHost = hostOf(it.srcUrl) || (!/google\./.test(hostOf(link)) ? hostOf(link) : "");
+  const miniLogo = it.logo || (miniHost && logoCache[originOf(it.srcUrl) || originOf(link)]) || (miniHost ? `https://www.google.com/s2/favicons?sz=32&domain=${encodeURIComponent(miniHost)}` : "");
+  const d = it.date ? timeAgo(it.date) : "";
+  const savedNow = isSaved(it.link);
+  return `<div class="card ${readSet.has(it.link) ? "read" : ""}">${cardMediaHTML(it, i, badgeHTML)}<div class="body">
+    <a class="t" dir="auto" href="${esc(link)}" target="_blank" rel="noopener noreferrer" data-act="open" data-i="${i}">${esc(trTitle(it))}</a>
+    <div class="meta">
+      <span class="src-pill">${miniLogo ? `<img src="${esc(miniLogo)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ""}<span>${esc(it.src)}</span></span>
+      <span>${esc(d)}</span>
+    </div>
+    <div class="acts">
+      <button type="button" class="${savedNow ? "saved" : ""}" data-act="save" data-i="${i}">${ic(savedNow ? "bookmarkCheck" : "bookmark", 14)}<span>${esc(savedNow ? ui.actSaved : ui.actSave)}</span></button>
+      <button type="button" class="${it._show ? "on" : ""}" data-act="tr" data-i="${i}">${it._show ? `${ic("languages", 14)}<span>${esc(ui.actOrig)}</span>` : TR_BTN[trDialect]}</button>
+      <button type="button" data-act="read" data-i="${i}">${ic("bookOpen", 14)}<span>${esc(ui.actRead)}</span></button>
+      <button type="button" data-act="share" data-i="${i}">${ic("share", 14)}<span>${esc(ui.actShare)}</span></button>
+    </div></div></div>`;
+}
+
+function render(items, emptyMsg, extraActionHTML = "") {
+  cur = items;
+  $("news").innerHTML = items.length
+    ? items.map(cardHTML).join("")
+    : `<div class="loader">${emptyMsg}${extraActionHTML ? `<div class="empty-act">${extraActionHTML}</div>` : ""}</div>`;
+  trGen++;
+  if (items.length) enrichMedia(items);
+  if (trAuto && items.length) autoTranslate();
+}
+
+/* ===== Dedicated Earthquake Renderer ===== */
+function renderQuakes() {
+  const ui = tUI();
+  syncSortUI();
+  if (!quakeItems.length) {
+    $("news").innerHTML = `<div class="loader">${esc(ui.emptyQuake)}</div>`;
+    return;
+  }
+  const list = [...quakeItems];
+  if (quakeSort === "strongest") list.sort((a, b) => (b.mag - a.mag) || (b.time - a.time));
+  else list.sort((a, b) => b.time - a.time);
+
+  const maxMag = Math.max(...list.map(x => x.mag));
+  const newest = Math.max(...list.map(x => x.time));
+  const summaryHTML = `
+    <div class="quake-summary">
+      <div><div class="qs-val">${list.length}</div><div class="qs-lbl">${esc(ui.qTotal)}</div></div>
+      <div><div class="qs-val">M${maxMag.toFixed(1)}</div><div class="qs-lbl">${esc(ui.qMax)}</div></div>
+      <div><div class="qs-val" style="font-size:15px">${esc(timeAgo(newest))}</div><div class="qs-lbl">${esc(ui.sortLatest)}</div></div>
+    </div>`;
+
+  const cardsHTML = list.map(q => {
+    const sev = q.mag >= 5 ? "sev-high" : q.mag >= 4 ? "sev-med" : "";
+    const sevTxt = q.mag >= 5 ? ui.qHigh : q.mag >= 4 ? ui.qMed : ui.qLow;
+    return `<div class="qcard ${sev}">
+      <div class="qmag"><div class="mv">M${q.mag.toFixed(1)}</div><div class="ml">${esc(sevTxt)}</div></div>
+      <div class="qinfo">
+        <div class="qplace" dir="auto">${esc(q.place)}</div>
+        <div class="qmeta">
+          <span>${ic("clock", 13)}${esc(timeAgo(q.time))}</span>
+          <span>${ic("arrowDown", 13)}${esc(ui.qDepth)}: ${q.depth.toFixed(1)} km</span>
+          <span dir="ltr">${ic("mapPin", 13)}${q.lat.toFixed(2)}, ${q.lon.toFixed(2)}</span>
+        </div>
+        <a class="qlink" href="${esc(safeHttpUrl(q.url))}" target="_blank" rel="noopener noreferrer">${ic("externalLink", 13)}<span>${esc(ui.qMap)}</span></a>
+      </div>
+    </div>`;
+  }).join("");
+
+  $("news").innerHTML = summaryHTML + cardsHTML;
+}
+
+$("news").addEventListener("click", e => {
+  const ui = tUI();
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  const it = cur[+b.dataset.i];
+  if (!it) return;
+  const a = b.dataset.act;
+  if (a === "open") {
+    e.preventDefault();
+    markRead(it, b.closest(".card"));
+    openReader(it);
+    return;
+  }
+  if (a === "save") {
+    if (isSaved(it.link)) { saved = saved.filter(s => s.link !== it.link); toast("لابرا"); }
+    else { saved.unshift(slim(it)); toast("پاشەکەوت کرا"); }
+    saveLS(); updateCounts();
+    const nowSaved = isSaved(it.link);
+    b.classList.toggle("saved", nowSaved);
+    b.innerHTML = `${ic(nowSaved ? "bookmarkCheck" : "bookmark", 14)}<span>${esc(nowSaved ? ui.actSaved : ui.actSave)}</span>`;
+  } else if (a === "tr") toggleCardTr(+b.dataset.i);
+  else if (a === "read") openReader(it);
+  else if (a === "share") shareItem(it);
+});
+$("news").addEventListener("keydown", e => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const b = e.target.closest(".media-box[data-act='open']");
+  if (!b) return;
+  e.preventDefault();
+  const it = cur[+b.dataset.i];
+  if (it) { markRead(it, b.closest(".card")); openReader(it); }
+});
+
+function showView(v) {
+  hideDigest();
+  view = v; searchQ = ""; $("q").value = ""; syncSearchClear(); oneJobs = null;
+  syncUI(); renderView(); window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function renderView() {
+  const ui = tUI();
+  const banner = $("viewBanner");
+  $("sortBar").style.display = "none";
+  if (view === "saved") { $("viewBannerTitle").innerHTML = `${ic("bookmark", 16)}<span>${esc(ui.menuSaved)} (${saved.length})</span>`; banner.style.display = "flex"; return render(saved, ui.emptySaved); }
+  if (view === "history") { $("viewBannerTitle").innerHTML = `${ic("history", 16)}<span>${esc(ui.menuHistory)} (${Math.min(read.length, 50)})</span>`; banner.style.display = "flex"; return render(read.slice(0, 50), ui.emptyHistory); }
+  banner.style.display = "none";
+}
+
+/* ===== Smart Ordering ===== */
+const COUNTRY_KEYWORDS = {
+  IQ: /(iraq|baghdad|erbil|kurd|kurdistan|sulaymaniyah|duhok|kirkuk|halabja|mosul|basra|najaf|karbala|anbar|peshmerga|العراق|بغداد|أربيل|اربيل|السليمانية|دهوك|كركوك|الموصل|البصرة|النجف|كربلاء|الأنبار|كردستان|عێراق|بەغدا|هەولێر|سلێمانی|دهۆک|کەرکووک|کورد|کوردستان|بەسڕە|مووسڵ)/i,
+  US: /(usa|u\.s\.|united states|america|trump|biden|white house|congress|washington|pentagon|new york|أمريكا|واشنطن|ترامب|بايدن|البيت الأبيض)/i,
+  GB: /(uk|britain|british|london|england|scotland|starmer|downing street|parliament|بريطانيا|لندن)/i,
+  TR: /(türkiye|turkey|turkish|ankara|istanbul|erdogan|erdoğan|تركيا|أنقرة|إسطنبول|أردوغان|تورکیا|ئەنقەرە|ئەردۆغان)/i,
+  IR: /(iran|iranian|tehran|khamenei|pezeshkian|إيران|طهران|خامنئي|ئێران|تاران)/i,
+  SA: /(saudi|riyadh|jeddah|mbs|arabia|السعودية|الرياض|جدة|سعوودیە|ڕیاز)/i,
+  DE: /(germany|german|berlin|scholz|merz|bundestag|ألمانيا|برلين|deutschland|ئەڵمانیا)/i,
+  FR: /(france|french|paris|macron|فرنسا|باريس|ماكرون|فەڕەنسا|پاریس)/i,
+  RU: /(russia|russian|moscow|putin|kremlin|روسيا|موسكو|بوتين|ڕووسیا|مۆسکۆ|росси)/i,
+  IN: /(india|indian|delhi|modi|mumbai|الهند|دلهي|مودي|هیندستان)/i,
+  CN: /(china|chinese|beijing|xi jinping|taiwan|الصين|بكين|چین|پەکین)/i,
+  JP: /(japan|japanese|tokyo|اليابان|طوكيو|ژاپۆن|日本)/i,
+  UA: /(ukraine|ukrainian|kyiv|zelensky|أوكرانيا|كييف|زيلينسكي|ئۆکرانیا|україн)/i,
+  IL: /(israel|israeli|jerusalem|tel aviv|netanyahu|gaza|إسرائيل|تل أبيب|القدس|غزة|نتنياهو|ئیسرائیل)/i,
+  EG: /(egypt|egyptian|cairo|sisi|suez|مصر|القاهرة|السيسي|السويس|میسر|قاهیرە)/i
+};
+function syncSortUI() {
+  const ui = tUI();
+  const bar = $("sortBar");
+  if (view !== "feed") { bar.style.display = "none"; return; }
+  bar.style.display = "flex";
+  if (mode === "QUAKE" && !oneJobs && !searchQ) {
+    $("sortPills").innerHTML = `
+      <button type="button" class="${quakeSort === "latest" ? "active" : ""}" onclick="setQuakeSort('latest')">${ic("clock", 13)}<span>${esc(ui.sortLatest)}</span></button>
+      <button type="button" class="${quakeSort === "strongest" ? "active" : ""}" onclick="setQuakeSort('strongest')">${ic("zap", 13)}<span>${esc(ui.sortStrongest)}</span></button>`;
+    $("sortInfo").textContent = quakeItems.length ? `${quakeItems.length} · USGS` : "";
+  } else {
+    $("sortPills").innerHTML = `
+      <button type="button" class="${sortMode === "important" ? "active" : ""}" onclick="setSortMode('important')">${ic("flame", 13)}<span>${esc(ui.sortImportant)}</span></button>
+      <button type="button" class="${sortMode === "latest" ? "active" : ""}" onclick="setSortMode('latest')">${ic("clock", 13)}<span>${esc(ui.sortLatest)}</span></button>`;
+    $("sortInfo").textContent = rawItems.length ? `${rawItems.length}` : "";
+  }
+}
+function applySortAndRender() {
+  if (!rawItems.length) return;
+  const list = [...rawItems];
+  if (sortMode === "latest") {
+    list.sort((a, b) => (b.date || 0) - (a.date || 0));
+  } else {
+    const WAR_RE = /(war|conflict|attack|strike|missile|bomb|army|military|troops|ceasefire|drone|killed|حرب|هجوم|قصف|ضربة|صاروخ|جيش|عسكري|قتلى|غزة|إيران|أوكرانيا|إسرائيل|الحوثي|لبنان|جەنگ|هێرش|بۆردومان|مووشەک|شەڕ)/i;
+    const countryRe = COUNTRY_KEYWORDS[curCountry] || null;
+    const KU_RE = COUNTRY_KEYWORDS.IQ;
+    list.sort((a, b) => {
+      if (mode === "MINE" || mode === "FOLLOW") {
+        return (b.date || 0) - (a.date || 0);
+      }
+      const aHay = `${a.title || ""} ${a.src || ""} ${a.srcUrl || ""}`;
+      const bHay = `${b.title || ""} ${b.src || ""} ${b.srcUrl || ""}`;
+      if (mode === "WAR") {
+        const am = WAR_RE.test(aHay) ? 1 : 0;
+        const bm = WAR_RE.test(bHay) ? 1 : 0;
+        if (am !== bm) return bm - am;
+      }
+      let aBoost = 0, bBoost = 0;
+      if (mode === "TOP_STORIES" && countryRe) {
+        if (countryRe.test(aHay)) aBoost -= 16;
+        if (countryRe.test(bHay)) bBoost -= 16;
+      } else if (mode === "WORLD") {
+        if (KU_RE.test(aHay)) aBoost -= 8;
+        if (KU_RE.test(bHay)) bBoost -= 8;
+      }
+      const aAgeH = a.date ? (Date.now() - a.date) / 3600000 : 999;
+      const bAgeH = b.date ? (Date.now() - b.date) / 3600000 : 999;
+      const aScore = (a._rank ?? 0) + aBoost + (aAgeH > 36 ? 25 : aAgeH > 18 ? 8 : 0) - (a.img && !isTinyThumb(a.img) ? 4 : 0);
+      const bScore = (b._rank ?? 0) + bBoost + (bAgeH > 36 ? 25 : bAgeH > 18 ? 8 : 0) - (b.img && !isTinyThumb(b.img) ? 4 : 0);
+      return aScore - bScore;
+    });
+  }
+  syncSortUI();
+  render(list);
+  updateDigest(list);
+}
+function setSortMode(s) { sortMode = s; applySortAndRender(); }
+function setQuakeSort(s) { quakeSort = s; renderQuakes(); }
+
+/* ===== Google News URLs & RSS Parser ===== */
+function gParams(gl, hl) {
+  const cl = hl === "zh-CN" ? "zh-Hans" : hl.split("-")[0];
+  return `hl=${encodeURIComponent(hl)}&gl=${encodeURIComponent(gl)}&ceid=${encodeURIComponent(gl)}:${encodeURIComponent(cl)}`;
+}
+const gTop    = (gl, hl) => `https://news.google.com/rss?${gParams(gl, hl)}`;
+const gTopic  = (t, gl, hl) => `https://news.google.com/rss/headlines/section/topic/${t}?${gParams(gl, hl)}`;
+const gSearch = (q, gl, hl) => `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&${gParams(gl, hl)}`;
+
+function norm(it, o, rank = 0) {
+  let title = (it.title || "").trim(), src = o.src || "", srcUrl = it.sourceUrl || "";
+  if (o.google) {
+    const i = title.lastIndexOf(" - ");
+    if (i > 10) { if (!src) src = title.slice(i + 3); title = title.slice(0, i); }
+  }
+  const html = (it.content || "") + (it.description || "");
+  let img = it.thumbnail || "";
+  if (!img && it.enclosure && it.enclosure.link &&
+     (/^image/.test(it.enclosure.type || "") || /\.(jpe?g|png|webp|gif)(\?|$)/i.test(it.enclosure.link))) {
+    img = it.enclosure.link;
+  }
+  if (!img) {
+    const m = html.match(/<img[^>]+src=["']([^"']+)/i);
+    if (m) img = m[1];
+  }
+  const enc = it.enclosure;
+  let video = "", videoType = "";
+  if (enc && enc.link && (/^video\//i.test(enc.type || "") || /\.(mp4|webm|m3u8)(\?|$)/i.test(enc.link))) {
+    video = safeHttpUrl(enc.link); videoType = "file";
+  } else if (it.video) {
+    video = safeHttpUrl(it.video); videoType = it.videoType || "file";
+  }
+  const pd = String(it.pubDate || "");
+  const t = !pd ? 0 : (/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(pd) ? Date.parse(pd.replace(" ", "T") + "Z") : Date.parse(pd));
+  const safeImg = upgradeImgQuality(img);
+  return {
+    link: safeHttpUrl(it.link),
+    resolvedUrl: "",
+    title,
+    src,
+    srcUrl: safeHttpUrl(srcUrl),
+    img: isTinyThumb(safeImg) ? "" : safeImg,
+    video,
+    videoType,
+    logo: "",
+    date: isNaN(t) ? 0 : t,
+    _rank: rank
+  };
+}
+
+function parseRSS(xmlText) {
+  const doc = new DOMParser().parseFromString(xmlText, "text/xml");
+  const tx = (el, sel) => { const n = el.querySelector(sel); return n ? n.textContent : ""; };
+  return [...doc.querySelectorAll("item, entry")].map(it => {
+    const l = it.querySelector("link");
+    const mediaEls = [...it.getElementsByTagName("media:content"), ...it.getElementsByTagName("media:thumbnail")];
+    let mediaUrl = "", videoUrl = "", videoType = "";
+    for (const me of mediaEls) {
+      const u = me.getAttribute("url") || "";
+      const tp = me.getAttribute("type") || "";
+      if (!mediaUrl && u && (!tp || /^image/i.test(tp) || /\.(jpe?g|png|webp|gif)/i.test(u))) mediaUrl = u;
+      if (!videoUrl && u && (/^video\//i.test(tp) || /\.(mp4|webm|m3u8)(\?|$)/i.test(u))) { videoUrl = u; videoType = "file"; }
+    }
+    const enc = it.querySelector("enclosure");
+    const encodedEl = it.getElementsByTagName("content:encoded")[0];
+    const srcEl = it.querySelector("source");
+    return {
+      link: l ? (l.getAttribute("href") || l.textContent).trim() : "",
+      title: tx(it, "title"),
+      sourceUrl: srcEl ? (srcEl.getAttribute("url") || "") : "",
+      pubDate: tx(it, "pubDate, published, updated"),
+      description: tx(it, "description, summary"),
+      content: (encodedEl ? encodedEl.textContent : "") + " " + tx(it, "content"),
+      thumbnail: mediaUrl,
+      video: videoUrl,
+      videoType,
+      enclosure: enc ? { link: enc.getAttribute("url") || "", type: enc.getAttribute("type") || "" } : null
+    };
+  });
+}
+
+async function fetchFeed(url, o = {}) {
+  let raw = null;
+  try {
+    const r = await fetch("/api/rss?url=" + encodeURIComponent(url));
+    if (r.ok) { const items = parseRSS(await r.text()); if (items.length) raw = items; }
+  } catch {}
+  if (!raw) {
+    try {
+      const r = await fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(url));
+      if (r.ok) { const d = await r.json(); if (d.items && d.items.length) raw = d.items; }
+    } catch {}
+  }
+  if (!raw) throw new Error("no-feed");
+  return raw.slice(0, o.limit || 40).map((it, idx) => norm(it, o, idx)).filter(i => Boolean(i.link));
+}
+
+async function fetchMany(jobs) {
+  const rs = await Promise.allSettled(jobs.map(j => fetchFeed(j.url, j)));
+  const buckets = [];
+  let fail = 0;
+  rs.forEach(r => r.status === "fulfilled" ? buckets.push(r.value) : fail++);
+  // Round-robin interleave so every scroll mixes diverse sources and photos
+  const all = [];
+  const maxLen = Math.max(0, ...buckets.map(b => b.length));
+  for (let idx = 0; idx < maxLen; idx++) {
+    for (const b of buckets) {
+      if (b[idx]) {
+        b[idx]._rank = all.length;
+        all.push(b[idx]);
+      }
+    }
+  }
+  const seen = new Set();
+  const deduped = all.filter(i => !seen.has(i.link) && seen.add(i.link));
+  return { items: deduped.slice(0, 60), fail };
+}
+
+// Verified direct RSS feeds per country (ALL aggregates top headlines across all regions/countries)
+const COUNTRY_FEEDS = {
+  ALL: [
+    { url: "https://feeds.bbci.co.uk/news/world/rss.xml", src: "BBC World", limit: 10 },
+    { url: "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml", src: "New York Times", limit: 8 },
+    { url: "https://www.france24.com/en/rss", src: "France 24", limit: 8 },
+    { url: "https://rss.dw.com/xml/rss-de-all", src: "DW News", limit: 8 },
+    { url: "https://www.aljazeera.com/xml/rss/all.xml", src: "Al Jazeera", limit: 8 },
+    { url: "https://feeds.bbci.co.uk/arabic/rss.xml", src: "BBC Arabic", limit: 8 },
+    { url: "https://www.iraqinews.com/feed/", src: "Iraqi News", limit: 6 },
+    { url: "https://www.scmp.com/rss/91/feed", src: "SCMP", limit: 6 },
+  ],
+  IQ: [
+    { url: "https://baghdadtoday.news/rss", src: "Baghdad Today", limit: 15 },
+    { url: "https://www.iraqinews.com/feed/", src: "Iraqi News", limit: 12 },
+    { url: "https://www.ina.iq/rss.xml", src: "INA Iraq", limit: 12 },
+    { url: "https://feeds.bbci.co.uk/arabic/rss.xml", src: "BBC Arabic", limit: 12 },
+    { url: "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml", src: "BBC Middle East", limit: 10 },
+  ],
+  US: [
+    { url: "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml", src: "New York Times", limit: 20 },
+    { url: "https://www.cnbc.com/id/100003114/device/rss/rss.html", src: "CNBC", limit: 15 },
+    { url: "https://feeds.bbci.co.uk/news/world/rss.xml", src: "BBC World", limit: 14 },
+  ],
+  GB: [
+    { url: "https://feeds.bbci.co.uk/news/world/rss.xml", src: "BBC News", limit: 22 },
+    { url: "https://feeds.bbci.co.uk/news/business/rss.xml", src: "BBC Business", limit: 14 },
+  ],
+  TR: [
+    { url: "https://feeds.bbci.co.uk/turkce/rss.xml", src: "BBC Türkçe", limit: 18 },
+    { url: "https://www.dailysabah.com/rssFeed/1", src: "Daily Sabah", limit: 20 },
+    { url: "https://www.hurriyet.com.tr/rss/anasayfa", src: "Hürriyet", limit: 16 },
+  ],
+  IR: [
+    { url: "https://feeds.bbci.co.uk/persian/rss.xml", src: "BBC Persian", limit: 28 },
+    { url: "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml", src: "BBC Middle East", limit: 14 },
+  ],
+  SA: [
+    { url: "https://www.arabnews.com/rss.xml", src: "Arab News", limit: 24 },
+    { url: "https://feeds.bbci.co.uk/arabic/rss.xml", src: "BBC Arabic", limit: 16 },
+  ],
+  DE: [
+    { url: "https://rss.dw.com/xml/rss-de-all", src: "DW News", limit: 35 },
+  ],
+  FR: [
+    { url: "https://www.france24.com/fr/rss", src: "France 24", limit: 24 },
+    { url: "https://www.rfi.fr/fr/rss", src: "RFI", limit: 20 },
+  ],
+  RU: [
+    { url: "https://feeds.bbci.co.uk/russian/rss.xml", src: "BBC Russian", limit: 20 },
+    { url: "https://www.themoscowtimes.com/rss/news", src: "Moscow Times", limit: 18 },
+    { url: "https://meduza.io/rss/en/all", src: "Meduza", limit: 14 },
+  ],
+  IN: [
+    { url: "https://timesofindia.indiatimes.com/rssfeedstopstories.cms", src: "Times of India", limit: 28 },
+    { url: "https://feeds.bbci.co.uk/news/world/rss.xml", src: "BBC World", limit: 12 },
+  ],
+  CN: [
+    { url: "https://www.scmp.com/rss/91/feed", src: "SCMP", limit: 28 },
+    { url: "https://feeds.bbci.co.uk/news/world/rss.xml", src: "BBC World", limit: 12 },
+  ],
+  JP: [
+    { url: "https://www3.nhk.or.jp/rss/news/cat0.xml", src: "NHK News", limit: 15 },
+    { url: "https://feeds.bbci.co.uk/news/world/rss.xml", src: "BBC World", limit: 18 },
+  ],
+  UA: [
+    { url: "https://feeds.bbci.co.uk/ukrainian/rss.xml", src: "BBC Ukrainian", limit: 22 },
+    { url: "https://feeds.bbci.co.uk/news/world/rss.xml", src: "BBC World", limit: 14 },
+  ],
+  IL: [
+    { url: "https://www.jpost.com/rss/rssfeedsfrontpage.aspx", src: "Jerusalem Post", limit: 22 },
+    { url: "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml", src: "BBC Middle East", limit: 16 },
+  ],
+  EG: [
+    { url: "https://feeds.bbci.co.uk/arabic/rss.xml", src: "BBC Arabic", limit: 22 },
+    { url: "https://www.france24.com/ar/rss", src: "France 24", limit: 18 },
+    { url: "https://www.skynewsarabia.com/rss", src: "Sky News Arabia", limit: 18 },
+  ],
+};
+
+const DIRECT_FEEDS = {
+  // World tab now merges regional Iraq/Kurdish/Middle East coverage with global news
+  WORLD: [
+    { url: "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml", src: "BBC Middle East", limit: 14 },
+    { url: "https://www.iraqinews.com/feed/", src: "Iraqi News", limit: 10 },
+    { url: "https://feeds.bbci.co.uk/arabic/rss.xml", src: "BBC Arabic", limit: 12 },
+    { url: "https://feeds.bbci.co.uk/news/world/rss.xml", src: "BBC World", limit: 16 },
+    { url: "https://www.france24.com/en/rss", src: "France 24", limit: 14 },
+    { url: "https://www.aljazeera.com/xml/rss/all.xml", src: "Al Jazeera", limit: 14 },
+  ],
+  WAR: [
+    { url: "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml", src: "BBC Middle East", limit: 22 },
+    { url: "https://www.france24.com/ar/rss", src: "France 24", limit: 18 },
+    { url: "https://www.skynewsarabia.com/rss", src: "Sky News Arabia", limit: 18 },
+    { url: "https://feeds.bbci.co.uk/news/world/rss.xml", src: "BBC World", limit: 18 },
+  ],
+  BUSINESS: [
+    { url: "https://feeds.bbci.co.uk/news/business/rss.xml", src: "BBC Business", limit: 28 },
+    { url: "https://www.cnbc.com/id/100003114/device/rss/rss.html", src: "CNBC", limit: 20 },
+  ],
+  TECHNOLOGY: [
+    { url: "https://feeds.bbci.co.uk/news/technology/rss.xml", src: "BBC Tech", limit: 24 },
+    { url: "https://www.theverge.com/rss/index.xml", src: "The Verge", limit: 14 },
+  ],
+  SPORTS: [
+    { url: "https://feeds.bbci.co.uk/sport/rss.xml", src: "BBC Sport", limit: 38 },
+  ],
+  SCIENCE: [
+    { url: "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml", src: "BBC Science", limit: 28 },
+    { url: "https://www.sciencedaily.com/rss/all.xml", src: "ScienceDaily", limit: 20 },
+  ],
+  ENTERTAINMENT: [
+    { url: "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml", src: "BBC Culture", limit: 24 },
+    { url: "https://variety.com/feed/", src: "Variety", limit: 14 },
+  ],
+};
+
+function buildJobs(hlOv) {
+  if (oneJobs) return oneJobs;
+  const gl = curCountry === "ALL" ? "IQ" : curCountry;
+  const main = { gl, hl: hlOv || (curLang === "ckb" ? "ar" : LANGS[curLang].hl) };
+  if (mode === "MINE") return sources.map(s => ({ url: s.url, src: s.name, limit: 15 }));
+  if (mode === "FOLLOW") return follows.map(f => ({ url: gSearch(`"${f}" when:7d`, main.gl, main.hl), google: true, limit: 12 }));
+  if (searchQ) return [{ url: gSearch(searchQ, main.gl, main.hl), google: true }];
+  if (mode === "TOP_STORIES") {
+    return COUNTRY_FEEDS[curCountry] || COUNTRY_FEEDS.ALL;
+  }
+  if (DIRECT_FEEDS[mode]) return DIRECT_FEEDS[mode];
+  return [{ url: gTopic(mode, main.gl, main.hl), google: true }];
+}
+function loader() { $("news").innerHTML = '<div class="loader"><div class="spin"></div></div>'; }
+
+async function loadQuakes(silent) {
+  const ui = tUI();
+  const id = ++reqId;
+  if (!silent) { hideDigest(); loader(); }
+  try {
+    const r = await fetch("https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&minmagnitude=2.5&orderby=time&limit=40&minlatitude=25&maxlatitude=42&minlongitude=35&maxlongitude=60");
+    if (!r.ok) throw new Error("usgs");
+    const d = await r.json();
+    if (id !== reqId || view !== "feed" || mode !== "QUAKE") return;
+    quakeItems = (d.features || []).map(f => ({
+      mag: f.properties?.mag ?? 0,
+      place: f.properties?.place || "",
+      time: f.properties?.time || 0,
+      depth: f.geometry?.coordinates?.[2] ?? 0,
+      lat: f.geometry?.coordinates?.[1] ?? 0,
+      lon: f.geometry?.coordinates?.[0] ?? 0,
+      url: safeHttpUrl(f.properties?.url)
+    })).filter(x => x.url);
+    renderQuakes();
+  } catch {
+    if (id === reqId && !silent) $("news").innerHTML = `<div class="loader">${esc(ui.loadErr)}</div>`;
+  }
+}
+
+async function load(silent) {
+  const ui = tUI();
+  if (view !== "feed") { renderView(); return; }
+  $("viewBanner").style.display = "none";
+  if (mode === "QUAKE" && !oneJobs && !searchQ) return loadQuakes(silent);
+  const jobs = buildJobs();
+  if (!jobs.length) {
+    rawItems = []; syncSortUI();
+    render([], esc(mode === "MINE" ? ui.emptyMine : ui.emptyFollow), `<button class="pbtn" type="button" onclick="openPanel()">${esc(ui.openPanelBtn)}</button>`);
+    return;
+  }
+  const id = ++reqId;
+  if (!silent) { hideDigest(); loader(); }
+  try {
+    let res = await fetchMany(jobs);
+    if (!res.items.length && curLang === "ckb" && !oneJobs && mode !== "MINE" && mode !== "FOLLOW") {
+      res = await fetchMany(buildJobs("ar"));
+    }
+    if (id !== reqId || view !== "feed") return;
+    if (!res.items.length) {
+      if (silent) return;
+      rawItems = []; syncSortUI();
+      render([], esc(ui.emptyNews) + (res.fail ? "<br>(" + res.fail + ")" : ""));
+    } else {
+      rawItems = res.items;
+      applySortAndRender();
+      if (res.fail) toast(`${res.fail} سەرچاوە بار نەبوو`);
+    }
+  } catch {
+    if (id === reqId && !silent) $("news").innerHTML = `<div class="loader">${esc(ui.loadErr)}</div>`;
+  }
+}
+
+/* ===== Tabs & Search ===== */
+function buildTabs() {
+  const ui = tUI();
+  $("tabs").innerHTML = TAB_KEYS.map(k => `<button type="button" data-m="${k}">${ic(TAB_ICONS[k] || "newspaper", 14)}<span>${esc(ui.tabs[k])}</span></button>`).join("");
+  $("tabs").onclick = e => { const b = e.target.closest("button"); if (b) setMode(b.dataset.m); };
+}
+function syncUI() {
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("active", view === "feed" && !oneJobs && b.dataset.m === mode));
+}
+function syncSearchClear() { $("qClear").classList.toggle("show", Boolean($("q").value)); }
+function clearSearch() { $("q").value = ""; searchQ = ""; syncSearchClear(); view = "feed"; oneJobs = null; syncUI(); load(); }
+function setMode(m) { mode = m; view = "feed"; searchQ = ""; $("q").value = ""; syncSearchClear(); oneJobs = null; syncUI(); syncSortUI(); load(); }
+function setLang(v) {
+  curLang = LANGS[v] ? v : "ckb";
+  localStorage.setItem("newsLang", curLang);
+  if (curLang === "ckb") {
+    trAuto = true;
+    localStorage.setItem("trAuto", "1");
+  }
+  view = "feed"; oneJobs = null;
+  applyI18n();
+  load();
+  loadWidgets();
+}
+function setCountry(v) {
+  curCountry = COUNTRY_FEEDS[v] ? v : "ALL";
+  localStorage.setItem("newsCountry", curCountry);
+  selectedCityId = ""; localStorage.removeItem("weatherCity");
+  if ($("country")) $("country").value = curCountry;
+  view = "feed"; searchQ = ""; $("q").value = ""; syncSearchClear(); oneJobs = null;
+  // Switch to TOP_STORIES so picking a country immediately displays that country's news
+  mode = "TOP_STORIES";
+  const cObj = COUNTRY_LIST.find(x => x[0] === curCountry);
+  const cName = cObj ? (curLang === "ckb" ? cObj[1] : cObj[2]) : curCountry;
+  toast(cName);
+  syncUI(); syncSortUI(); load(); loadWidgets();
+}
+function doSearch() {
+  searchQ = $("q").value.trim(); syncSearchClear();
+  view = "feed"; oneJobs = null;
+  if (mode === "MINE" || mode === "FOLLOW" || mode === "QUAKE") mode = "TOP_STORIES";
+  syncUI(); load();
+}
+
+/* ===== Panel: Sources & Follow ===== */
+function renderPanel() {
+  $("srcList").innerHTML = sources.length
+    ? sources.map((s, i) => `<div class="prow"><span class="rn" data-a="viewSrc" data-i="${i}">${ic("rss", 14)}<span>${esc(s.name)}</span></span><button type="button" data-a="delSrc" data-i="${i}" aria-label="Delete">${ic("trash", 14)}</button></div>`).join("")
+    : '<div class="hint">—</div>';
+  $("folList").innerHTML = follows.length
+    ? follows.map((f, i) => `<div class="prow"><span class="rn" data-a="viewFol" data-i="${i}">${ic("users", 14)}<span>${esc(f)}</span></span><button type="button" data-a="delFol" data-i="${i}" aria-label="Delete">${ic("trash", 14)}</button></div>`).join("")
+    : '<div class="hint">—</div>';
+  $("sugList").innerHTML = SUGG.map((s, i) => {
+    const has = sources.some(x => x.url === s[1]);
+    return `<div class="prow"><span class="rn">${esc(s[0])}</span><button type="button" data-a="addSug" data-i="${i}" ${has ? "disabled" : ""}>${ic(has ? "check" : "plus", 14)}</button></div>`;
+  }).join("");
+}
+function fixUrl(u) {
+  u = (u || "").trim(); if (!u) return "";
+  if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+  try {
+    const x = new URL(u);
+    if (x.protocol !== "http:" && x.protocol !== "https:") return "";
+    if (/\.substack\.com$/i.test(x.hostname) && !/\/feed\/?$/i.test(x.pathname)) return x.origin + "/feed";
+    if (x.hostname === "medium.com" && /^\/@[^/]+\/?$/.test(x.pathname)) return "https://medium.com/feed" + x.pathname.replace(/\/$/, "");
+    return x.toString();
+  } catch { return ""; }
+}
+async function addSource(name, url) {
+  name = (name ?? $("srcName").value).trim();
+  url = fixUrl(url ?? $("srcUrl").value);
+  if (!url) { toast("لینکی RSS بنووسە"); return; }
+  if (sources.some(s => s.url === url)) { toast("ئەم سەرچاوەیە پێشتر زیادکراوە"); return; }
+  if (!name) { try { name = new URL(url).hostname.replace(/^www\./, ""); } catch { name = url; } }
+  toast("دەپشکنرێت...");
+  try { const items = await fetchFeed(url, { limit: 1 }); if (!items.length) throw new Error("empty"); }
+  catch { toast("RSS کارناکات یان هیچ هەواڵێکی تێدا نییە"); return; }
+  sources.push({ name, url }); saveSources(); updateCounts(); renderPanel();
+  $("srcName").value = ""; $("srcUrl").value = ""; toast("زیادکرا");
+  if (mode === "MINE" && view === "feed") load();
+}
+function addFollow() {
+  const f = $("folName").value.trim(); if (!f) return;
+  if (follows.includes(f)) { toast("پێشتر زیادکراوە"); return; }
+  follows.push(f); saveSources(); updateCounts(); renderPanel(); $("folName").value = ""; toast("شوێنی دەکەویت");
+  if (mode === "FOLLOW" && view === "feed") load();
+}
+$("panel").addEventListener("click", e => {
+  const b = e.target.closest("[data-a]"); if (!b) return;
+  const i = +b.dataset.i, a = b.dataset.a;
+  if (a === "delSrc") { sources.splice(i, 1); saveSources(); updateCounts(); renderPanel(); if (mode === "MINE" && view === "feed") load(); }
+  else if (a === "delFol") { follows.splice(i, 1); saveSources(); updateCounts(); renderPanel(); if (mode === "FOLLOW" && view === "feed") load(); }
+  else if (a === "addSug") addSource(SUGG[i][0], SUGG[i][1]);
+  else if (a === "viewSrc") { const s = sources[i]; closePanel(); oneJobs = [{ url: s.url, src: s.name, limit: 40 }]; view = "feed"; searchQ = ""; syncUI(); load(); }
+  else if (a === "viewFol") { const f = follows[i]; closePanel(); oneJobs = [{ url: gSearch(`"${f}"`, curCountry === "ALL" ? "IQ" : curCountry, curLang === "ckb" ? "ar" : LANGS[curLang].hl), google: true }]; view = "feed"; searchQ = ""; syncUI(); load(); }
+});
+
+/* ===== Daily Digest ===== */
+function hideDigest() { $("digest").style.display = "none"; }
+function updateDigest(items) {
+  const ui = tUI();
+  if (view !== "feed" || mode !== "TOP_STORIES" || searchQ || oneJobs || !items.length) { hideDigest(); return; }
+  $("digest").innerHTML = `<summary>${ic("flame", 16)}<span>${esc(ui.digestTitle)}</span></summary><ol>` +
+    items.slice(0, 8).map((item, idx) =>
+      `<li><a dir="auto" href="${esc(safeHttpUrl(item.resolvedUrl || item.link))}" target="_blank" rel="noopener noreferrer" data-di="${idx}">${esc(trTitle(item))}</a></li>`
+    ).join("") + "</ol>";
+  $("digest").style.display = "block";
+}
+$("digest").addEventListener("click", e => {
+  const a = e.target.closest("a[data-di]"); if (!a) return;
+  const it = cur[+a.dataset.di];
+  if (it) { e.preventDefault(); markRead(it); openReader(it); }
+});
+
+/* ===== Reader ===== */
+let readerLink = "", readerId = 0, readerTr = false, readerItem = null;
+function translatedPageUrl(rawUrl) {
+  const u = safeHttpUrl(rawUrl);
+  if (!u) return "";
+  // Never pass news.google.com redirect wrappers into translate.google.com (causes stuck blank white screen)
+  if (/^news\.google\.com$/i.test(hostOf(u))) return "";
+  const tl = trDialect === "ckb" ? "ckb" : "ku";
+  return `https://translate.google.com/translate?sl=auto&tl=${tl}&u=${encodeURIComponent(u)}`;
+}
+function renderReaderMedia(mediaSlot, it) {
+  mediaSlot.innerHTML = "";
+  const vidUrl = safeHttpUrl(it.video);
+  const imgUrl = safeHttpUrl(it.img);
+  if (vidUrl && it.videoType === "embed") {
+    const wrap = document.createElement("div");
+    wrap.className = "rvid-wrap";
+    const ifr = document.createElement("iframe");
+    ifr.src = vidUrl;
+    ifr.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    ifr.allowFullscreen = true;
+    ifr.referrerPolicy = "strict-origin-when-cross-origin";
+    wrap.appendChild(ifr);
+    mediaSlot.appendChild(wrap);
+    return;
+  }
+  if (vidUrl && it.videoType === "file") {
+    const wrap = document.createElement("div");
+    wrap.className = "rvid-wrap";
+    const v = document.createElement("video");
+    v.src = vidUrl;
+    v.controls = true;
+    v.playsInline = true;
+    v.preload = "metadata";
+    if (imgUrl) v.poster = imgUrl;
+    wrap.appendChild(v);
+    mediaSlot.appendChild(wrap);
+    return;
+  }
+  if (imgUrl) {
+    const im = document.createElement("img");
+    im.className = "rimg";
+    im.referrerPolicy = "no-referrer";
+    im.src = imgUrl;
+    im.onerror = () => im.remove();
+    mediaSlot.appendChild(im);
+  }
+}
+function syncReaderLinks(rawUrl) {
+  const safe = safeHttpUrl(rawUrl);
+  readerLink = safe;
+  const orig = $("rOrigLink");
+  orig.href = safe || "#";
+  orig.style.display = safe ? "inline-flex" : "none";
+  const trLink = $("rTransLink");
+  const tpUrl = translatedPageUrl(safe);
+  trLink.href = tpUrl || "#";
+  trLink.style.display = tpUrl ? "inline-flex" : "none";
+  return tpUrl;
+}
+function openReader(it) {
+  const startUrl = safeHttpUrl(it.resolvedUrl || it.link);
+  const rid = ++readerId;
+  readerItem = it; readerTr = false;
+  $("rTrBtn").innerHTML = TR_BTN[trDialect];
+  $("rTitle").textContent = trTitle(it) || "";
+  $("rMeta").textContent = (it.src || "") + (it.date ? " — " + new Date(it.date).toLocaleString() : "");
+  syncReaderLinks(startUrl);
+
+  const b = $("rBody"); b.innerHTML = "";
+  const mediaSlot = document.createElement("div");
+  b.appendChild(mediaSlot);
+  renderReaderMedia(mediaSlot, it);
+
+  const ld = document.createElement("div"); ld.className = "loader"; ld.innerHTML = '<div class="spin"></div>'; b.appendChild(ld);
+  $("reader").style.display = "block"; $("reader").scrollTop = 0; markRead(it);
+
+  const shouldAutoTr = trAuto || curLang === "ckb";
+  if (shouldAutoTr && it.title && !(it._tr && it._trd === trDialect)) {
+    translateBatch([it.title], false).then(([trT]) => {
+      if (rid !== readerId || !trT) return;
+      it._tr = trT; it._trd = trDialect; it._show = true;
+      $("rTitle").textContent = trT;
+      paintAll();
+    }).catch(() => {});
+  }
+
+  fetch("/api/article?url=" + encodeURIComponent(startUrl))
+    .then(r => r.json())
+    .then(data => {
+      if (rid !== readerId) return;
+      const resolvedUrl = safeHttpUrl(data.resolvedUrl);
+      if (resolvedUrl && !/news\.google\.com/i.test(hostOf(resolvedUrl))) {
+        it.resolvedUrl = resolvedUrl;
+      }
+      const tpUrl = syncReaderLinks(it.resolvedUrl || startUrl);
+
+      let mediaChanged = false;
+      const newImg = safeHttpUrl(data.img);
+      const newVid = safeHttpUrl(data.video);
+      if (newVid && newVid !== it.video) {
+        it.video = newVid;
+        it.videoType = data.videoType === "embed" || data.videoType === "file" ? data.videoType : "";
+        mediaChanged = true;
+      }
+      if (newImg && !it.img) {
+        it.img = newImg;
+        mediaChanged = true;
+      }
+      if (mediaChanged) {
+        renderReaderMedia(mediaSlot, it);
+      }
+
+      if (!data.ok || !Array.isArray(data.paragraphs) || !data.paragraphs.length) {
+        ld.innerHTML = "";
+        const msg = document.createElement("div");
+        if (tpUrl) {
+          msg.textContent = "دەقی تەواوی ئەم بابەتە لێرە بەردەست نییە؛ بۆ خوێندنەوەی تەواو، لاپەڕەی سەرچاوە بە وەرگێڕدراوی کوردی بکەرەوە.";
+        } else {
+          msg.textContent = "بەستەری سەرچاوەکە نەدۆزرایەوە؛ دەتوانیت سەرچاوەی ڕەسەن بکەیتەوە.";
+        }
+        ld.appendChild(msg);
+        const btnUrl = tpUrl || safeHttpUrl(it.resolvedUrl || startUrl);
+        if (btnUrl) {
+          const btnWrap = document.createElement("div");
+          btnWrap.className = "empty-act";
+          const a = document.createElement("a");
+          a.className = "pbtn";
+          a.href = btnUrl;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.style.textDecoration = "none";
+          a.innerHTML = tpUrl ? `${ic("languages", 15)}<span>کردنەوەی سەرچاوە بە کوردی</span>` : `${ic("externalLink", 15)}<span>کردنەوەی سەرچاوەی ڕەسەن</span>`;
+          btnWrap.appendChild(a);
+          ld.appendChild(btnWrap);
+        }
+        return;
+      }
+      ld.remove();
+      data.paragraphs.forEach(t => { const p = document.createElement("p"); p.textContent = t; p.dataset.o = t; b.appendChild(p); });
+      if (shouldAutoTr) readerTranslate();
+    })
+    .catch(() => { if (rid !== readerId) return; ld.textContent = "دەقەکە بەردەست نەبوو؛ دەتوانیت بژاردەی «ڕەسەن» یان «لاپەڕەی کوردی» هەڵبژێریت."; });
+}
+function closeReader() { readerId++; $("reader").style.display = "none"; }
+
+/* ===== Widgets Bar ===== */
+function setW(id, iconKey, val, label, sub) {
+  const el = $(id);
+  if (!el) return;
+  const chev = document.documentElement.dir === "rtl" ? "chevronLeft" : "chevronRight";
+  const subHTML = sub ? `<div class="wsub">${esc(sub)}</div>` : "";
+  el.innerHTML = `<span class="wchev">${ic(chev, 13)}</span><div class="wi">${ic(iconKey, 20)}</div><div class="wv">${esc(val)}</div><div class="wl">${esc(label)}</div>${subHTML}`;
+}
+async function loadWidgets() {
+  const ui = tUI();
+  const city = getActiveCity();
+  setW("wOil", "droplet", ui.wNews, ui.wOil);
+  try {
+    const r = await fetch(`/api/widgets?lat=${city.lat}&lon=${city.lon}`);
+    if (!r.ok) throw new Error("widgets");
+    widgetData = await r.json();
+    const aq = widgetData.aqi?.current;
+    const aqiSub = (aq && typeof aq.us_aqi === "number")
+      ? `AQI ${Math.round(aq.us_aqi)} · ${aqiInfo(Math.round(aq.us_aqi)).label}`
+      : "";
+    if (widgetData.weather?.current) {
+      const c = widgetData.weather.current;
+      const [wIcon, cond] = weatherInfo(c.weather_code);
+      setW("wWeather", wIcon, Math.round(c.temperature_2m) + "°C", `${cityLabel(city)} · ${cond}`, aqiSub);
+    } else {
+      setW("wWeather", "cloudSun", "—", ui.wWeather, aqiSub);
+    }
+    const iq = widgetData.rates?.IQD, eur = widgetData.rates?.EUR;
+    setW("wUsd", "dollar", iq ? Math.round(iq).toLocaleString() : "—", ui.wUsd);
+    setW("wEur", "euro", (iq && eur) ? Math.round(iq / eur).toLocaleString() : "—", ui.wEur);
+    setW("wGold", "goldBar", typeof widgetData.goldUsd === "number" ? "$" + Math.round(widgetData.goldUsd).toLocaleString() : ui.wNews, ui.wGold);
+    const lq = widgetData.latestQuake;
+    setW("wQuake", "activity", lq ? `M${lq.mag.toFixed(1)}` : "—", lq ? timeAgo(lq.time) : ui.wQuake);
+  } catch {
+    setW("wWeather", "cloudSun", "—", ui.wWeather);
+    setW("wUsd", "dollar", "—", ui.wUsd);
+    setW("wEur", "euro", "—", ui.wEur);
+    setW("wGold", "goldBar", ui.wNews, ui.wGold);
+    setW("wQuake", "activity", "—", ui.wQuake);
+  }
+}
+
+/* ===== Translation ===== */
+const TR_BTN = {
+  ckb: `${ic("languages", 14)}<span>کوردی</span>`,
+  kmr: `${ic("languages", 14)}<span>بادینی</span>`,
+  kmrl: `${ic("languages", 14)}<span>Kurmancî</span>`
+};
+let trDialect = ["ckb","kmr","kmrl"].includes(localStorage.getItem("trDialect")) ? localStorage.getItem("trDialect") : "ckb";
+let trAuto = localStorage.getItem("trAuto") === null ? curLang === "ckb" : localStorage.getItem("trAuto") === "1";
+let trCache = store.get("trCache_v2", {});
+let trGen = 0, serverTrAvailable = true;
+
+function saveTrCache() {
+  const k = Object.keys(trCache);
+  if (k.length > 500) k.slice(0, k.length - 400).forEach(x => delete trCache[x]);
+  store.set("trCache_v2", trCache);
+}
+const trTitle = it => (it._show && it._tr) ? it._tr : it.title;
+function isKurdishAr(t) {
+  const ar = (t.match(/[\u0600-\u06FF]/g) || []).length;
+  const ku = (t.match(/[ێۆڕڵەڤ]/g) || []).length;
+  return ar > t.replace(/\s/g, "").length * 0.6 && ku >= 2;
+}
+
+/* ===== Kurdish Script Normalization & Arabic Residue Removal ===== */
+const AR_PHRASE_TO_KU_LAT = [
+  [/الأمم\s+المتحدة/g, "Neteweyên Yekbûyî"],
+  [/الولايات\s+المتحدة/g, "Dewletên Yekbûyî"],
+  [/وقف\s+إطلاق\s+النار/g, "agirbest"],
+  [/البيت\s+الأبيض/g, "Qesra Spî"],
+  [/الشرق\s+الأوسط/g, "Rojhilata Navîn"],
+  [/مجلس\s+الأمن/g, "Konseya Ewlehiyê"],
+  [/وزارة\s+الخارجية/g, "Wezareta Derve"],
+  [/وزارة\s+الدفاع/g, "Wezareta Berevaniyê"],
+  [/وزارة\s+الداخلية/g, "Wezareta Navxwe"],
+  [/رئيس\s+الوزراء/g, "Serokwezîr"],
+  [/إقليم\s+كردستان/g, "Herêma Kurdistanê"],
+  [/غارات\s+جوية/g, "êrîşên asmanî"],
+];
+const AR_WORD_TO_KU_LAT = {
+  "و": "û", "في": "li", "على": "li ser", "من": "ji", "إلى": "bo", "الى": "bo",
+  "عن": "derbarê", "مع": "ligel", "بعد": "piştî", "قبل": "berî", "بين": "di navbera",
+  "خلال": "di dema", "بسبب": "ji ber", "ضد": "li dijî", "حول": "derbarê", "عند": "li cem",
+  "هذا": "ev", "هذه": "ev", "التي": "ya ku", "الذي": "yê ku", "الذين": "yên ku",
+  "أكثر": "zêdetir", "أقل": "kêmtir", "نحو": "nêzîkî", "أيضا": "herwiha", "أيضاً": "herwiha",
+  "فقط": "tenê", "جدا": "gelek", "جداً": "gelek", "اليوم": "îro", "أمس": "duh", "غدا": "sibê",
+  "قال": "got", "قالت": "got", "أعلن": "ragihand", "أعلنت": "ragihand", "أكد": "tekez kir",
+  "أكدت": "tekez kir", "أضاف": "zêde kir", "صرح": "diyar kir", "ذكر": "ragihand",
+  "العراق": "Iraq", "عراق": "Iraq", "بغداد": "Bexda", "أربيل": "Hewlêr", "اربيل": "Hewlêr",
+  "السليمانية": "Silêmanî", "دهوك": "Duhok", "كركوك": "Kerkûk", "الموصل": "Mûsil", "البصرة": "Besra",
+  "كردستان": "Kurdistan", "الكرد": "Kurd", "إيران": "Îran", "ايران": "Îran", "طهران": "Tehran",
+  "تركيا": "Tirkiye", "أنقرة": "Enqere", "سوريا": "Sûriye", "دمشق": "Şam",
+  "إسرائيل": "Îsraîl", "اسرائيل": "Îsraîl", "غزة": "Xeze", "فلسطين": "Filistîn",
+  "لبنان": "Lubnan", "بيروت": "Beyrût", "مصر": "Misir", "القاهرة": "Qahîre",
+  "السعودية": "Erebistana Siûdî", "الرياض": "Riyad", "روسيا": "Rûsya", "موسكو": "Mosko",
+  "أوكرانيا": "Ukrayna", "أمريكا": "Amerîka", "واشنطن": "Washington", "أوروبا": "Ewropa",
+  "الصين": "Çîn", "اليابان": "Japonya", "بريطانيا": "Brîtanya", "لندن": "London",
+  "فرنسا": "Fransa", "باريس": "Parîs", "ألمانيا": "Almanya", "برلين": "Berlîn",
+  "الرئيس": "Serok", "الوزير": "Wezîr", "الحكومة": "Hikûmet", "البرلمان": "Parleman",
+  "العراقية": "Iraqî", "العراقي": "Iraqî", "الأمريكية": "Amerîkî", "الامريكية": "Amerîkî",
+  "الإيرانية": "Îranî", "الإسرائيلية": "Îsraîlî", "التركية": "Tirkî", "السورية": "Sûrî",
+  "اللبنانية": "Lubnanî", "الروسية": "Rûsî", "الأوكرانية": "Ukraynî",
+  "الجيش": "Artêş", "الشرطة": "Polîs", "حرب": "şer", "الحرب": "şer", "هجوم": "êrîş",
+  "قصف": "bombebaran", "صاروخ": "mûşek", "صواريخ": "mûşek", "انفجار": "teqîn",
+  "مقتل": "kuştin", "قتل": "kuşt", "إصابة": "birîndarkirin", "جريح": "birîndar",
+  "قتلى": "kuştî", "ضحايا": "qurbanî", "اتفاق": "rêkeftin", "مفاوضات": "danûstandin",
+  "هدنة": "agirbest", "أزمة": "krîz", "ارتفاع": "bilindbûn", "انخفاض": "daketin",
+  "أسعار": "biha", "سعر": "biha", "النفط": "neft", "نفط": "neft", "الذهب": "zêr",
+  "ذهب": "zêr", "الدولار": "dolar", "دولار": "dolar", "اليورو": "euro", "الاقتصاد": "aborî",
+  "الطقس": "hewa", "زلزال": "erdhej", "الزلزال": "erdhej", "أخبار": "nûçe", "الأخبار": "nûçe",
+  "عاجل": "lezgîn", "جديد": "nû", "جديدة": "nû", "الأولى": "yekem", "الأول": "yekem",
+  "مليون": "mîlyon", "مليار": "mîlyar", "ألف": "hezar", "دولة": "dewlet", "دول": "welat"
+};
+
+const AR_PHRASE_TO_CKB = [
+  [/الأمم\s+المتحدة/g, "نەتەوە یەکگرتووەکان"],
+  [/الولايات\s+المتحدة/g, "ویلایەتە یەکگرتووەکان"],
+  [/وقف\s+إطلاق\s+النار/g, "ئاگربەست"],
+  [/البيت\s+الأبيض/g, "کۆشکی سپی"],
+  [/الشرق\s+الأوسط/g, "ڕۆژهەڵاتی ناوەڕاست"],
+  [/مجلس\s+الأمن/g, "ئەنجومەنی ئاسایش"],
+  [/رئيس\s+الوزراء/g, "سەرۆک وەزیران"],
+  [/إقليم\s+كردستان/g, "هەرێمی کوردستان"],
+  [/غارات\s+جوية/g, "هێرشی ئاسمانی"],
+];
+const AR_WORD_TO_CKB = {
+  "في": "لە", "على": "لەسەر", "من": "لە", "إلى": "بۆ", "الى": "بۆ",
+  "عن": "دەربارەی", "مع": "لەگەڵ", "بعد": "پاش", "قبل": "پێش", "بين": "لەنێوان",
+  "خلال": "لەماوەی", "بسبب": "بەهۆی", "ضد": "دژی", "حول": "دەربارەی", "عند": "لای",
+  "هذا": "ئەم", "هذه": "ئەم", "التي": "کە", "الذي": "کە", "الذين": "ئەوانەی",
+  "أكثر": "زیاتر", "أقل": "کەمتر", "نحو": "نزیکەی", "أيضا": "هەروەها", "أيضاً": "هەروەها",
+  "فقط": "تەنیا", "جدا": "زۆر", "جداً": "زۆر", "اليوم": "ئەمڕۆ", "أمس": "دوێنێ", "غدا": "سبەینێ",
+  "قال": "وتی", "قالت": "وتی", "أعلن": "ڕایگەیاند", "أعلنت": "ڕایگەیاند", "أكد": "دووپاتیکردەوە",
+  "أكدت": "دووپاتیکردەوە", "أضاف": "زیادیکرد", "صرح": "وتی", "ذكر": "ئاماژەی پێکرد",
+  "الحكومة": "حکوومەت", "حكومة": "حکوومەت", "الرئيس": "سەرۆک", "الوزير": "وەزیر",
+  "البرلمان": "پەرلەمان", "الجيش": "سوپا", "الشرطة": "پۆلیس",
+  "العراق": "عێراق", "عراق": "عێراق", "العراقية": "عێراق", "العراقي": "عێراقی",
+  "بغداد": "بەغدا", "أربيل": "هەولێر", "اربيل": "هەولێر",
+  "السليمانية": "سلێمانی", "دهوك": "دهۆک", "كركوك": "کەرکووک", "الموصل": "مووسڵ", "البصرة": "بەسڕە",
+  "كردستان": "کوردستان", "إيران": "ئێران", "ايران": "ئێران", "الإيرانية": "ئێران", "طهران": "تاران",
+  "تركيا": "تورکیا", "التركية": "تورکیا", "أنقرة": "ئەنقەرە", "سوريا": "سووریا", "السورية": "سووریا",
+  "إسرائيل": "ئیسرائیل", "الإسرائيلية": "ئیسرائیل", "غزة": "غەززە", "فلسطين": "فەلەستین",
+  "لبنان": "لوبنان", "اللبنانية": "لوبنان", "مصر": "میسر",
+  "السعودية": "سعوودیە", "روسيا": "ڕووسیا", "الروسية": "ڕووسیا", "أوكرانيا": "ئۆکرانیا", "الأوكرانية": "ئۆکرانیا",
+  "أمريكا": "ئەمریکا", "الأمريكية": "ئەمریکا", "الامريكية": "ئەمریکا",
+  "النفط": "نەوت", "الذهب": "زێڕ", "الدولار": "دۆلار", "اليورو": "یۆرۆ", "الاقتصاد": "ئابووری",
+  "الطقس": "کەشوهەوا", "زلزال": "بوومەلەرزە", "الزلزال": "بوومەلەرزە", "عاجل": "بەپەلە",
+  "جديد": "نوێ", "جديدة": "نوێ", "الحرب": "جەنگ", "حرب": "جەنگ", "هجوم": "هێرش",
+  "قصف": "بۆردومان", "صاروخ": "مووشەک", "انفجار": "تەقینەوە", "اتفاق": "ڕێککەوتن", "هدنة": "ئاگربەست",
+  "مليون": "ملیۆن", "مليار": "ملیار", "ألف": "هەزار"
+};
+
+function cleanKurdishArScript(s) {
+  return String(s || "")
+    .replace(/ي/g, "ی").replace(/ى/g, "ی").replace(/ك/g, "ک").replace(/ة/g, "ە")
+    .replace(/ؤ/g, "ۆ").replace(/إ/g, "ئ").replace(/أ/g, "ئە").replace(/آ/g, "ئا")
+    .replace(/ئەە/g, "ئە").replace(/ئاا/g, "ئا")
+    .replace(/ئە([یو])/g, "ئ$1")
+    .replace(/[\u064B-\u0652\u0670]/g, "")
+    .replace(/\?/g, "؟").replace(/,/g, "،").replace(/;/g, "؛")
+    .replace(/\s+([،؟؛.!])/g, "$1")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+function cleanArabicResidueKurmanji(s) {
+  let out = String(s || "");
+  for (const [re, rep] of AR_PHRASE_TO_KU_LAT) out = out.replace(re, rep);
+  out = out.replace(/[\u0600-\u06FF]+/g, tok => {
+    const cleanTok = tok.replace(/^و(?=[\u0600-\u06FF]{3,})/, "");
+    const hadWa = cleanTok !== tok;
+    const hit = AR_WORD_TO_KU_LAT[tok] || AR_WORD_TO_KU_LAT[cleanTok] || AR_WORD_TO_KU_LAT[tok.replace(/^ال/, "")];
+    if (hit) return hadWa && !AR_WORD_TO_KU_LAT[tok] ? `û ${hit}` : hit;
+    return tok;
+  });
+  // Normalize Turkish character leaks into standard Hawar Kurmanji
+  out = out
+    .replace(/ı/g, "i").replace(/İ/g, "Î").replace(/ğ/g, "x").replace(/Ğ/g, "X")
+    .replace(/ö/g, "o").replace(/Ö/g, "O").replace(/ü/g, "u").replace(/Ü/g, "U")
+    .replace(/[\u0600-\u06FF]+/g, "") // strip any untranslated Arabic residue
+    .replace(/\s+([,.;:!?])/g, "$1")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+  return out;
+}
+
+function cleanArabicResidueSorani(s) {
+  let out = String(s || "");
+  for (const [re, rep] of AR_PHRASE_TO_CKB) out = out.replace(re, rep);
+  out = out.replace(/[\u0600-\u06FF]+/g, tok => AR_WORD_TO_CKB[tok] || tok);
+  return cleanKurdishArScript(out);
+}
+
+// Convert Northern Kurmanji phrasing into natural journalistic Duhok/Zakho Badini (Unicode-safe word boundaries)
+const KU_LETTER = "A-Za-zÇçŞşÊêÎîÛû";
+const kuWordRe = pat => new RegExp(`(?<![${KU_LETTER}])${pat}(?![${KU_LETTER}])`, "gi");
+
+function kuToBadiniLat(s) {
+  const rules = [
+    ["neteweyên yekbûyî", "Netewên Êkgirtî"],
+    ["dewletên yekbûyî", "Amerîka"],
+    ["serokwezîr", "Serok Wezîran"],
+    ["li gorî", "li dûv"],
+    ["li gor", "li dûv"],
+    ["destnîşan kir", "diyar kir"],
+    ["hat ragihandin", "hate ragehandin"],
+    ["tê ragihandin", "tête ragehandin"],
+    ["hat zanîn", "hate zanîn"],
+    ["hat gotin", "hate gotin"],
+    ["hat kuştin", "hate kuştin"],
+    ["hat birîndarkirin", "hate birîndarkirin"],
+    ["hat girtin", "hate girtin"],
+    ["herî zêde", "pitriya"],
+    ["her wiha", "herwesa"],
+    ["herwiha", "herwesa"],
+    ["îro", "evrro"],
+    ["duh", "duhî"],
+    ["sibê", "sibehî"],
+    ["gelekî", "gelek"],
+    ["nûçe", "dengûbas"],
+    ["civîn", "kombûn"],
+    ["daxuyanî", "daxuyaniya"],
+    ["hevdîtin", "dîdar"],
+    ["berpirsiyar", "berpirs"],
+    ["ligel", "digel"],
+    ["li gel", "digel"],
+    ["sedem", "eger"],
+    ["hemû", "hemî"],
+    ["ji ber ku", "ji ber ko"],
+    ["dê bê", "dê hête"],
+    ["wê", "dê"],
+    ["eborî", "abûrî"],
+    ["aborî", "abûrî"],
+    ["bajar", "bajêrr"],
+    ["biryar", "birryar"],
+    ["şer", "şerr"],
+    ["zêr", "zêrr"],
+    ["gotûbêj", "gotubêj"],
+  ];
+  let out = String(s || "");
+  for (const [from, to] of rules) out = out.replace(kuWordRe(from), to);
+  return out;
+}
+
+const KEEP_ACRONYMS = new Set([
+  "BBC","CNN","UN","NY","EU","UK","US","USA","NATO","IMF","WHO","OPEC","USGS","IQD","USD","EUR","GBP","TRY","IRR","SAR","AED","AQI","PM","AI","TV","HD","RSS","NASA","AFP","AP","DW","RFI","SCMP","NHK","INA","CNBC","KDP","PUK","IS","ISIS","IDF"
+]);
+
+const BADINI_EXACT_WORDS = {
+  "û": "و",
+  "iraq": "عێراق", "iraqî": "عێراقی",
+  "bexda": "بەغدا", "hewlêr": "هەولێر", "duhok": "دهۆک",
+  "silêmanî": "سلێمانی", "kerkûk": "کەرکووک", "mûsil": "مووسڵ", "besra": "بەسڕە",
+  "kurdistan": "کوردستان", "kurd": "کورد",
+  "îran": "ئێران", "îranî": "ئێرانی", "tehran": "تاران",
+  "tirkiye": "تورکیا", "tirkî": "تورکی", "enqere": "ئەنقەرە",
+  "sûriye": "سووریا", "sûrî": "سووری", "şam": "دیمەشق",
+  "îsraîl": "ئیسرائیل", "îsraîlî": "ئیسرائیلی",
+  "xeze": "غەززە", "filistîn": "فەلەستین",
+  "lubnan": "لوبنان", "lubnanî": "لوبنانی", "beyrût": "بەیرووت",
+  "misir": "میسر", "qahîre": "قاهیرە",
+  "rûsya": "ڕووسیا", "rûsî": "ڕووسی", "mosko": "مۆسکۆ",
+  "ukrayna": "ئۆکرانیا", "ukraynî": "ئۆکرانی",
+  "amerîka": "ئەمریکا", "amerîkî": "ئەمریکی",
+  "ewropa": "ئەورووپا", "almanya": "ئەڵمانیا", "fransa": "فەڕەنسا",
+  "brîtanya": "بەریتانیا", "çîn": "چین", "japonya": "ژاپۆن",
+  "hikûmet": "حکوومەت", "dewlet": "دەوڵەت", "serok": "سەرۆک",
+  "wezîr": "وەزیر", "parleman": "پەرلەمان", "dolar": "دۆلار",
+  "euro": "یۆرۆ", "zêr": "زێڕ", "zêrr": "زێڕ", "neft": "نەوت",
+  "evro": "ئەڤڕۆ", "evrro": "ئەڤڕۆ", "dûv": "دویڤ", "dûvî": "دویڤ",
+  "gotubêj": "گوتوبێژ", "hewa": "هەوا", "erdhej": "بوومەلەرزە",
+  "şer": "شەڕ", "şerr": "شەڕ", "bajar": "باژێڕ", "bajêrr": "باژێڕ",
+  "biryar": "بڕیار", "birryar": "بڕیار", "abûrî": "ئابووری",
+  "sê": "سێ", "yê": "یێ", "ya": "یا", "yên": "یێن",
+  "li": "ل", "di": "د", "ji": "ژ", "bo": "بۆ", "ku": "کو", "ko": "کو",
+  "bi": "ب", "ev": "ئەڤ", "ew": "ئەو", "jî": "ژی", "bû": "بوو", "bûn": "بوون",
+  "da": "دا", "hat": "هات", "hate": "هاتە", "tête": "تێتە", "dê": "دێ",
+  "digel": "دگەل", "herwesa": "هەروەسا", "pitriya": "پتریا", "kombûn": "کۆمبوون"
+};
+
+function latToBadiniAr(s) {
+  const C = {
+    b:"ب", c:"ج", ç:"چ", d:"د", f:"ف", g:"گ", h:"ه", j:"ژ", k:"ک",
+    l:"ل", m:"م", n:"ن", p:"پ", q:"ق", r:"ر", s:"س", ş:"ش", t:"ت",
+    v:"ڤ", w:"و", x:"خ", y:"ی", z:"ز"
+  };
+  const V_INIT = { a:"ئا", e:"ئە", ê:"ئێ", i:"ئ", î:"ئی", o:"ئۆ", u:"ئو", û:"ئوو" };
+  const V_MID  = { a:"ا",  e:"ە",  ê:"ێ",  i:"",  î:"ی",  o:"ۆ",  u:"و",  û:"وو" };
+
+  let out = String(s || "")
+    .replace(/ı/g, "i").replace(/ğ/g, "x").replace(/Ğ/g, "X")
+    .replace(/ö/g, "o").replace(/ü/g, "u");
+
+  out = cleanArabicResidueKurmanji(out);
+  out = kuToBadiniLat(out);
+
+  out = out.replace(/[A-Za-zÇçŞşÊêÎîÛû'’]+/g, raw => {
+    if (raw.length >= 2 && raw.length <= 5 && raw === raw.toUpperCase() && KEEP_ACRONYMS.has(raw)) {
+      return raw;
+    }
+    const w = raw.toLowerCase();
+    if (BADINI_EXACT_WORDS[w]) return BADINI_EXACT_WORDS[w];
+    let res = "";
+    for (let i = 0; i < w.length; i++) {
+      const c = w[i];
+      const next = w[i + 1];
+      if (c === "r" && next === "r") { res += "ڕ"; i++; continue; }
+      if (c === "l" && next === "l") { res += "ڵ"; i++; continue; }
+      if (c === "g" && next === "h") { res += "غ"; i++; continue; }
+      if (c === "k" && next === "h") { res += "خ"; i++; continue; }
+      if (c === "s" && next === "h") { res += "ش"; i++; continue; }
+      if (c === "c" && next === "h") { res += "چ"; i++; continue; }
+      if (c === "'" || c === "’") { res += i === 0 ? "ع" : "ئ"; continue; }
+      if (C[c]) {
+        res += C[c];
+      } else if (V_MID[c] !== undefined) {
+        if (i === 0) res += V_INIT[c];
+        else if (c === "i" && i === w.length - 1) res += "";
+        else res += V_MID[c];
+      }
+    }
+    return res || raw;
+  });
+
+  return cleanKurdishArScript(out.replace(/ووو/g, "وو").replace(/ئەئ/g, "ئە"));
+}
+
+function postProcessTranslation(text, dialect) {
+  if (!text) return "";
+  if (dialect === "kmr") return latToBadiniAr(text);
+  if (dialect === "kmrl") return cleanArabicResidueKurmanji(text);
+  return cleanArabicResidueSorani(text);
+}
+
+async function serverTranslate(texts, dialect, quality) {
+  const r = await fetch("/api/translate", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ texts, dialect, quality: Boolean(quality) })
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) { const err = new Error(d.error || "translate-failed"); err.code = d.code || ""; throw err; }
+  return d.translations;
+}
+async function gtx(text, tl, sl = "auto") {
+  const parts = text.length > 1400 ? (text.match(/[^.!؟?۔\n]+[.!؟?۔\n]*/g) || [text]) : [text];
+  const chunks = []; let curPart = "";
+  for (const p of parts) { if ((curPart + p).length > 1400 && curPart) { chunks.push(curPart); curPart = ""; } curPart += p; }
+  if (curPart) chunks.push(curPart);
+  let out = "";
+  for (const c of chunks) {
+    const r = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(c)}`);
+    if (!r.ok) throw new Error("gtx " + r.status);
+    const d = await r.json();
+    out += (d[0] || []).map(x => x[0] || "").join("");
+  }
+  return out.trim();
+}
+async function gtxBatch(texts, tl) {
+  const sep = "\n||~KS~||\n";
+  const joined = texts.join(sep);
+  if (joined.length > 3600) throw new Error("too-long");
+  const r = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${tl}&dt=t&q=${encodeURIComponent(joined)}`);
+  if (!r.ok) throw new Error("gtx " + r.status);
+  const d = await r.json();
+  const full = (d[0] || []).map(x => x[0] || "").join("");
+  const parts = full.split(/\s*\|\|~\s*KS\s*~\|\|\s*/i).map(s => s.trim());
+  if (parts.length !== texts.length) throw new Error("mismatch");
+  return parts;
+}
+async function repairArabicResidue(text, dialect) {
+  if (dialect !== "kmrl" && dialect !== "kmr") return text;
+  const arSpans = text.match(/[\u0600-\u06FF]+/g) || [];
+  if (!arSpans.length) return text;
+  // First check if every Arabic word is already covered by our dictionary
+  const hasUnknown = arSpans.some(tok => {
+    const cleanTok = tok.replace(/^و(?=[\u0600-\u06FF]{3,})/, "");
+    return !AR_WORD_TO_KU_LAT[tok] && !AR_WORD_TO_KU_LAT[cleanTok] && !AR_WORD_TO_KU_LAT[tok.replace(/^ال/, "")];
+  });
+  if (hasUnknown) {
+    try {
+      const retry = await gtx(text, "ku", "ar");
+      if (retry && retry !== text) return retry;
+    } catch {}
+  }
+  return text;
+}
+async function freeTranslate(texts, d) {
+  const tl = d === "ckb" ? "ckb" : "ku";
+  let raw = null;
+  if (texts.length > 1) {
+    try { raw = await gtxBatch(texts, tl); } catch {}
+  }
+  if (!raw) {
+    raw = new Array(texts.length).fill("");
+    let next = 0;
+    const worker = async () => {
+      while (next < texts.length) {
+        const i = next++;
+        try { raw[i] = await gtx(texts[i], tl); } catch {}
+      }
+    };
+    await Promise.all([worker(), worker(), worker(), worker(), worker(), worker()]);
+  }
+  if (!raw.some(Boolean)) throw new Error("free-fail");
+  // Clean stray Arabic words and apply dialect-specific refinement
+  const out = [];
+  for (const t of raw) {
+    if (!t) { out.push(""); continue; }
+    const repaired = (d === "kmr" || d === "kmrl") && /[\u0600-\u06FF]{3,}/.test(t)
+      ? await repairArabicResidue(t, d)
+      : t;
+    out.push(postProcessTranslation(repaired, d));
+  }
+  return out;
+}
+async function translateBatch(texts, quality) {
+  const d = trDialect, out = new Array(texts.length).fill(""), todo = [];
+  texts.forEach((t, i) => {
+    if (!t || !t.trim()) return;
+    if (d !== "kmrl" && isKurdishAr(t)) { out[i] = cleanKurdishArScript(t); return; }
+    const c = trCache["v2|" + d + "|" + t]; if (c) out[i] = c; else todo.push(i);
+  });
+  const groups = []; let g = [], len = 0;
+  for (const i of todo) { if (g.length >= 12 || (len + texts[i].length > 3200 && g.length)) { groups.push(g); g = []; len = 0; } g.push(i); len += texts[i].length; }
+  if (g.length) groups.push(g);
+  for (const grp of groups) {
+    const src = grp.map(i => texts[i]); let res = null;
+    if (serverTrAvailable) {
+      try {
+        const raw = await serverTranslate(src, d, quality);
+        res = raw.map(x => d === "kmr" ? cleanKurdishArScript(x) : postProcessTranslation(x, d));
+      } catch (e) { if (e.code === "NO_KEY" || e.code === "BAD_KEY") serverTrAvailable = false; }
+    }
+    if (!res) res = await freeTranslate(src, d);
+    grp.forEach((i, k) => { if (res[k]) { out[i] = res[k]; trCache["v2|" + d + "|" + texts[i]] = res[k]; } });
+    saveTrCache();
+  }
+  return out;
+}
+function paintCard(i) {
+  const ui = tUI(), it = cur[i], card = $("news").children[i];
+  if (!it || !card || !card.classList.contains("card")) return;
+  const a = card.querySelector("a.t"); if (a) a.textContent = trTitle(it);
+  const b = card.querySelector('[data-act="tr"]');
+  if (b) { b.innerHTML = it._show ? `${ic("languages", 14)}<span>${esc(ui.actOrig)}</span>` : TR_BTN[trDialect]; b.classList.toggle("on", !!it._show); }
+}
+const paintAll = () => { cur.forEach((_, i) => paintCard(i)); refreshDigest(); };
+function refreshDigest() { if ($("digest").style.display === "block") updateDigest(cur); }
+async function toggleCardTr(i) {
+  const it = cur[i]; if (!it) return;
+  if (it._show) { it._show = false; paintCard(i); return; }
+  if (it._tr && it._trd === trDialect) { it._show = true; paintCard(i); return; }
+  const card = $("news").children[i];
+  const b = card && card.classList.contains("card") ? card.querySelector('[data-act="tr"]') : null;
+  if (b) b.innerHTML = ic("clock", 14);
+  try { const [t] = await translateBatch([it.title], false); if (!t) throw new Error("empty"); it._tr = t; it._trd = trDialect; it._show = true; }
+  catch { toast("وەرگێڕان نەکرا — پەیوەندی بپشکنە"); }
+  paintCard(i);
+}
+async function autoTranslate() {
+  const gen = ++trGen, list = cur;
+  const todo = list.map((_, i) => i).filter(i => !(list[i]._tr && list[i]._trd === trDialect));
+  // First translate top 10 headlines immediately (digest + top screen!)
+  if (todo.length) {
+    const first = todo.slice(0, 10);
+    const rest = todo.slice(10);
+    try {
+      const res = await translateBatch(first.map(i => list[i].title), false);
+      if (gen !== trGen || list !== cur || !trAuto) return;
+      first.forEach((i, j) => { if (res[j]) { list[i]._tr = res[j]; list[i]._trd = trDialect; list[i]._show = true; } });
+      paintAll();
+    } catch { toast("وەرگێڕان نەکرا"); return; }
+
+    // Translate remaining batches in parallel for speed
+    const batches = [];
+    for (let k = 0; k < rest.length; k += 12) batches.push(rest.slice(k, k + 12));
+    await Promise.allSettled(batches.map(async idx => {
+      if (gen !== trGen || list !== cur || !trAuto) return;
+      try {
+        const res = await translateBatch(idx.map(i => list[i].title), false);
+        if (gen !== trGen || list !== cur || !trAuto) return;
+        idx.forEach((i, j) => { if (res[j]) { list[i]._tr = res[j]; list[i]._trd = trDialect; list[i]._show = true; } });
+        paintAll();
+      } catch {}
+    }));
+  }
+}
+function syncTrUI() {
+  const ui = tUI();
+  $("trDialect").value = trDialect;
+  $("trAllBtn").classList.toggle("on", trAuto);
+  $("trAllBtn").innerHTML = `${ic("languages", 15)}<span>${esc(trAuto ? ui.trAllOn : ui.trAllOff)}</span>`;
+}
+function toggleAuto() {
+  trAuto = !trAuto; localStorage.setItem("trAuto", trAuto ? "1" : ""); syncTrUI();
+  if (trAuto) autoTranslate(); else { trGen++; cur.forEach(it => { it._show = false; }); paintAll(); }
+}
+function setDialect(v) {
+  trDialect = v; localStorage.setItem("trDialect", v);
+  trAuto = true; localStorage.setItem("trAuto", "1");
+  trGen++;
+  cur.forEach(it => { if (it._trd !== v) { it._tr = null; it._show = false; } });
+  paintAll(); syncTrUI();
+  autoTranslate();
+  if ($("reader").style.display === "block" && readerItem) {
+    readerTr = false;
+    $("rTransLink").href = translatedPageUrl(readerLink) || "#";
+    readerTranslate();
+  }
+}
+async function readerTranslate() {
+  const ui = tUI(), btn = $("rTrBtn");
+  if (readerTr) { readerTr = false; $("rTitle").textContent = readerItem.title || ""; document.querySelectorAll("#rBody p").forEach(p => { p.textContent = p.dataset.o; }); btn.innerHTML = TR_BTN[trDialect]; return; }
+  const ps = [...document.querySelectorAll("#rBody p")]; btn.innerHTML = ic("clock", 14); const rid = readerId;
+  try {
+    const res = await translateBatch([readerItem.title || "", ...ps.map(p => p.dataset.o)], true);
+    if (rid !== readerId) return;
+    if (!res.some(Boolean)) throw new Error("empty");
+    readerTr = true;
+    if (res[0]) {
+      $("rTitle").textContent = res[0];
+      if (readerItem) { readerItem._tr = res[0]; readerItem._trd = trDialect; readerItem._show = true; paintAll(); }
+    }
+    ps.forEach((p, i) => { if (res[i + 1]) p.textContent = res[i + 1]; });
+    btn.innerHTML = `${ic("languages", 14)}<span>${esc(ui.actOrig)}</span>`;
+  } catch { btn.innerHTML = TR_BTN[trDialect]; toast("وەرگێڕان نەکرا"); }
+}
+
+/* ===== PWA Install & Service Worker ===== */
+let deferredInstall = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; });
+window.addEventListener("appinstalled", () => { deferredInstall = null; toast("ئەپەکە دابەزی"); });
+function installApp() {
+  closeMenu();
+  if (deferredInstall) { deferredInstall.prompt(); deferredInstall = null; return; }
+  const ui = tUI(); openModal({ title: ui.installTitle, desc: ui.installDesc, okText: ui.ok });
+}
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+
+/* ===== Keyboard Accessibility ===== */
+window.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    if ($("modal").classList.contains("open")) closeModal();
+    else if ($("reader").style.display === "block") closeReader();
+    else if ($("sheet").style.display === "block") closeSheet();
+    else if ($("panel").style.display === "block") closePanel();
+    else if ($("menu").classList.contains("open")) closeMenu();
+  }
+});
+
+/* ===== Boot ===== */
+$("lang").innerHTML = LANG_LIST.map(l => `<option value="${l[0]}">${l[3]}</option>`).join("");
+$("lang").value = curLang;
+rebuildSelectors();
+
+initStaticIcons();
+applyI18n();
+load();
+loadWidgets();
+
+fetch("/api/status").then(r => r.json()).then(d => { serverTrAvailable = Boolean(d && d.geminiConfigured); }).catch(() => {});
+// Refresh is strictly controlled by the floating blue refresh button (#refresh)
+</script>
+</body>
+</html>
