@@ -978,10 +978,6 @@
     <span class="ic" data-ic="send"></span>
     <span class="lbl" data-i18n="menuTelegram">پەیوەندی</span>
   </a>
-  <button class="mitem" type="button" onclick="shareFacebook()">
-    <span class="ic" data-ic="facebook"></span>
-    <span class="lbl" data-i18n="menuFacebook">فەیسبووک</span>
-  </button>
   <button class="mitem" type="button" onclick="shareApp()">
     <span class="ic" data-ic="share"></span>
     <span class="lbl" data-i18n="menuShare">شەیرکردنی ئەپەکە</span>
@@ -1740,11 +1736,6 @@ async function shareApp() {
   }
   const ok = await copyText(SHARE_TEXT + "\n" + SITE_URL);
   toast(ok ? "لینک کۆپی کرا" : SITE_URL);
-}
-function shareFacebook() {
-  closeMenu();
-  // وێنەکە لە og:image ـی لاپەڕەکەوە دێت؛ دەقەکە بە quote
-  window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(SITE_URL) + "&quote=" + encodeURIComponent(SHARE_TEXT), "_blank", "noopener,noreferrer");
 }
 function openClearModal() {
   closeMenu();
